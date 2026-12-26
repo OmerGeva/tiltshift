@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "seattle-the-showbox-at-the-market/showbox",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Showbox, formerly signed Showbox at the Market, 1426 First Avenue, Seattle. A 1917 market building remodeled as a music venue in 1939. Measured from 2021 USGS lidar: position, -58.25 degree turn, 36.4 by 34.15 m walls, roof deck about 8.95 m, front parapet 10.25 m stepping to 9.7 m at x -5.35, side parapets 9.8 m, the raised gable over the hall (11.0 to 12.45 m), the main rooftop unit (14.25 m, the highest point), the positions, plan sizes and tops of the smaller units, the steel armature height, the blade sign envelope (top 13.05 m) and the marquee outline and top (6.3 m). Heights are above 32.35 m, the sidewalk level at mid frontage. The sidewalk falls about 2.4 m from north to south and the alley about 2.4 m. The model stands on flat ground, so the entrance is about 1.1 m too tall and the southern shops slightly short. Estimated by eye from the city landmark photographs: window band and bay widths, storefronts, awnings, marquee underside, foyer depth and curve, scalloped columns, alley openings, ducts, pipes, armature bracing and colors. Roof equipment is simplified to boxes. All lettering, logos, posters and banners are left out and the sign panels are blank. The adjoining Harold Poll Building, the parking lot and the street trees are not modeled. Lit rooms and sign lighting are illustrative. The rear wall stands directly on the alley, whose far side is about 5 m away in the lidar, so the lot check reports the alley as a nearby service road. The lot already ends at the wall. The overhead photo is coarse and tower shadow covers much of the roof, so small equipment rests on the lidar. Changes to the front after the 2019 photographs were not confirmed.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 28 nodes within 90 m of 47.6085, -122.3393. Noise classes 7 and 18 excluded. Heights relative to 32.35 m, the sidewalk level at mid frontage.",
+      "use": "Position, angle, wall extents, parapet step, raised roof, rooftop equipment, sign and marquee envelope, street and alley grades",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3402,47.6078,-122.3384,47.6092&bboxSR=4326&imageSR=26910&size=1200,1380&format=png&f=image",
+      "use": "Overhead photograph, USGS NAIP Plus / USDA, viewed 2026-12-25. The service metadata query timed out, so the capture date is not recorded. Checked a pale flat roof with a raised central block, the open lot to the north, the larger attached building to the south and the alley to the east. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/departments/neighborhoods/historicpreservation/landmarks/relateddocuments/desrptshowbox.pdf",
+      "use": "Seattle Landmarks Preservation Board report on designation, 2019. Name, address, 1917 and 1939 dates, two stories, wall materials, three window openings with corrugated metal between, parapet step, low gabled roof section, marquee armature, storefronts, foyer, five engaged columns and alley openings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/departments/neighborhoods/historicpreservation/landmarks/currentnominations/lpbcurrentnom_showbox_historic_seattle.pdf",
+      "use": "Landmark nomination, 2019, figures 11 to 23. Facade order, colors, awnings, blade and readerboard form, north wall, alley wall and ducts checked by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://showbox.belltownshows.com/",
+      "use": "Search listing only, December 2026. Shows scheduled at the venue from December 2026 into 2027, so the building remains in use."
+    }
+  ]
+}

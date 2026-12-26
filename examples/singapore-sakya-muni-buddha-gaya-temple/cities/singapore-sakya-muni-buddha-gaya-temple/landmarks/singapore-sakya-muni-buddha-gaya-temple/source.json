@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "singapore-sakya-muni-buddha-gaya-temple/singapore-sakya-muni-buddha-gaya-temple",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of the temple at 366 Race Course Road, with the domed hall, gabled street hall and rear annex. The center, bearing and 13.1 by 13.7 m plan of the domed hall are approximate, from one machine-inferred Open Buildings footprint (confidence 0.8905), not an exact survey. The top of the dome is set at 15 m to match the published overall height of the temple. Estimated by eye from public photos: the 11 by 9.6 m street hall, its 7.5 m eaves and 11.7 m ridge, the 10.9 m roof terrace, the 4.5 m dome radius, the spire to 23.6 m, the 11 by 5.4 m annex and its 8.6 m roof, all openings, hoods, awnings and colors. Colors follow the recent cream, gold, teal and apricot scheme, not the older green and white one. The rear and the annex windows are simplified because no clear photo was found. Identity was checked by comparing the National Heritage Board point for block 366 and the arrangement of neighboring roofs. The official Master Plan 2019 land use layer shows a worship parcel here that fits the building, but suggests the inferred footprint sits about 2 to 3 m too far north. That offset is left uncorrected because the layer is not a registered geometry source. Open Buildings polygons below 0.85 confidence served only for that identity check and are not cited as measurements. No usable overhead photo: the OneMap satellite tile service refused access (HTTP 403), and Wikimedia Commons and web searches found no aerial view, so roof features come from street photos. Lettering, animal statues, the Buddha relief, gable reliefs, rider figures and flags are left out. Pedestals and the sign panel are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V74+VQP8 (confidence 0.8905, 180.9 m2)",
+      "use": "Approximate center, bearing and 13.1 by 13.7 m plan of the domed hall only",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.roots.gov.sg/places/places-landing/Places/landmarks/little-india-heritage-trail-walk-of-faiths/sakya-muni-buddha-gaya-temple",
+      "use": "Name, address at 366 Race Course Road, history and published 15 m height",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.gov.sg/datasets/d_31e16b12809e66673e90d8b04fdee1b2/view",
+      "use": "National Heritage Board historic site point for block 366, used only to confirm which building is the temple",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://penang-traveltips.com/singapore/sakya-muni-buddha-gaya-temple.htm",
+      "use": "Confirms the temple stands across the road from Leong San See Temple",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sakya_Muni_Buddha_Gaya_Temple_by_BugWarp_02.jpg",
+      "use": "Recent street view for current colors, doors, hoods, gable crest, dome and spire. Proportions judged by eye",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sakaya_Muni_Buddha_Gaya_Temple,_Aug_06.JPG",
+      "use": "2006 street view for the side windows, roof terrace railing, tile borders and rear annex. Proportions judged by eye",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.gov.sg/datasets/d_90d86daa5bfaa371668b84fa5f01424f/view",
+      "use": "Urban Redevelopment Authority worship parcel, used only to confirm the site and judge the likely position error",
+      "terms": "reference-only"
+    }
+  ]
+}

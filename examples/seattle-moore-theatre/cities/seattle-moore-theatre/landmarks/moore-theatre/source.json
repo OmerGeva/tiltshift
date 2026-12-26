@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-moore-theatre/moore-theatre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Moore Theatre and Hotel, 1932 Second Avenue at Virginia Street, one attached 1907 building. Measured from the 2021 federal point cloud: 65.3 by 32.75 m walls, 41.2 degree street angle, main roof 23.8 m, parapet 25.1 m and lift tower 27.9 m above the mean Second Avenue sidewalk, two lower auditorium roofs at 20.3 and 17.8 m, the light court and slot, sill courses at 6.9, 10.1, 13.35, 16.7 and 20.0 m, cornice ledge, marquee outline and fire escape landings. Estimated by eye from photographs: window positions and sizes, shop and mezzanine divisions, arches, oriels, colours, roof hatches and the rust-coloured roof panels. Windows on the light court and the southern alley wall are invented, as no clear view was found. The site is drawn flat although Second Avenue drops about 2.6 m southeast and Virginia Street about 2 m toward the alley. Sign lettering, the name frieze, painted wall adverts and figure ornament are replaced by blank panels and plain shapes. The attached former New Washington Hotel to the southeast is a separate building and is not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT. 227,717 returns within 75 m of 47.6118, -122.3413 (EPSG 3857 scaled to ground metres). Class 2 ground, class 1 roof, ledge, marquee and fire escape returns; class 18 noise excluded.",
+      "use": "Position, 41.2 degree street angle, footprint, roof tiers, facade ledge heights, light courts, penthouses, marquee and fire escape levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer/export?bbox=-122.34190,47.61115,-122.34030,47.61223&bboxSR=4326&imageSR=26910&size=1200,1200&format=jpg&f=image",
+      "use": "King County 2023 color orthophoto (exact flight date not stated). Visual comparison only. Pale membrane roof, lower auditorium roofs, narrow light court open to the alley, slot behind the avenue range, lift tower, two hipped skylights, round vent, dark hatch, rust-coloured panels, and the marquee near the Virginia Street corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/27964110-eb45-4aa0-afeb-f164c515271c",
+      "use": "National Register nomination, 1974. Name, address, 1907 date, seven stories, glazed brick with tan terra-cotta courses, circle-patterned frieze and cornice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/42b7a53e-99a6-48ff-aa6e-a5adcd4996d3",
+      "use": "National Register photographs, July 1974. Window rhythm on both streets, entrance arch, hotel portal, oriels, gallery arch, fire escape and wedge marquee."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Moore_Theatre",
+      "use": "Current name and use, corner location and 1907 opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Moore_Theatre.jpg",
+      "use": "Recent street view. Dark marquee, white letterboard, maroon base paint and brown sills."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:2016_366_93_Moore_Hotel_(26198913045).jpg",
+      "use": "Alley wall, 2016. Red brick, upper windows, arched exit doors, iron stairs and dark painted panels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Moore_Theatre_-_Palladian_Apts_(Seattle,_Washington).jpg",
+      "use": "Stepped alley profile and white brick returning at the Virginia Street corner."
+    }
+  ]
+}

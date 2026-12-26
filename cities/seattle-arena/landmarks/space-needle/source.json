@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "seattle-arena/space-needle",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of the Space Needle, 400 Broad Street, standing and open. Measured from USGS 3DEP WA_KingCo_1_2021, with plaza zero at 41.8 m NAVD88: tower center, leg axes at 30, 150 and 270 degrees, leg curve from 15 to 117 m, rungs about 10.2 m apart from 20 to 82 m, linking frame at 61.4 m, SkyLine plan and roof (34.2 m eave, 36.1 m top), halo at 21 m radius and 157 m, deck at 157.4 m, roof cone from 160.9 to 164 m, crown to 169.2 m, spire tip at 184.4 m, and a spiral pavilion roof falling from about 10 to 5.4 m. The published 605 ft agrees. Estimated from photos: leg width and depth, legs above 125 m, plate openings, core and lift cars, everything under the saucer between 146 and 156 m, SkyLine soffit, glazing divisions, grille spacing, mast section, colors, pavilion walls, the central pavilion hub outside the surveyed part, canopies and night rooms. The south canopy stops 2 m out, where the live map draws the separate drop-off canopy and its link. The deck benches, revolving floor and high-intensity sky beam are omitted. Signs have no lettering. Overhead: USDA NAIP of 2023-10-07 was opened and inspected. It is a visual reference only. The tower leans in that image, so its saucer appears west of the base. The site also lies inside the frame of the seattle-arena pack, which has no model of the tower. Wikidata P625 was rejected because it only cites a Wikipedia import and is about 18 m off the surveyed center.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 23 nodes to depth 13 within 75 m of -122.3493, 47.6205",
+      "use": "Tower center and orientation, plaza level, leg curve, rung, SkyLine, halo, roof, crown, spire and pavilion heights and radii",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "Overhead photo, USDA NAIP, captured 2023-10-07. Checked the plain white roof cone, small round crown, tan halo with an open dark gap, circular pavilion with pale and glazed roof parts, entrance canopies north and south, and the separate drop-off circle. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Space_Needle",
+      "use": "Identity, address, current use, 605 ft height, 138 ft width, 2018 and 2025 renovations, roof color changes"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.spaceneedle.com/wp-content/uploads/2018/08/Space-Needle-Renovation-Factsv3.pdf",
+      "use": "Owner fact sheet. Levels at 100, 500, 520 and 605 ft, 48 glass deck panels, open outer deck"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Needle_2025.jpg",
+      "use": "Taken 2025-01-10. Current leg, SkyLine and halo appearance"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Needle_2023.jpg",
+      "use": "SkyLine soffit ribs, linking frames, dark open core"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Needle_9-14-24.jpg",
+      "use": "Glass deck barrier, white band, dark restaurant glazing, fins, leg fork and spire"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle-Space-Needle-7410.jpg",
+      "use": "Rung count, arched opening, solid plate between paired legs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Space_needle_top.jpg",
+      "use": "Fin and halo spoke rhythm, core bracing, lift car"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_(WA,_USA),_Space_Needle_--_2022_--_1498.jpg",
+      "use": "Side view of saucer, flared crown and mast. Its orange roof paint was temporary"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_(WA,_USA),_Space_Needle_--_2022_--_1517.jpg",
+      "use": "Dark glass pavilion tiers. The sign lettering is left out"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_needle_at_night_dllu.jpg",
+      "use": "Floodlit white legs and saucer, dark core"
+    }
+  ]
+}

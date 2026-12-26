@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "san-francisco/one-embarcadero-center-shops",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Three-level shop podium of One Embarcadero Center at 301 Clay Street, between Battery and Front streets. The tower to the south shares the parcel and keeps its own model and mask. Measured: outline, placement and mask from DataSF. From USGS lidar, above a 3.8 m street elevation and moved 0.9 m north to agree with the DataSF footprint: main roofs 16.3 m with 16.65 m rims, rooftop plant 18.75 m, link roof 11.1 m, trellis top 11.2 m with alternating wide and narrow beams about 1.55 m apart, planted ledges 7.95 m, terraces and Clay Street deck 7.2 m, court opening, shopfront recess, Clay Street stair, Battery Street bridge deck 6.4 m with eight sunshades, and the Clay Street footbridge deck 7.2 m. The footbridge replaces its own survey record, which was drawn as a solid block across the street. Estimated: soffit 3.4 m, edge beam depth, bridge deck thickness and support, 3.9 m shop bays, window sizes and positions (one Battery Street window seen in a photo, the others assumed), panel joints, court paving, planters and trees, glazing around the link, court and Clay Street deck, plant louvers, colors and night lighting. Sign lettering is omitted. Two tall lidar returns in the court match the sculpture columns recorded there and are omitted as artwork. Overhead check: USDA NAIP 2022 and 2024 orthophotos agree on the two roofs, darker plant enclosures, planted court, trellis borders, Clay Street deck and the bridge with paired teal sunshades. Photos checked facts only and were neither traced nor measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 791 and 148733 (zero-based, sf16_bldgid order), areas 792 and 148734. Pack san-francisco/3/2_4/46 and 2_4/49",
+      "use": "Building and Clay Street footbridge outlines, placement, court opening and replacement masks.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, centre -122.3997271, 37.7948386, local window 170 by 170 m",
+      "use": "Roof levels, setbacks, trellis, court, stairs, decks and bridge measured in local metres.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-centerline",
+      "record": "CNN 4082000",
+      "use": "Clay Street frontage for the 301 Clay Street address.",
+      "url": "https://data.sf.gov/d/3psu-pn9h",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/3psu-pn9h"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20240520",
+      "use": "Overhead photo. USDA NAIP via Microsoft Planetary Computer, captured 2024-05-20, 0.6 m. Two pale roofs with darker plant enclosures, central court, Clay Street deck and footbridge, and eight teal sunshades on the Battery Street bridge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20220518",
+      "use": "Overhead photo. USDA NAIP via Microsoft Planetary Computer, captured 2022-05-18, 0.6 m. Greenery in the court and trellis borders on the street sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:2024_Aerial_of_San_Francisco_Maritime_Plaza_With_Boundary.jpg",
+      "use": "Overhead photo. San Francisco Planning Department aerial, 2024. Trellis beams along Clay Street and the footbridge position at the north edge of the site."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Embarcadero_Center_Cinema.jpg",
+      "use": "Battery Street front: recessed shop glazing, blank concrete second floor with one large window, planted ledge, trellis on wall posts, pale panelled upper wall and lit corner drum."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "City address record: 301 Clay Street on parcel 0230028, landmark name One Embarcadero Center."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0230 through December 2026. No demolition of the podium found in the latest 80 records."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Embarcadero_Center",
+      "use": "Complex layout, block boundaries and 1971 start of the first tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/3411",
+      "use": "Identity of the two-column sculpture at One Embarcadero Center, which the model omits."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "los-angeles-two-california-plaza/two-california-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Two California Plaza, now marketed as 2CAL, 350 South Grand Avenue, Los Angeles. Built 1992 and standing. Measured from USGS lidar: position, 37.75 degree turn, the three offset slabs and their rounded corners, the notches at both ends, stone base top at 15.75 m, terraces at 201.1 and 210.3 m, main roof deck at 216.55 m, parapet at 220.1 m, helipad, cooling well, cabinets and window-washing rig, whose top is 221.4 m. Heights start at the upper Grand Avenue plaza, 118.0 m in the survey. Fourth Street lies about 19 m lower beside the south side, so the published roof height of 228 m is measured from a lower point. The flat lot leaves out the stone storeys below the plaza and the Water Court. Estimated by eye: bay widths, colonnade, round windows, attic windows, mullions, vent bays and their height, colours, lit rooms, fan count and the shape of the window-washing rig. Tenant lettering and the helipad numeral are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, points within 90 m of 34.051409 N 118.251657 W, noise classes 7 and 18 excluded",
+      "use": "Position, angle, outline, three terrace levels, parapets, helipad, cooling well, roof equipment, stone base height and plaza grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13163804.76466287,4035616.568267388,-13163623.722329639,4035797.6106006163&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS NAIP Plus orthophoto, capture date not confirmed, opened 2026-12-25. Visual comparison only. Helipad on the northwest half, fans in a sunken well along the northeast edge, two lower pale terraces to the southwest and southeast, white vent bays on the southeast face, open plaza to the north and streets to the south. The tower leans in this photo, so the roof is displaced from its base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-13163804.76466287,4035616.568267388,-13163623.722329639,4035797.6106006163&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS Imagery Only, second overhead, capture date not stated. Visual comparison only. Same rounded north corner, stepped terraces and fan well, and no structure joined to the tower above the plaza."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:California_Plaza_Water_Court.jpg",
+      "use": "Stone base seen from the plaza: colonnade, one round window per bay, square attic windows, and green glass running to the ground in the notch."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Two_California_Plaza_2015.jpg",
+      "use": "Rounded corner, green recessed strip between dark reveals, bright corner edges and tan vent bays low on the southeast face."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Two_California_Plaza_-_350_S._Grand_Avenue,_Los_Angeles.jpg",
+      "use": "Stepped roofline from the southeast, row of vent bays, and the relation of the stone base to the glass."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/2Cal",
+      "use": "Current name 2Cal, address, 1992 completion, 52 floors, 228 m published roof height, architects."
+    }
+  ]
+}

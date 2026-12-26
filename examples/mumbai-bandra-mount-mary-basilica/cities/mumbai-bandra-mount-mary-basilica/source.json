@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "mumbai-bandra-mount-mary-basilica",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at the Basilica of Our Lady of the Mount, Bandra.",
+  "datasets": {
+    "basilica-position": {
+      "name": "Wikidata contributors, Mount Mary Church (Q3635765)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3635765.json?revision=2531420984",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 P625 position only, stated to the arcsecond and without a cited reference.",
+      "sha256": {
+        "Q3635765.json": "63d05f0b2f73daaa1cbe864b02ab8ea3ca2c3f8be081ebc174bc7f02a4c63fdf"
+      }
+    },
+    "open-buildings-3bf": {
+      "name": "Google Research, Open Buildings v3, 3bf",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "3bf_buildings.csv.gz": "1b453ac5e7369247dd30122890264d5a99baebd52e71249307b2d806ab5b37b6"
+      },
+      "use": "Records 7JFJ2RWF+M457 (confidence 0.912, matched to the attached presbytery) and 7JFJ2RWF+G3JH (0.9071, matched to the building across the south lane). Used to estimate the basilica's position and bearing. No basilica outline or dimensions taken from this dataset."
+    }
+  }
+}

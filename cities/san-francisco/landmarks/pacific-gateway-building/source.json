@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/pacific-gateway-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Pacific Gateway Building at 201 Mission Street, also known as the Providian Financial Building. Measured from laser returns: six-sided plan, roof deck about 127.4 m, corner tiers near 113 and 122 m, end wings near 43 m, podium decks near 7, 13.4 and 19.2 m, plant room 135.2 m, lift overrun about 139.3 m. Podium outline from the DataSF footprint, simplified. Estimated: parapet heights, 2.4 m bay spacing, 3.83 m storeys, window sizes, podium glazing, crane, plant details, planting, colors and lighting. Sparse returns above 140 m were not modeled. Signs omitted. The pack also has an object named 201 Mission Street that stands on the 123 Mission Street parcel. It is a different building and was left unchanged.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000504, parcel SF3718026. Filtered row 503. Pack san-francisco/3/3_3/15",
+      "use": "Site, podium outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 9, 95 m half-width (Web Mercator) around -122.394915, 37.7911683",
+      "use": "Tower plan, tier, podium deck and rooftop heights, storey spacing.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "NOAA NGS 2025 orthophoto, captured 5-8 February 2025, CC0-1.0 (InPort 75476). Viewed from above only: six-sided stepped roof, angled plant room with dark open bay at its west end, roof crane on the southwest side, dark-decked terraced podium to the southeast, open lot to the northeast. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Providian_Financial_Building",
+      "use": "Pacific Gateway Building name, 201 Mission Street address, 30 floors, 127 m roof, 1981 completion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:201_Mission_Street.jpg",
+      "use": "Pale precast piers, dark punched windows, low end wing and curved terraces. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:201_Mission_Street,_San_Francisco.jpg",
+      "use": "Notched roofline and corner tiers. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Providian_Financial_Building_from_Salesforce_Park.jpg",
+      "use": "Bay rhythm, podium ribbon glazing and planting. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Providian_Financial_Building.jpg",
+      "use": "Mission Street corner, stepped podium and storefront recesses. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Providian_Financial_Building_from_ground.jpg",
+      "use": "Podium bands, bay rhythm and roof tiers. Visual check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 3718026 at the target is 201 Mission Street and active. The point of the older 201-mission-street object lies on parcel 3717022, 123 Mission Street."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-doppler/amazon-doppler",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of Doppler, the Amazon headquarters tower opened in 2015 at 2021 7th Avenue, Seattle, with its lower annex and attached five-storey meeting center. Formerly Amazon Tower I and Rufus 2.0 Block 14. The building stands about 0.1 km outside the Seattle Center pack, so it has its own lot. MEASURED from 719,587 USGS 3DEP lidar returns flown in 2021, reduced to straight wall lines in a frame turned 49 degrees. NAVD88 heights in metres less a 28.0 m datum at the 7th Avenue sidewalk: roof screen top 186.9 (158.9 above the datum, against a published 524 ft or 159.7 m), taller slab deck 176.1, lower slab roof 163.9 and parapet 164.6, annex roof 96.3, podium roof 44.4 and parapet 45.3, meeting center roof 53.1, its lower shelf 48.5 and passage beams 56.3. Storey pitch 3.99 m, slab, annex, podium and meeting center outlines, the inward taper of the meeting center top, main rooftop equipment boxes, the folded window-cleaning arm and sidewalk canopy heights also come from the returns. Longitude and latitude were scaled spherically, an error under 0.2 m at the lot edge. ESTIMATED by eye from photos: 1.5 m window module, fin lengths, order and colors, opaque panel pattern, soffit height near 21 m, recesses, louvers, shop fronts, footbridge level and position, passage posts, glass thickness, small roof units, planting species and size, all colors and the night room pattern. The real block rises about 4 m from 7th to 6th Avenue. The lot is flat at the lower side, so the 6th Avenue base and canopies stand up to 4 m too tall there, and the passage stairs are omitted. The plaza sculpture, signs, lettering, logos, interiors and garage are left out. NAIP 2023 was opened as the overhead reference. The King County 2023 orthophoto was not used because it is licensed from EagleView.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT nodes to depth 12 (deepest present 10) within 130 m of -122.3386, 47.6153. 46 nodes, 719,587 returns, noise classes 7 and 18 excluded",
+      "use": "Position, angle, wall lines, setbacks, roof and parapet heights, storey pitch, rooftop equipment, canopy heights and ground level",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07, opened and inspected. Checked the long lawn roof with a small white hut near its west corner, the lower slab with a plain roof beside a taller slab full of pale equipment, the planted annex roof with a round paved terrace, planting on the angled Westlake edge, pale blue canopies around the street edge and the glazed gap between the two buildings. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Doppler_(building)",
+      "use": "Current name, former names, 37 storeys, 524 ft published height, opened 14 December 2015, five-storey meeting center"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/25879",
+      "use": "Address 2021 7th Avenue, bounding streets, tower, lower attached tower and meeting center joined by a breezeway, building permits issued 2014 to 2025"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architecturalrecord.com/articles/14794-amazon-headquarters-by-nbbj",
+      "use": "Multihued aluminum fins on this tower, footbridge to the five-storey meeting center, glass roof over the passage"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Amazon_Tower_I_(23599209226).jpg",
+      "use": "Southeast face: magenta and orange staggered fins, dark glass"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Amazon_Tower_I_(23625262005).jpg",
+      "use": "Meeting center: glass box with dark horizontal louvers, inset top band, dark base"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Amazon_Tower_I_(23625251925).jpg",
+      "use": "Two slab heights and the open frame at the top of the roof screen"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Amazon_Tower_I_plaza_(22997096904).jpg",
+      "use": "Passage: glass roof on dark beams and posts, footbridge, wood soffit. The artwork in the foreground was left out"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Amazon_Tower_I_(22997105404).jpg",
+      "use": "Annex, overhanging taller slab and its soffit above the podium"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Amazon_Tower_I_-_03.jpg",
+      "use": "Northwest face: green, yellow and orange fins. Southwest face: pale opaque panels"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Amazon_Tower_I_from_Westlake_%26_6th_(19268022079).jpg",
+      "use": "Annex southeast face: mixed stone-colored and dark panels"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Amazon_Tower_I_from_7th_Avenue_(20879944592).jpg",
+      "use": "Northeast face fin colors and meeting center corner"
+    }
+  ]
+}

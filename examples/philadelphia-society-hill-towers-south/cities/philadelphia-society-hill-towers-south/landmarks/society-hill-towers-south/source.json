@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "philadelphia-society-hill-towers-south/society-hill-towers-south",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "South tower of Society Hill Towers, 200 Locust Street (city footprint label South Building; units are also listed as 220 Locust Street). Measured from USGS lidar: center, 9.5 degree clockwise bearing, 34.4 by 23.9 m frame, inset corners, glass about 0.75 m behind the frame, 30 sill levels at a 2.665 m spacing from 7.3 m, roof at 88.95 m, parapet at 90.3 m, C-shaped penthouse at 94.15 m, with 1.1 m arms around a cooling tower at 93.55 m, and two small housings to 95 m, all above the terrace. Counted in photos: 18 bays on the long sides and 12 on the short sides, solid crown and base band, with base columns at every second fin. Estimated: fin and floor-edge sizes, base band underside, column section, lobby setback, glazing and brick, fan size, colors, blinds and the night pattern. The west and north towers, court, fountain, sculpture, pool garden and public walks are not modeled. The terrace is flat; real ground falls about 3 m toward the river just beyond it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes at depths 0-11 intersecting a 220 m Web Mercator square centered at EPSG:3857 (-8365047.476, 4857960.305), clipped to that square, 452,333 returns. Tower returns: all heights within 19 by 14 m of the roof center. Grade: class 2 within 40 by 30 m.",
+      "use": "Tower center, bearing, facade and glass planes, 30 regular floor levels, roof, parapet, penthouse and cooling equipment levels and extents, base grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia 2025 aerial imagery, tiles at level 20 around the site, exact flight day not stated. Visual comparison only. Pale parapet with small corner notches, C-shaped penthouse, one round fan at the river end, hatch near the west third, brown paved apron, court to the north and pool garden to the south. The tower stands clear of its two neighbors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/ArcGIS/rest/services/LI_BUILDING_FOOTPRINTS/FeatureServer/0",
+      "use": "City of Philadelphia building record 1526618. Confirms the South Building name, address and existence. No outline or height from it was used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Society_Hill_Towers_PA1.jpg",
+      "use": "2015 photo. Bay counts, continuous fins, recessed windows, blinds, corner treatment, crown and base band."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Society_Hill_Towers_PA2.jpg",
+      "use": "2015 photo. Penthouse arms, cooling equipment and taller top-floor openings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Society_Hill_Towers_closeup.jpg",
+      "use": "Street view of the open base and its column rhythm."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Society_Hill_Towers",
+      "use": "Address, 1964 completion, 31 stories, cast-in-place concrete and floor-to-ceiling windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/complex/2199",
+      "use": "Published 94 m height, compared with the measured penthouse roof."
+    }
+  ]
+}

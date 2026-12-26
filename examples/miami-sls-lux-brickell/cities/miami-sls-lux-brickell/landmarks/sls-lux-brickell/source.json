@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-sls-lux-brickell/sls-lux-brickell",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "SLS Lux Brickell, 801 South Miami Avenue, a condominium and hotel tower completed in 2018. Measured from the federal survey: rounded tower outline, podium outline and its stepped seam with 830 Brickell Plaza, garage deck at 36.6 m, tower soffit at 46.4 m, balcony slabs 2.94 m apart rising to 3.25 m near the top, roof terrace at 189.1 m, oval plant screen at 196.5 m and tallest equipment about 198.5 m above local ground. This agrees with the published 648 ft. Estimated from photographs: balcony depth, room bays, party screens, glass returns, columns, street glazing, cabanas, fans, pool edges and court position. The painted podium mural, entrance sculpture and all lettering are left out. Plain aluminium courses stand in for the mural. A straight-down render was compared with the county overhead and agrees on the skewed outline, three rooftop pools, fans, deck pools and court. The live map check notes a garage service drive that ends at the south wall within the one metre plaza margin. The model draws no street.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz. NAD83(2011) Florida East ftUS, NAVD88. Returns within 330 ft of 80.1931 W, 25.7660 N, withheld and noise excluded, heights above median classified ground at 1.20 m.",
+      "use": "Position, tower and podium outlines, balcony slab levels, pool deck, roof terrace, plant screen and rooftop equipment heights.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1938,25.7653,-80.1922,25.76674&bboxSR=4326&imageSR=3857&size=1200,1200&format=jpg&f=image",
+      "use": "Miami-Dade County GIS overhead, service titled 2026 Aerial, exact flight date unknown, viewed 2026-12-25. Visual check only: rounded skewed tower, rooftop pools on three sides, oval plant screen with two large and four small fans, linear deck pools, cabanas, palms and sports court, planted terrace on the northeast, and separate office tower to the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/SLS_Lux",
+      "use": "Current name, 801 South Miami Avenue, completion in April 2018, 58 storeys and 648 ft roof as published."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://arquitectonica.com/architecture/project/sls-lux/",
+      "use": "Architect's page and photographs. 57 storeys, garage podium, white balcony bands, repeated stepped balcony arcs, open colonnade above the deck, wood cabanas, glazed street level."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:SLS_LUX_Brickell_Downtown_Miami_Built_2018.jpg",
+      "use": "Street photograph from April 2024. Colonnade on the west, corner suites and north balconies reaching down the podium, party screens and small glass returns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Q21609060",
+      "use": "Identity and location cross-check only. The survey, not this position, places the model."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/830_Brickell",
+      "use": "Separate 55-storey office tower on the east side of the block, left out of this model and its mask."
+    }
+  ]
+}

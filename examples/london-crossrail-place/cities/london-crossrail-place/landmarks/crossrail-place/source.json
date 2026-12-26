@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "london-crossrail-place/crossrail-place",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Crossrail Place, Canary Wharf, London E14, opened 1 May 2015. The lattice roof is 310 m long (published length 310 m) and 34.1 m wide (published 112 ft), with cells on the published 6 m module. Published structural levels give the promenade as zero, the ground floor at 5.35 m and the garden slab at 11.2 m. The 22.7 m lattice crown (about 23.4 m over the steel edge), curved section, raked mouths, prow slopes, 12 m opening diamonds, garden planting, pavilions, wall bays and lit rooms are estimates judged by eye from photos. Eight apex openings stand in for the fourteen reported. Centre and bearing come from generalized OS OpenMap Local and are approximate, within a few metres. The boardwalk edge is estimated. A gap keeps Upper Bank Street open through the building, which is why the lot check reports a road inside the lot. The separate footbridges are not modeled. All shop signs are omitted. No permitted vertical photo was found: the Environment Agency vertical photography index returned no 2018 RGB tile at the site, and Wikimedia Commons searches gave only ground views. An oblique aerial photo and a shaded Environment Agency surface model were used for visual comparison only.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "os-openmap-local-tq",
+      "record": "Record 2706050B-D0C0-42A6-9D2A-C796763DAC74, the narrow northern arm in West India North Dock only",
+      "use": "Confirming the building, its approximate centre and its long-axis bearing. Not used for exact dimensions.",
+      "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=TQ&format=ESRI%C2%AE+Shapefile&redirect",
+      "terms": "OGL-3.0",
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains Ordnance Survey data © Crown copyright and database right 2026. OS OpenMap Local, TQ buildings. Adapted for approximate placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.istructe.org/IStructE/media/Public/TSE-Archive/2018/b3f24544-8554-4bdf-aa2e-6e16975f2b0f.pdf",
+      "use": "The Structural Engineer, July 2018. Stated floor levels, 310 m roof, 6 m supports, 30 m cantilever ends, ETFE cushions on spruce, road under the garden, 2015 opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architectmagazine.com/?p=334233",
+      "use": "Architect Magazine. Stated 1,017 by 112 ft roof, 6 m beam spacing, about 100 ft cantilevers and fourteen openings near the apex."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architectmagazine.com/wp-content/uploads/sites/5/2025/06/crossrailplacelatticeroof-fosterpartners-exterior1.jpg",
+      "use": "Oblique aerial photo, facts only. Central opening, louvred roof panels, triangular side openings, wrapped ends, road portal and stepped east prow."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architectmagazine.com/wp-content/uploads/sites/5/2025/06/crossrailplacelatticeroof-fosterpartners-exterior2.jpg",
+      "use": "Prow photo, facts only. Steel edge ring, timber soffit, three dark framed bays, striped bank and terrace pavilion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-last-return-dsm-1m/wms?service=WMS&request=GetCapabilities",
+      "use": "Environment Agency shaded surface model, viewed from above. Checked the pointed ends, central opening, road crossing and west footbridges. No heights taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://environment.data.gov.uk/spatialdata/vertical-aerial-photography/wms?service=WMS&request=GetCapabilities",
+      "use": "Environment Agency vertical photography index. The two 2018 RGB layers returned no tile at the site."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Crossrailplace2024.jpg",
+      "use": "April 2024 ground photo. Confirms the present building, steel edge, soffit, terraces and boardwalk on piles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Crossrail_Place",
+      "use": "Name, E14 address, dock setting, architect and 2015 opening."
+    }
+  ]
+}

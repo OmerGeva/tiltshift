@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/geary-theater",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Geary Theater (Columbia Theatre 1910, now the A.C.T. Toni Rembe Theater), 415 Geary Street, with the attached two-storey corner building at 401-405 Geary and the Mason Street wing. The survey stores all three as one footprint, so one mask and one model replace it. The neighbouring Curran Theatre keeps its own model. Measured from DataSF footprints and USGS lidar, above a Geary sidewalk reference of 25.35 m: front parapet 23.8 m with raised blocks to 24.9 m, crown cornice 22.95 m, order cornice 18.1 m, balustrade 6.4 m, auditorium roof 22.3 to 23.6 m, side aisles 19.8 m, stagehouse 25.8 m with lofts to 29.6 m, corner building roof 8.55 m and parapet 9.95 m, Mason Street wing 13.95 m, marquee 4.3 m with three arched crests near 5 m and a 3.8 m projection. Estimated by eye: columns, capitals, arched windows, terracotta ornament, attic panels, colours, doors, all window positions, chains, banners, fire balcony, stage-wall shafts, small roof equipment and lighting. Lettering, posters, logos and mask sculpture are omitted; sign panels and banners are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1397 (sf16_bldgid 201006.0001398, MBLR SF0316001A). Pack san-francisco/3/1_2/4",
+      "use": "Site, outline, orientation and the replacement mask for the theatre, corner building and Mason Street wing.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 12, 42 m half-width around -122.4101749, 37.7868392",
+      "use": "Heights of sidewalks, parapets, cornice ledges, roofs, stagehouse lofts, marquee and awnings, from local return percentiles.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "terms": "reference-only",
+      "use": "Overhead photo, USGS The National Map NAIP service, U.S. public domain, exported and opened on 2026-12-25 over -122.41065, 37.78645 to -122.40970, 37.78722. Shows a plain grey auditorium roof with narrow stepped edges, a crowded pale stagehouse roof at the south, a low white corner roof along Mason Street and a green roof surface on the southeast wing. The service returned no capture date for this export. Compared with a straight-down preview at the same north-up orientation. Layout comparison only. Coarse at this size, no pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://sanfranciscotheatres.blogspot.com/2018/09/geary-theatre.html",
+      "terms": "reference-only",
+      "use": "History, 1910 opening, Bliss and Faville, terracotta materials, three entrance arches, marquee and Mason Street dressing-room wing. Exterior photos from 2015, 2021 and 2025 viewed for bays, colours and side walls. Nothing traced."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_ACT_Geary_Theater_from_east.jpg",
+      "terms": "reference-only",
+      "use": "Facade order, three great windows, paired columns, marquee chains and corner building colours, checked by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:2017_ACT_Geary_Theater_from_west.jpg",
+      "terms": "reference-only",
+      "use": "Attic panels, parapet blocks and plain west side wall, checked by eye."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "terms": "reference-only",
+      "use": "Assessor roll 2025: 0316001A theatre at 415 Geary built 1909, four storeys; 0316001 commercial at 401-405 Geary built 1913, two storeys."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "terms": "reference-only",
+      "use": "Active parcels 0316001A (415 Geary) and 0316001 (401-405 Geary). Identity only, outline not used."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "terms": "reference-only",
+      "use": "Building permits for block 0316 lots 001 and 001A. The most recent permits per lot show alterations, with no demolition or replacement, checked on 2026-12-25."
+    }
+  ]
+}

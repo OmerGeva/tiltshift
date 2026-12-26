@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "toronto-mount-sinai-hospital-university-avenue/mount-sinai-hospital",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Mount Sinai Hospital, 600 University Avenue, Toronto. Measured, from City of Toronto building 2485 (City Planning): WGS84 position, 17.18 degree street-grid axis, 90.0 by 75.3 m main plan, 11 University Avenue bays at about 7.9 m, the outlines of the east slab, link, west wing, two light courts, north-west block, entrance canopy and two rooftop houses, and the 81.7 m maximum height. The archive holds one height for the whole building and no height for each roof level. Estimated by eye from photos: slab parapet 77.7 m, west wing 76.2 m, north-west block 78.6 m, light court roofs 54.4 and 46.7 m, all storey heights, canopy height, facade depths, materials, room lighting, planters, flagpoles, and the size and layout of ducts and plant. The Murray Street and court elevations are the least certain, because no clear permitted photo of them was found; their bays follow the City plan and their floors an account of six storeys added to a 14-storey west wing. Lettering, logos, banners and flag designs are left out; the canopy sign face is blank. The separate emergency entrance screen to the south, the neighboring hospitals and the link bridges are not modeled. The map check reports a service lane at the lot line: this is the Murray Street drop-off, which runs beside the overhang in reality too, so the lot keeps the surveyed wall line. No public paving is modeled there.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "toronto-massing-2026",
+      "record": "buildingid 2485, City Planning, tile 50H_SOUTH_2",
+      "use": "Position, axis, facade grid, roof-level outlines and 81.7 m maximum height",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/387b2e3b-2a76-4199-8b3b-0b7d22e2ec10/resource/41b2075d-1aad-4b17-9f61-7bf2de404cd8/download/3dmassingshapefile_2026_wgs84.zip",
+      "terms": "OGL-Toronto",
+      "termsUrl": "https://open.toronto.ca/open-data-licence/",
+      "credit": "Contains information licensed under the Open Government Licence – Toronto. City of Toronto, 3D Massing 2026. Adapted for illustrative placement and dimensions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2025_color_8cm/MapServer",
+      "use": "City of Toronto 2025 Aerial Imagery, color overhead, exact capture day not given. Opened around 43.6575, -79.3904. Visual comparison only: two dark light courts with swept ducts, pale east slab roof with two plant houses, darker west wing roof, chamfered north-west block, white steel sun screen on Murray Street and a flat canopy on University Avenue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mount_Sinai_Hospital_(50601558238).jpg",
+      "use": "South-east view. Three end bays, nine similar ward floors, recessed plant floors above and below them, blue glazed bands, shaded clerestories and tan concrete piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mount_Sinai_Hosp_Toronto6486.jpg",
+      "use": "University Avenue entrance at night before the canopy was reclad. Street number 600, canopy proportions and storefront lighting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.vbands.com/vbs-projects/-mount-sinai--hospital--revitalization",
+      "use": "Renewed University Avenue base. Tall frosted screens, strip windows, white canopy, planters and two flagpoles."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://urbantoronto.ca/forum/threads/mount-sinai-hospital-renewal.5161/",
+      "use": "Six floors added over the Murray Street entrance, on top of a 14-storey west wing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Mount_Sinai_Hospital_(Toronto)",
+      "use": "Name, 600 University Avenue address and the neighboring hospitals it connects to."
+    }
+  ]
+}

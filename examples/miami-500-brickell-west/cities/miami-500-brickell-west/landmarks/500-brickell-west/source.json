@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "miami-500-brickell-west/500-brickell-west",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "500 Brickell West, 55 SE 6th Street, the west tower of the two-tower 500 Brickell complex completed in 2008. Measured from 2024 USGS lidar: position, 13.4 degree rotation, 44.9 by 27.5 m tower, 65.5 m half of the base, terrace at 33.35 m, 31 slab levels at about 2.87 m, balcony party walls, roof deck at 126.8 m, parapet and ring at 130.3 m, rooftop plant to 133.3 m, a 10.65 m ring radius and the 2.75 by 2.86 m vent grid. Estimated: glass and room divisions, window sizes, east wall window columns, storefronts, west vehicle doors, west stripe panels, vent radius, planters, palms and lights. The base, pool and open roof ring are shared with the east tower. This model stops at the ring centerline and leaves the east tower and the skybridge to the neighbor on the west out. Vents use a simplified original color ramp in place of the painted grating design. No sign lettering or logos. The live map keeps its own east tower but drops the shared base, so that tower meets the ground without its half of the base. The map's service road that touches the lot is a garage entry ending inside the measured north wall.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz. EPSG 6438 with NAVD88 feet. 853,883 returns in a 190 m square around 80.19108 W, 25.76852 N, rotated 13.4 degrees and split at the roof ring center. Heights above the 2.29 m median of classified ground.",
+      "use": "Position, angle, tower and podium outlines, floor levels, balcony party walls, round vent grid, roof plant, ring, pool and heights.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1925,25.7672,-80.1885,25.7704&bboxSR=4326&imageSR=3857&size=1000,890&format=jpg&f=image",
+      "use": "Miami-Dade County GIS, 2026 aerial per the service metadata, exact capture day not given. Overhead visual comparison only. White ring joins two pale roofs, central plant and southern units on the west roof, terrace on all open sides, lower neighbor across a lane to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1925,25.7672,-80.1885,25.7704&bboxSR=4326&imageSR=3857&size=800,712&format=jpg&f=image",
+      "use": "USGS The National Map NAIP Plus overhead, capture date not stated in the export. Second visual comparison of roof plant, ring, pool and the lane to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:500_Brickell_north.jpg",
+      "use": "North front, May 2008. Four unequal balcony bays, stronger slab every fifth level, glazed corner, ring and round garage vents with a blank west end. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:500_Brickell_southwest.jpg",
+      "use": "South and west fronts, 2008. Five balcony bays, one central balcony stack on the west, pale stripes on the base and warm to red vent colors. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://arquitectonica.com/architecture/?p=364",
+      "use": "Architect's project page. White stucco grid, illuminated roof oculus, ten-level garage with round vents, two retail levels and a round pool below the ring."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/500_Brickell",
+      "use": "Two towers completed in 2008, 42 floors and a nominal roof height of 426 ft or 130 m, consistent with the measured parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.miamicondoinvestments.com/500-brickell-condos-west-tower",
+      "use": "Current name and street address of the west tower, 55 SE 6th Street."
+    }
+  ]
+}

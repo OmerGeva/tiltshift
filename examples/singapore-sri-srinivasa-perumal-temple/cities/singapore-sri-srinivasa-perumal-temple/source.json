@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "checked": "2026-12-25",
+  "city": "singapore-sri-srinivasa-perumal-temple",
+  "scope": "One standalone lot, Sri Srinivasa Perumal Temple at 397 Serangoon Road, Singapore.",
+  "datasets": {
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "One machine-inferred footprint, 6PH58V74+7CM9 (confidence 0.8542), for approximate position, orientation and overall plan extent. A second, 6PH58V74+4HG8, for the approximate bearing of the opposite street frontage."
+    },
+    "temple-position": {
+      "name": "Wikidata contributors, Sri Srinivasa Perumal Temple, Singapore (Q3536077)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q3536077.json?revision=2543087154",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "P625 position, used to confirm which footprint is the temple.",
+      "sha256": {
+        "Q3536077.json": "a00a3efb9d7818b41e0c078a60eea2f7dcaf338ab9d56575568f9bb9273ce94b"
+      }
+    }
+  }
+}

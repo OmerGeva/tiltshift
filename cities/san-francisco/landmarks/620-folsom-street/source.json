@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/620-folsom-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "620 Folsom Street, a three-storey 1922 office loft, still standing in the February 2025 overhead photo. Original geometry. Measured from the DataSF footprint and 2023 USGS laser returns, above a 14.6 m sidewalk elevation at the middle of the front: 39.7 by 38.5 m plan, roof about 13.45 m, parapet 14.5 m, highest roof room 16.3 m, vent 17.0 m, seven 5.45 m street bays, sills at 1.25, 5.35 and 9.3 m, upper transom line, 0.45 m cornice projection, central entrance recess, two street fire escapes, rear sills, roof divider and the position and height of roof units and skylights. Estimated: facade colour and finish (no permitted facade photo was found), window heads, sash divisions, reveal depth, doors, mouldings, rear bay widths, railing and stair details, equipment shapes, roof slope (drawn flat) and night occupancy. The laser survey shows both side walls against neighbours, so they are drawn blank. Signs are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001738, SF3735010. Filtered row 1737, pack san-francisco/3/3_2/0",
+      "use": "Building identity, position, orientation, outline check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 42 m around -122.3975818, 37.7852709",
+      "use": "Wall planes, roof, parapet and equipment heights, bay spacing, sill levels, cornice depth, fire escapes and street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "NOAA NGS overhead orthophoto, captured 2025-02-05 to 2025-02-08, 0.25 m, CC0. Shows the building standing, a square pale roof with light parapet, a dividing wall across the roof, dark skylights, central mechanical units, a pale roof room near Folsom Street and lower neighbours on both sides. A straight-down model view agreed on the roof wall, skylight pattern, central plant and roof room. Terms: https://www.fisheries.noaa.gov/inport/item/75476"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.39835,37.78465,-122.39681,37.78589&bboxSR=4326&imageSR=26910&size=1000,1000&format=png&f=image",
+      "use": "USDA NAIP overhead photo through USGS The National Map. Capture date not checked. Second check of the white roof, skylight pattern, street trees and neighbours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3735010 has the single address 620 Folsom Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 3735 lot 010. Existing three-storey office, a concrete wall noted in 2002, and a 2022 application for a 65-storey replacement marked withdrawn."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loopnet.com/Listing/620-Folsom-St-San-Francisco-CA/29146720/",
+      "use": "Search summary only, page not opened. Built 1922, renovated 1996, three-storey office."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://therealdeal.com/sanfrancisco/2024/03/11/align-appears-to-ditch-floating-cube-highrise-in-sfs-soma",
+      "use": "Search summary only, page not opened. The replacement tower appeared to be paused in March 2024."
+    }
+  ]
+}

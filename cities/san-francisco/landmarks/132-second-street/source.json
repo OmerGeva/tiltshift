@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/132-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "132-140 Second Street, at Minna Street, a six-story brick loft of 1907 by John Cotter Pelton, recorded as the Excelsior Glove Factory and the Morton Cook Building. Measured: DataSF footprint for location, orientation, cornice edge and rear wing; USGS laser returns, above local ground at 7.15 m, for the main cornice (26.5 m), intermediate cornice (20.9 m), sill lines, roof slope, parapets, fire escape bay, lift housing (28.9 m) and rooftop units. The footprint puts the south party wall 2.2 m too far north. The laser line, which agrees with the parcel depth, is used instead, and a narrow cut trims the neighboring survey building back to it. A plain strip closes the trimmed end where the survey sets that neighbor 1.2 m farther forward. The laser frame was moved 0.5 m toward Second Street so the cornice meets the footprint. The rear wing keeps the footprint size, about 2 m smaller than the laser shows on its south and east sides, to meet the neighbors. Estimated by eye: window, arch and pier sizes, storefront divisions, trim, colors, bracket spacing, fire escape details, wall lamps, equipment types and occupied rooms. The rear, party and light court walls are left blank for lack of evidence. Original stylized geometry. Tenant signs, lettering and the lion-head console ornament are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 5895 (sf16_bldgid 201006.0005896, parcel 3722003). Pack san-francisco/3/2_2/11",
+      "use": "Building location, orientation, L-shaped plan, cornice edge on both streets, rear wing extent and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all returns within 48 m of -122.3993852, 37.7873212",
+      "use": "Street and party wall lines, sill, belt and cornice heights, fire escape position, roof slope, parapets and rooftop equipment above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3722003.pdf",
+      "use": "Identity (Morton Cook Building), address, 1907 date, six stories, L plan, three bays on Second Street and seven on Minna Street, paired double-hung windows, yellow brick surrounds and quoins, arched top floor, belts, cornices and storefronts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/nat1999000894.aspx",
+      "use": "Excelsior Glove Factory name, architect John Cotter Pelton, and December 2019 street photos for materials, colors, window proportions, consoles, brackets, fire escape and the pale south party wall. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo viewed, USDA NAIP via USGS. Export did not state its capture date. Pale L-shaped roof, reddish west edge, dark units near the Minna side, equipment along the south edge and the lower light court to the south. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 3722 lot 003. Six stories, latest listed filing January 2023, 2007 entry storefront work, no demolition found."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3722003, 132-142 Second Street. Parcel size used only to cross-check the laser wall lines."
+    }
+  ]
+}

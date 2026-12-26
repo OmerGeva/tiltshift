@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-aquarium-pier-59/pier-59-aquarium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Pier 59 shed at 1483 Alaskan Way, the main building of the Seattle Aquarium. Measured from 2021 USGS lidar: position, a 22 m wide skewed outline about 121 m long, ridge 15.2 to 15.5 m above the deck, the street false front at 15.9 m, ridge vents to about 16.35 m, monitor and lower roof planes, the small roof step, solar arrays, cafe terrace, bayside addition, pump house and deck edge. The City landmark report gives about 72 by 400 feet, which agrees. Estimated by eye from photos: window and door positions, storey bands, trim, colors, corner entrance depth, umbrellas, lamps, rails and benches. Lit rooms are invented. Sign lettering, the logo and pier number are left out, with a blank fascia, disc and notice board in their place. Pier 60, the Ocean Pavilion, public walks and pilings are not modeled. The small low structure against the south apron is separate and stays with the live map. The map also draws a service lane along the south apron. The survey shows open pier deck there, so the deck keeps its measured edge. Overhead comparison used federal NAIP imagery that predates removal of the Alaskan Way Viaduct in 2019. Newer King County and Seattle aerials are licensed from EagleView or Pictometry, so they were not opened.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT nodes to depth 10 that meet the box -122.3455,47.6062 to -122.3405,47.6092. Noise classes 7 and 18 left out. Origin at EPSG:3857 -13619164.2, 6041788.5. Heights above the pier deck median, 4.82 m in the survey datum.",
+      "use": "Position, skewed outline, both false front profiles, roof planes and step, monitor, vents, solar arrays, balcony, pump house and deck edge.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3455,47.6062,-122.3405,47.6092&bboxSR=4326&imageSR=3857&size=1400,1246&format=jpgpng&f=image",
+      "use": "USGS National Map NAIP Plus overhead, capture date not returned by the service, before the 2019 viaduct removal. Skewed ends, long monitor, two solar arrays on the south slopes toward the street, open deck at the bay end, Pier 60 attached on the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattleaquarium.org/explore-the-aquarium/campus",
+      "use": "Current name, address, open status, separate Pier 59, Pier 60 and Ocean Pavilion buildings."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/departments/neighborhoods/historicpreservation/landmarks/relateddocuments/desrptpier59.pdf",
+      "use": "City landmark report, read through search excerpts because the file refused automated access. About 72 by 400 feet, parallelogram plan, timber frame, wood siding, two rows of clerestory windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.historylink.org/file/2203",
+      "use": "2006 to 2007 rebuilding of the shed and restored street front."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Pier_59_-_01.jpg",
+      "use": "Joe Mabel, 2008, CC BY-SA 3.0. Street front bays, arch, cornice, trim colors, open corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Pier_59_-_02.jpg",
+      "use": "Joe Mabel, 2008, CC BY-SA 3.0. North corner windows, clerestory rhythm, notice board."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Aquarium_exterior,_May_2018.jpg",
+      "use": "2018, CC BY-SA 4.0. Corner entrance, cafe terrace, south windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_in_July_2024_-_18.jpg",
+      "use": "2024, CC BY-SA 4.0. South side bays, doors, transom strip, ridge vents, pump house."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_in_July_2024_-_14.jpg",
+      "use": "2024, CC BY-SA 4.0. Bayside false front and low addition."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:February_2024,_Seattle,_WA_-_079.jpg",
+      "use": "2024, CC BY-SA 4.0. North side windows, doors, stack."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Aquarium_2025a.jpg",
+      "use": "2025, CC BY-SA 4.0. Shed standing in its current form."
+    }
+  ]
+}

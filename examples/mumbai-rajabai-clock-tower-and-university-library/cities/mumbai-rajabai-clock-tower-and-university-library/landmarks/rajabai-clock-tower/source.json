@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "mumbai-rajabai-clock-tower-and-university-library/rajabai-clock-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "University Library and Rajabai Clock Tower, University of Mumbai Fort campus, 1869-78. Published measurements: total height 280 ft (85.34 m), tower stages of 68, 118 and 94 ft, a 26 ft carriage porch, a 28 ft vestibule and two 56 by 27.5 ft rooms. The 46.2 m library length and 11.5 m tower base add estimated wall thicknesses to those figures. Two individual Google Open Buildings matches at 0.85 confidence or above set the approximate wall lines, cross axis and bearing. They are machine inferred, not surveyed. Position is estimated to about 5 m. Eaves at 11.3 m, ridge at 17 m, stair turrets near 21.5 m, loggia depth, bays, window sizes and all ornament are estimates judged by eye from photos. The statues are left out and the dials have plain ticks without numerals. Lit rooms are invented. The replacement mask extends 5 m past the tower to the south and west because of the position uncertainty, so that the live map's separate small block overlapping the porch corner is left out. Photos show open driveway there. The block is probably the map's copy of the tower, which was not confirmed. No street, drive or neighbor is modeled. No usable permitted top-down photo was found on 2026-12-25. A web search found no openly licensed Mumbai municipal orthophoto, Commons filenames in the tower category showed no overhead view, and commercial maps were not used. Copernicus Sentinel-2 scenes at 10 m were tested for the tower shadow, but the result was inconclusive and shaped nothing. Roof layout therefore relies on a high oblique and an 1870s photo.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-3bf",
+      "record": "7JCJWRHJ+W3PH, Open Buildings v3 confidence 0.8516",
+      "use": "Individual match for the north half of the library, 15 by 18 m. Sets its east and west wall lines and approximate north end.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-3bf",
+      "record": "7JCJWRHJ+V4XJ, Open Buildings v3 confidence 0.8557",
+      "use": "Individual match for the east projection, 9.5 by 10.4 m. Sets the approximate cross axis and the width of the projection.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-3bf",
+      "record": "7JCJWRHJ+H4CP, Open Buildings v3 confidence 0.8634",
+      "use": "Neighboring Convocation Hall. Used for the shared bearing of the campus row and to rule it out as the library.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Rajabai_Clock_Tower",
+      "use": "Current name, campus, dates, buff Kurla stone, and the published stages of 68, 118 and 94 ft (280 ft in all), 26 ft porch and two 56 by 27.5 ft rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q7285587.json?revision=2547048574",
+      "use": "Identity check only. Its P625 point is quoted to one arc second and imported from Wikipedia. It falls about 16 m from the modeled tower and was not used for placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:University_of_Bombay2.jpg",
+      "use": "West front and south stair turret by eye. Balcony, tall traceried window, corbelled gallery, paired lancets, dial gable, loggia arcades, stone cone."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bombay_University_buildings_in_the_1870s.jpg",
+      "use": "Library from the southeast by eye. Gabled ends, corner pinnacles, two window tiers, balustrade, canted east bay, coped cross walls and tiled roofs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mumbai_Image_from_BSE_13th_Floor.jpg",
+      "use": "High oblique from the east by eye. Tower centered behind the library ridge, red roofs, cross gable and relative stage heights. Not a top-down photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Rajabai_Clock_Tower._Fort_campus_of_the_University_of_Mumbai.jpg",
+      "use": "Belfry gables, pinnacles, crocketed spire and dial by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Rajabai_Clock_Tower_from_Convocation_Hall.jpg",
+      "use": "South gable window and its position east of the tower."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "philadelphia-betsy-ross-house/betsy-ross-house",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Betsy Ross House, 239 Arch Street, a standing museum house. The model covers the gabled front house, its stair hall and the shed-roofed rear rooms up to the rear chimney. The porch wing behind and the 1965 museum shop are separate buildings and are left to the live map. Measured from 2015 lidar: position, 9 degree clockwise turn, 5.5 m front, 6.8 m front house depth, 9.8 m ridge, 46 degree roof slopes, both shed dormers, 11.05 m front chimney top, 5.8 to 5.1 m stair hall roof, 7.0 to 6.0 m rear roof, 8.85 m rear chimney, 3.6 to 3.2 m east lean-to and the line of the flagpole. Planes agree within about 10 cm. Tree cover makes the rear corners accurate to about 0.3 m. Estimated by eye from street photos: window, door and shutter sizes, pent eave and cornice profiles, cellar hatch, downspout, chimney widths and colors. The rear, east and stair hall openings, door and lean-to posts are assumed because no clear photo was found. Lit windows are illustrative. The hanging flag has a plain canton and the fire mark is a blank oval. Lettering, banners, seasonal bunting and signs are left out. The ground is modeled flat, though the courtyard is up to 0.5 m above the sidewalk. City building outlines reserve all rights, so they were used only to see which structures are recorded separately. The Wikidata position was rejected because it is imported and too coarse.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 EPT, 21 nodes to octree depth 11 around 39.9523, -75.1446. 79,958 returns in the block, noise class 7 excluded. Heights relative to class 2 ground at the Arch Street front.",
+      "use": "Position, angle, wall extents, roof planes, dormers, chimneys and measured heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2025/MapServer/export?bbox=-75.14480,39.95217,-75.14445,39.95244&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "City of Philadelphia orthophoto on PASDA, flown April to May 2025. Overhead comparison only. Tan shingled gable parallel to the street, one dormer on each slope, chimney at the west end of the ridge, white flagpole frame, lower gray rear roof, narrow lean-to on its east side, and an open passage before the tall east neighbor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/LI_BUILDING_FOOTPRINTS/FeatureServer/0",
+      "use": "City building records. Address check, and that the house, porch wing and shop are recorded as separate structures. No coordinates or dimensions used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Betsy_Ross_House",
+      "use": "Address, about 1740 front, 1937 restoration with replaced dormer and moved door, 1965 annex and current museum use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Betsy_Ross_House_from_Arch_Street_in_Philadelphia.jpeg",
+      "use": "Street front in July 2026. Standing condition, bays, paired shutters, pent eave, cornice, dormer, hatch and door positions, and roof and brick colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Betsy_Ross_House_(53572939795).jpg",
+      "use": "South and west sides in February 2024. Blank cream party wall, lower rear rooms, both chimneys and white trim."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Betsy1.JPG",
+      "use": "South and east sides in 2010. Dormer cheeks, flagpole brace, coved pent eave, downspout, hatch and cream east gable."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_de_Betsy_Ross-2023_01.jpg",
+      "use": "Courtyard in September 2023. The porch wing and shop as separate gabled buildings behind the house."
+    }
+  ]
+}

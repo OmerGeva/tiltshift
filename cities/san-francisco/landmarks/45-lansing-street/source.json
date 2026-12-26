@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/45-lansing-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Jasper, 45 Lansing Street (also 43 Lansing Street in city address records). Original stylized reconstruction of the completed 39-storey residential tower and its podium. Measured from public laser returns, above local ground at about 27.2 m NAVD88: 45.0 degree building angle, tower and podium extents, splayed north-east glass wall, main roof at 122.5 m, white rim at 126.1 m falling to about 124 m, glass corner and core wall at 131.6 m, plant levels, podium at 9.7 to 26.1 m, balcony stack positions and a storey spacing near 3.02 m. The city footprint gives an 87.1 m median height and a plain outline, so the laser survey takes precedence for form. Estimated: window strip and pier widths, slab depths, frame and storefront layout, Lansing Street wing openings, west side bay widths, finish colors, room lighting, planted panel patterns, small rooftop units and davit shapes. Balconies are drawn as projecting slabs rather than recesses. Sign lettering and logos are left out; sign areas are blank. Overhead check: the NOAA 2025 orthophoto was opened and compared with a north-up straight-down model view. The raised pale core roof on the west side, pale plant roof, open plant wells, low north-west deck, thin pale rim and davits agree in layout. The photo shows the tower leaning in perspective with the north well in shadow, so smaller equipment there is simplified. The newer building at 390 First Street and the neighbor at 81 Lansing Street are not modeled or replaced.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photo. NOAA National Geodetic Survey 2025 orthophoto, tile 534000e4182000n, captured 5-8 February 2025, 0.25 m, CC0. Observed the glass-edged north corner, open plant well, raised white core roof at the west, white Harrison and First Street rims with davits, pale roofs over the plant and the separate stepped building at 390 First Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/45_Lansing_Street",
+      "use": "Name, address, completed status, 39 floors, 400 ft roof and 430 ft overall height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:45_Lansing_Street,_San_Francisco.jpg",
+      "use": "Harrison and First Street sides in August 2015. Checked order of piers, window strips and balcony stacks, slab bands on the upper storeys, falling white rim, grey screen, glass corner and davits."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2021/01/number-50-jasper-at-45-lansing-street-soma-san-francisco.html",
+      "use": "Height, floor count, white metal panels and curtain wall. Photos viewed for the Harrison garage storey, recessed pool floor, framed bays, west side and sloping crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.crescentheights.com/portfolio/jasper",
+      "use": "Developer page. Photos viewed for the planted panels, recessed balconies with glass guards and the glass corner at night."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.crsi.org/case-studies/jasper-45-lansing-street/",
+      "use": "Construction photos viewed for the Lansing Street bay order and rooftop steel. Facts on concrete slabs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Address check only: parcel 3749059 is listed as 43 and 45 Lansing Street. No parcel geometry is used."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1911, sf16_bldgid 201006.0001912. Pack san-francisco/3/3_2/7",
+      "use": "Site identity, outline check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, box centred on -122.3937431, 37.7858886, 75 m half-width",
+      "use": "Building angle, tower and podium extents, storey spacing, roof, parapet, screen and plant heights, ground height.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

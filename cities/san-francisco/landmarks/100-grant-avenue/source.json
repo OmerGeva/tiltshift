@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/100-grant-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The joined property at 100-120 Grant Avenue, 88 Geary Street and 77 Maiden Lane (block 0310, lots 013, 014 and 015), once the Livingston Brothers store. City permits describe the three lots as one building, so one model replaces all three survey footprints. Outline and mask from DataSF. Wall planes, opening positions, sills, ledges, fire escapes, roof levels, skylights, plant and masts measured from USGS laser returns, rounded to about 0.1 m, above a street datum of 15.8 m NAVD88. Measured: main roof 26.0 m, Geary parapet 28.2 m, upper roof 29.8 m, highest parapet 36.1 m, mast 35.2 m. Estimated: storefront divisions, window mullions, reveal depth, moulding profiles, exact colors, the sources of light at night, the front details of 88 Geary Street and the upper Maiden Lane front, since no open photo showing them clearly was found. The upper roof is drawn level where the survey varies by up to 0.6 m. Small roof equipment is simplified. Signs and brand marks are omitted. The NOAA overhead photo was viewed for roof layout only and was neither traced nor measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered rows 5965, 19986 and 5507 (zero-based, sf16_bldgid order), buildings 201006.0005966, 201006.0019987 and 201006.0005508, parcels SF0310015, SF0310014 and SF0310013. Pack san-francisco/3/1_2/203, 208 and 206",
+      "use": "Building identity, lot outlines, street orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, within 50 m of -122.40475, 37.78812",
+      "use": "Street wall planes, window openings, sills, ledges, fire escapes, parapets, roof levels, skylights, plant and masts.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "NOAA National Geodetic Survey orthophoto, 0.25 m, captured 2025-02-05 to 2025-02-08. Checked one connected white roof, the row of dark roof monitors in the light well, the vaulted skylight, two sloped glazed panels above Geary Street, small skylights, plant by the light well, the higher northeast stair tower and the eleven window bays on Grant Avenue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Provider, capture dates and terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco,_CA,_USA_-_panoramio_(51).jpg",
+      "use": "Geary Street looking east from Grant Avenue, January 2016. Cream stone with banded piers, string course, main belt moulding, dark windows, grey fascia over the shops and black fire escapes on the corner building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Rainy_Day_(11395179386).jpg",
+      "use": "Maiden Lane front: banded cream stone and a dark stone shopfront at the west, plain cream wall with steel windows farther east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0310&lot=015",
+      "use": "Permit records: a 2002 seismic upgrade covering all three lots that function as one building, seven storeys, storefront work on Grant Avenue through 2026 and no demolition."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?mapblklot=0310015",
+      "use": "Active parcel at 100 to 120 Grant Avenue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0310015&closed_roll_year=2024",
+      "use": "Assessor record: 100 to 118 Grant Avenue, commercial retail, built 1920."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gocodebook.com/library/us/ca/san-francisco-planning/part-xvi/article-11-preservation-of-buildings-and-districts-of-architectural-historical-and-aesthetic/sec.-1125.-severability/appendix-d-to-article-11",
+      "use": "Planning Code listing of 100 Grant Avenue as Livingston Brothers and 88 Geary Street as Cailleau, lots 13 to 15."
+    }
+  ]
+}

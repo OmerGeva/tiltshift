@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "london-middle-temple-hall",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot for Middle Temple Hall, Temple, London. A Wikidata point and one generalized Ordnance Survey block outline locate the building.",
+  "datasets": {
+    "hall-position": {
+      "name": "Wikidata contributors, Middle Temple Hall (Q17526789)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q17526789.json?revision=2198705024",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 position from P625 only, citing the National Heritage List for England.",
+      "sha256": {
+        "Q17526789.json": "fe9ec4396f66e54dc61ba4e45ffea9e2832a46c4c267a19a0f8d64b02a11db2d"
+      }
+    },
+    "os-openmap-local-tq": {
+      "name": "Ordnance Survey OS OpenMap Local, TQ buildings",
+      "terms": "OGL-3.0",
+      "termsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "url": "https://api.os.uk/downloads/v1/products/OpenMapLocal/downloads?area=TQ&format=ESRI%C2%AE+Shapefile&redirect",
+      "credit": "Contains Ordnance Survey data © Crown copyright and database right 2026. OS OpenMap Local, TQ buildings. Adapted for approximate placement.",
+      "sha256": {
+        "opmplc_essh_tq.zip": "0271ac90feaf041d9af7b1f3bab0ec99765e6f843d6f9e24c50500e2a25bb418"
+      },
+      "use": "Orientation, north edge and outer limits of the west wing of one generalized block outline. Approximate placement only."
+    }
+  }
+}

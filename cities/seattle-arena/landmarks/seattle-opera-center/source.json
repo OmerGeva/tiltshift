@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-arena/seattle-opera-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original stylised model of the Seattle Opera Center at 363 Mercer Street (NBBJ, completed 2018). Measured from 2021 USGS lidar: position, bearing, outline including the south wing and the angled Mercer Street end, ground level, main roof 14.4 m, upper roof 18.0 m, angled end 20.4 m, thin roof screens 20.5 m, southeast terrace 5.7 m, and the extents and tops of the larger rooftop units. Estimated by eye from photographs: overhang depth, hall, gallery, office and shop window layout, floor levels, scrim edges, brace, steps, planting, loading doors and colours. Metal scrim tiles are enlarged to about 1.1 by 0.74 m with an invented pattern. Rooftop unit types and louvres are simplified, and small units under 1 m are omitted. The site is drawn flat at Mercer Street level, while the real loading yard is about 2.2 m lower. The live map check reports a service road touching the lot at the south wall. The lidar shows paved yard directly against that wall, so the lot already stops 0.4 m from the building and the finding is expected. The address sign wall is left blank. McCaw Hall, its stage tower and its loading area are not part of this model. The site lies inside the area of the seattle-arena pack, which has only a generated building here. Overhead comparison: the 2023 NAIP photo agrees on the roof steps, equipment strip, angled southeast edge, south wing and Mercer Street end.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT first returns within 130 m of 47.6243 N 122.3493 W",
+      "use": "Site, bearing, outline, ground level, roof and screen heights, rooftop unit positions",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "terms": "reference-only",
+      "use": "USDA NAIP overhead orthophoto, captured 2023-10-07, 0.6 m. Viewed for roof layout: white main and upper roofs, equipment strip between them, angled roof edge at the southeast terrace, small units on the upper roof, south wing and the join to McCaw Hall. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.nbbj.com/work/seattle-opera-at-the-center",
+      "terms": "reference-only",
+      "use": "Identity, program and photographs: corner glass hall, scrim density, gallery over the entrance, folded wall and opening beside McCaw Hall, colours and lighting."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.metalarchitecture.com/?p=4891",
+      "terms": "reference-only",
+      "use": "Four storeys, 105,000 sq ft, blue metal panels and backlit perforated scrim, photograph of the corner and steps."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.seattleweekly.com/?p=135777",
+      "terms": "reference-only",
+      "use": "2018 opening, address at 4th Avenue North and Mercer Street, photograph of the 4th Avenue side, costume shop and top-floor office windows."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.seattle.gov/documents/departments/opcd/designcommission/projectarchive/copyofseattledesigncommission-2016.02.18seattleoperapresentation.pdf",
+      "terms": "reference-only",
+      "use": "2016 concept design, viewed to understand which wall is which: scrim path along 4th Avenue, roof terrace, loading yard. No plan or elevation was traced or scaled, and the built photographs take precedence."
+    }
+  ]
+}

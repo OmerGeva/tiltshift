@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-arena/seattle-repertory-theatre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Seattle Repertory Theatre, now styled Seattle Rep, 155 Mercer Street at Seattle Center. One building holds the 1983 Bagley Wright Theatre and the 1996 Leo K. Theatre. Measured from 2021 lidar, with zero at the east entrance plaza (38.3 m): north-aligned plan about 55 by 107 m without the covered walk; fly tower roof 23.74 m and rim 24.15 m; auditorium 14.5 m; main roof 7.87 m; lobby terraces at 4.75, 7.31, 9.76 and 12.66 m; curved bay 14.66 m; Leo K. hall 10.34 m with its curved north and east walls; drum 14.4 m across at 5.98 m; low entrance roof 3.9 m; covered walk 8.8 m wide at 4.63 m; main rooftop units, light well and south stair. Fitted from the returns: a 6.9 m radius for the bay and 7.2 m for the drum. Estimated by eye: band heights and paint colors, joint spacing and width, window sizes and divisions, fascia and soffit depth, door bays, walk posts, the openings beside the south stair, small vents and hatches, and occupied rooms. No usable street photo of the west and north walls was found, so they are plain banded stucco. The site is modeled flat; the real ground is about 3.6 m higher on the west side and 0.7 to 1.1 m lower at the north and south ends. The exterior neon artwork by Stephen Antonakos is left out, along with all lettering and banners. Red copings and joints are architectural and kept. Wikidata Q7442163 was not used because its position is an unsourced import from Wikivoyage. Neighboring Cornish Playhouse and other Seattle Center buildings are outside this model. Lighting is illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 30 nodes to octree depth 11 within 90 m of 47.6241, -122.3534. 412,050 returns in the block. Noise classes 7 and 18 excluded. Heights relative to the entrance plaza, 38.3 m.",
+      "use": "Position, wall extents, roof levels, parapets, curved bay, drum, covered walk, rooftop equipment and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "USDA NAIP aerial photo, 60 cm, captured 2023-10-07. Overhead comparison only. Pale fly tower west of the auditorium, stepped lobby roofs around a curved east bay, white covered walk to the northeast, round drum at the southeast, waving Leo K. roof edge and rooftop units. No pixels were measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_the_Space_Needle_0175.jpg",
+      "use": "View from the southeast. Graded green stucco with fine joints, red copings, clay-colored Leo K. hall, recessed bay window, ribbon windows over the terraces, posts of the covered walk."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Memorial_Stadium_0174.jpg",
+      "use": "Second view from the Space Needle. Terrace order, dark base, roof screen and hatch groups on the fly tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattlecenter.com/Documents/About/PlansAndProjects/LandmarkStudy_Seattle%20Center.pdf",
+      "use": "Seattle Center Historic Landmark Study, 2013, page 41. Address block, painted stucco, stepped and curved walls, horizontal banding, glazed southeast entrances, 1996 addition and covered walk. Photo checked for the red-framed glass, clay drum and south stair."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/20872",
+      "use": "NBBJ design, 1982 to 1983. Graduated greens with red-brown joints. Identifies the exterior neon as an artwork."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattlerep.org/plan-your-visit/venue",
+      "use": "Current name Seattle Rep, 155 Mercer Street, and the theaters in use."
+    }
+  ]
+}

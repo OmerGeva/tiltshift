@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "mumbai-jaslok-hospital/jaslok-hospital",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Jaslok Hospital and Research Centre, 15 Dr. G. Deshmukh Marg (Peddar Road), Mumbai 400026, opened 1973 and operating. MEASURED INPUT: only the low front block comes from permitted data, one Open Buildings v3 outline (7JCJXRC5+MW8H, confidence 0.9461), about 27.1 by 14.1 m turned 5.4 degrees. It is machine inferred, not surveyed. ESTIMATED: the tower is missing from the high-confidence outlines. Its 56 by 18 m plan and its place directly east of the front block, reaching further south, are estimates from the bay count, assumed 3.3 m bays, the arrangement in the hospital's photograph and a coarse overhead check. Expect errors of several metres. Published height 76 m and 21 floors guide the 72 m main roof and plant to 76 m. Storey height, front terrace depth beyond the outline, canopy, service yard, roof plant plan, end walls and the entire rear elevation are estimates. The model shows the building as photographed, not the proposed reclad and front extension in consultant renderings. The sign band is blank. OVERHEAD: a 12 December 2026 Sentinel-2 image was inspected. At 10 m resolution it shows a bright north-south slab just east of the matched block but no roof detail. BMC and Bhuvan map services did not respond and OpenAerialMap listed nothing here, so no detailed permitted overhead was available.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-3bf",
+      "record": "7JCJXRC5+MW8H, confidence 0.9461, individual footprint",
+      "use": "Centre, 5.4 degree orientation and approximate 27.1 by 14.1 m plan of the low front block. Anchor for the estimated tower position.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://jaslokhospital.net/about-jaslok",
+      "use": "Hospital's own page. Current name, address, 1973 inauguration and Peddar Road location."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.jaslokhospital.net/uploads/images/about_us/01about.jpg",
+      "use": "Hospital's own street-front photograph, date unknown. Bay grouping, five white fins, sunshades, windowless upper storey, blue top windows, front block, canopy, awnings, yard and tank. Judged by eye only, no image copied or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hosmac.com/projects-item/jaslok-hospitalmumbai/",
+      "use": "Consultant's renderings. Narrow end walls with stacked short windows. The proposed recladding and extension are not modeled."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skydb.net/building/955629587/jaslok-hospital--research-centre-india",
+      "use": "Published 76 m height, 21 floors and 1973 completion, read from the search listing because the page refused direct access."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6161662.json?revision=2560755696",
+      "use": "Identity and approximate location check, about 12 m from the matched outline. Its coordinate cites English Wikipedia, so it was not used for placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/BB/2026/12/S2C_43QBB_20261212_0_L2A/TCI.tif",
+      "use": "Copernicus Sentinel-2 true color, captured 12 December 2026, 10 m resolution. Overhead check of the slab east of the front block and its north-south run. Contains modified Copernicus Sentinel data 2026. No outline traced."
+    }
+  ]
+}

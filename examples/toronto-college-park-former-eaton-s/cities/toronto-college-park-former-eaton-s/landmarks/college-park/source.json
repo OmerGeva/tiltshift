@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "toronto-college-park-former-eaton-s/college-park",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of College Park, 420-444 Yonge Street and 1-23 College Street, Toronto, built 1928-1930 as Eaton's College Street. MEASURED: position, orientation, plan outline and roof-part outlines, ground elevation 98.8 m and overall maximum height 56.2 m come from City of Toronto 3D Massing 2026, building 2442 (City Planning), illustrative data that gives one height for the whole building. ESTIMATED: every intermediate height, because the massing records no height per part. Judged by eye from public photos and floor counts: string course 9.6 m, main cornice 37 m, seventh-floor parapet 46 m, auditorium roof 50.5 m, corner penthouse 49.4 m, Yonge wing 16.2 m, arch pavilion 17.5 m, apartment roof 44.6 m and its penthouse 48.4 m, rear link 13.2 m. The 56.2 m maximum is assigned to the walled cooling plant. Bay widths, the position of the arch along Yonge, doors, window sizes, colors, roof equipment, flagpoles and lit rooms are also estimates. The model includes the 7-storey store, the 3-storey Yonge wing, and the 10-storey 1978 apartment slab, which share one survey record. Council reports of 2026 approve removing the slab for new towers. No completed demolition was found, so the standing condition is shown. The adjoining 777 Bay Street complex (survey 2508) is separate and excluded. Lettering, logos, banners and figurative carving, including the keystone head and door reliefs, are left out. Sign canopies are blank. The sloped rear atrium glazing is simplified to the surveyed outline. Overhead: the City 2024 orthophoto was opened and compared by eye only. No pixels were traced or measured.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "toronto-massing-2026",
+      "record": "Building ID 2442, source City Planning, WGS84 shapefile record indices 2248807-2248826",
+      "use": "Placement, orientation, outline of the 7-storey block, Yonge wing and apartment slab, roof-part outlines, ground elevation 98.8 m and maximum height 56.2 m",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/387b2e3b-2a76-4199-8b3b-0b7d22e2ec10/resource/41b2075d-1aad-4b17-9f61-7bf2de404cd8/download/3dmassingshapefile_2026_wgs84.zip",
+      "terms": "OGL-Toronto",
+      "termsUrl": "https://open.toronto.ca/open-data-licence/",
+      "credit": "Contains information licensed under the Open Government Licence – Toronto. City of Toronto, 3D Massing 2026. Adapted for illustrative placement and dimensions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2024_color_8cm/MapServer",
+      "use": "City of Toronto aerial imagery, 2024. Overhead check of roof layout: reddish membrane at the Yonge and College corner, grey western roof, cooling units in a walled well, open steel frame, ducts, skylight, auditorium roof, slab penthouse, terrace pavilion and the join with 777 Bay Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.toronto.ca/legdocs/mmis/2026/pb/bgrd/backgroundfile-287254.pdf",
+      "use": "City staff report, 2026. Address, dates, 7-storey store, 3-storey wing, 10-storey 1978 apartment block, proposal status. Photos on pages 19-22 viewed for bay counts, materials, side walls and roof features."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.toronto.ca/legdocs/mmis/2026/te/bgrd/backgroundfile-288048.pdf",
+      "use": "City rental demolition report, 2026. Confirms the ten-storey late-1970s apartment extension at 424 Yonge Street and its proposed, not completed, removal."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Eaton%E2%80%99s_College_Street_Store_-_Toronto_-_ca_1930.jpg",
+      "use": "Circa 1930 exterior view. Order of cornices, eight Yonge and nine College bays, four window rows within the pilasters, shopfronts and entrances."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://manchesterhistory.net/architecture/1930/collegepark.html",
+      "use": "Photos of 2013 checked for stone color, bronze cresting, roundels, west wall windows, arch and lanterns. Not copied."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/College_Park_(Toronto)",
+      "use": "Current and former name, corner location, architects, Tyndall limestone, granite and monel metal."
+    }
+  ]
+}

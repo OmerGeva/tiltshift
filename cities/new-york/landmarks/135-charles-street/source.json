@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "new-york/135-charles-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of the former Ninth Precinct station. NYC footprints give a 23.3 m frontage, 19.6 m maximum depth and 24.0 m roof height. Simplified CityGML planes give the 20.7 m recessed center, 21.8 m wings, 21.4 m rear and 24.8 m stepped rooftop volume. The Landmarks Commission describes five stories above a basement. The west openings span the lower two stories with a dividing spandrel. The east base has an infilled entry. Estimated sill levels, stone details, portico, windows, stair, awning, deck furnishings, parapets, equipment and lighting. Side and rear bays and roof access details are illustrative. The rooftop volume has no assumed residential window row. The separate rear building remains in the survey.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "nyc-footprints",
+      "record": "BIN 1011845, DOITT 840548, BBL 1006320031",
+      "use": "Position, footprint, street alignment and 78.75 ft roof height.",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-pluto",
+      "record": "BBL 1006320031, 133 Charles Street",
+      "use": "Lot identification. PLUTO reports six floors. The landmark designation and photos govern the historic street elevation.",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "data",
+      "dataset": "nyc-model",
+      "record": "DOITT 840548, full tile 3/-3_-1 building 49",
+      "use": "CityGML roof planes via the city pack, simplified and aligned to the footprint.",
+      "url": "https://data.cityofnewyork.us/d/tnru-abg2",
+      "terms": "NYC-Open-Data",
+      "termsUrl": "https://www.nyc.gov/opendata/get-started/FAQs"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2024/MapServer/tile/20/394161/308724",
+      "use": "NYC OTI 2024 orthophoto, exact day unknown. Pale stepped roof, dark western terraces and a pale northeast corner, front recess, small equipment on the southeast and a gap before the rear structure. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://media.villagepreservation.org/wp-content/uploads/2020/04/15074254/10_Ten-Years-A-Thousand-Buildings-10-16-2013.pdf#page=65",
+      "use": "Village Preservation photograph of Le Gendarme at 135 Charles Street. Cream brick, stone base, paired windows, roundels, central arches, columned entry and dome canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://media.villagepreservation.org/wp-content/uploads/2024/05/07150218/John-T.-Krawchuck-Thesis-On-Edge-The-West-Village-Waterfront.pdf#page=119",
+      "use": "Krawchuck, page 115. Former precinct identity, projecting wings, upper arched pairs and central steps."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://media.villagepreservation.org/wp-content/uploads/2020/03/15123050/Greenwich-Village-Historic-District-Extension-I-Designation-Report.pdf#page=46",
+      "use": "NYC Landmarks Preservation Commission, Greenwich Village Historic District Extension, pp. 46\u201347. Five stories and basement, fifth-floor arches, asymmetrical lower openings, west spandrel, converted east patrol door, basement grilles, red brick side walls and cornice. Photo checked visually."
+    }
+  ]
+}

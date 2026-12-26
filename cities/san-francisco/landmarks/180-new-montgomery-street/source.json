@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/180-new-montgomery-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "180 New Montgomery (address spans 170-180), the eight-story former San Francisco Furniture Exchange of 1920 at Howard and Natoma streets. DataSF gives the parcel footprint and mask. USGS laser returns, taken from local ground near 8.4 m, give the wall faces, main roof at 30.2 m, cornice 31.0 m, lift house 37.1 m, brick-colored shaft 37.4 m, flagpole 35.5 m, plant outlines, window columns at 1.94 to 2.02 m spacing (24, 18 and 20 per street front), sill and head levels, the ground piers, the entrance recess and two blade sign positions. The slight roof camber is flattened. Wall depths, storefront infill, stair openings, plant shapes, colors and night lighting are estimates. The use of the brick-colored shaft is unknown. Terra cotta scrolls are reduced to plain lozenges and panels. Signs are blank, with no lettering or logos.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, 5 to 8 February 2025, CC0-1.0 per https://www.fisheries.noaa.gov/inport/item/75476. Checked the pale roof, square lift house with gray sunken deck, paired duct runs on both sides, rear plant group, small brick-colored shape at the rear stair, service lot notch and lower rear neighbors. A mosaic seam cuts the Howard corner of the photo. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfmea.sfplanning.org/2008.0586E_Appendix%20HR.pdf",
+      "use": "Planning Department historic resource evaluation, section ES-28. Identity, architect Kenneth MacDonald Jr., 1920, 11, 8 and 9 bays, recessed entry, infilled storefronts, terra cotta spandrels and cornice, steel casements on Natoma Street, blank southwest wall and added stair tower. Photos viewed for facade rhythm and color. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3722022 spans 170 to 180 New Montgomery Street. Address check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor record 3722022, 2025 roll. Eight stories, built 1920, commercial office. Current existence check only."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001175, mblr SF3722022. Filtered row 1174, pack san-francisco/3/2_2/70",
+      "use": "Location, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to depth 11, 110 m square centred on -122.3995214, 37.7862625",
+      "use": "Wall faces, window and floor spacing, roof levels, rooftop plant, flagpole and maximum height above local ground.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

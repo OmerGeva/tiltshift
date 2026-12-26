@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/16-jessie-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "One Ecker, 16 Jessie Street, a four-storey brick warehouse of 1906 converted to 51 homes, on an L-shaped lot between Jessie, Ecker and Stevenson. City records show it standing, with an exterior repair permit issued in July 2026. Original stylized reconstruction. Measured from the DataSF footprint and USGS laser returns, above street ground at 5.6 m in the survey: outline and rotation, seven bays on Jessie and Ecker and five on Stevenson, upper sills at 6.2, 10.3 and 14.35 m, window crowns about 2.65 m higher, 0.3 m brick recesses, parapets at 19.0 m on the streets and 18.5 to 18.8 m behind, the court, raised roof deck at 18.6 m, pergola at 21.1 m, stair head at 24.45 m, two equipment enclosures at 21.1 m and ducts at 19.3 m. Simplified: the roof surface varies by about 0.6 m from 17.5 to 18.1 m and is drawn flat at 17.7 m. Estimated: opening widths to about 0.3 m, corbel steps, glazing bars, street-level doors and sills, the use and railings of the steel gallery at the court mouth, pergola posts, planting, furniture, equipment type and louvres, plain finish of the northeast party walls, all colours and lit rooms. The survey photo dates from 2007, before the conversion. The 2025 overhead photo is mostly in the shade of neighbouring towers, so small roof equipment could not be identified in it. Sign lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 2190, sf16_bldgid 201006.0002191, mblr SF3708121",
+      "use": "Building identity, L-shaped outline, location, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 48 m half-width around -122.3989517, 37.7899233",
+      "use": "Measured wall planes, bay spacing, window sill and head heights, brick recesses, parapets, court, roof deck, pergola, stair head, ducts and equipment heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3708121.pdf",
+      "use": "San Francisco historic survey form for 16 Jessie Street, One Ecker. Checked name, 1906 construction for William H. Crocker, four storeys, five Stevenson and seven Jessie bays, corbelled brick piers, rectangular street-level openings, segmental-arched upper windows with multi-pane steel sash, rowlock sills and flat roof. The 2007 photo was viewed for proportions and colours. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 3708. Checked the 2010 address change from 1 Ecker Place to 16 Jessie Street (201010072545), 51 homes, and exterior brick repairs issued in 2026 (202603107306)."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3708133, from-address 16 Jessie Street, contains the selected building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo. NOAA National Geodetic Survey, captured 2025-02-05 to 2025-02-08, CC0-1.0, terms at https://www.fisheries.noaa.gov/inport/item/75476. Observed the L-shaped pale flat roof, dark court open to the northeast, planted strip along Ecker Street and cleared site to the northeast. Not traced, measured or used as texture."
+    }
+  ]
+}

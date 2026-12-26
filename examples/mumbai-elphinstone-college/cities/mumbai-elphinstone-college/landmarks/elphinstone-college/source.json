@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "mumbai-elphinstone-college/elphinstone-college",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Elphinstone College, 156 Mahatma Gandhi Road, Fort, the 1888 building beside David Sassoon Library, not the older Byculla college. From one machine-inferred Open Buildings record, all approximate: centre, 1.25 degree turn, 77.85 by 52.72 m envelope, and wing depths of 19.05 m (street), 14.47 m (rear) and 12 m (south). That record traces only part of the street wing and none of the north wing, so closing the block round a court is an interpretation, supported by the photos and a 10 m Sentinel-2 view. A published 256 foot facade agrees with the length but gives no source. No measured heights were found. Estimated by eye: 17 m eaves, 20.1 m main ridge, 20.6 m pavilion walls and 28.6 m roof points, 22.6 m terrace, 31.4 m tower walls, 38.2 m tower ridge, all pinnacles, bay widths, openings, porch and balconies. Also assumed: north wing depth, plain rear and courtyard elevations, a flat paved court and the size of the tiled turret behind the north flank. Carved ornament is simplified, the name panel is blank and all lettering is left out. Lit rooms are illustrative. Overhead check: no permitted high-resolution orthophoto was found. The UNESCO aerial photo page and nomination files refused automated access, and Wikimedia Commons searches were rate limited. The Sentinel-2 view confirms tiled roof along the street, rear and south sides but cannot show rooftop equipment, so none is modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-3bf",
+      "record": "7JCJWRGJ+R93X, confidence 0.9073, L-shaped polygon",
+      "use": "Approximate centre, 1.25 degree turn, 77.85 by 52.72 m envelope and the depths of the street, south and rear wings",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://anlassociates.com/projects/elphinstone-college-conservation",
+      "use": "Abha Narain Lambah Associates, conservation architect. Recent colour view from the northeast. Three storeys, two bays per wing, corner pavilions, terrace block, tower with a tiled ridge roof, stone pinnacles, tiled turret behind the north flank, stone and tile colours."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Elphinstone_College_Mumbai.jpg",
+      "use": "Street view from the southeast. Checks the matching south pavilion, first-floor balcony, oriel on the tower and arch counts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Elphinstone_College_and_Sassoon_Library.jpg",
+      "use": "Historic view from the northeast with David Sassoon Library to the north. Checks bay order, porch and north flank. Its lost roof cresting is left out."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bombayheritagewalks.blogspot.com/2013/04/elphinston-college.html",
+      "use": "Current address, 156 M. G. Road, Fort. Designer, supervisor, 1888 completion, ground arcade with two upper floors, materials."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.mumbailive.com/en/civic/elphinstone-college-facade-restored-for-kalaghoda-fest-2025-87465",
+      "use": "Building standing and facade restored for the 2025 Kala Ghoda festival."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://factrail.ai/organizations/elphinstone-college",
+      "use": "Unsourced statement of a 256 foot facade. Used only as a cross-check on the 77.85 m data length."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1333283.json?revision=2564539751",
+      "use": "Identity and address check. Its P625 point is an unsourced Wikipedia import and falls on the street wing. Not used for placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/BA/2026/12/S2C_43QBA_20261212_0_L2A/TCI.tif",
+      "use": "Overhead view. Contains modified Copernicus Sentinel data 2026, captured 2026-12-12, 10 m pixels. Tiled roof appears along the street side as well as the rear and south, round a darker court. Too coarse for roof equipment."
+    }
+  ]
+}

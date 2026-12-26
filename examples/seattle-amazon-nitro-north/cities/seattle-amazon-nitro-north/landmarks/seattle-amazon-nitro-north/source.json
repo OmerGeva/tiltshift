@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-nitro-north/seattle-amazon-nitro-north",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Amazon Nitro North, 2250 7th Avenue, Seattle (city permits use 2200 7th Avenue, Block 21 Tower 1). A 24-storey office tower completed in 2020 and in use. Measured from USGS lidar flown in 2021: centre, 41.2 degree turn, a 41.4 by 65.9 m plan with folded short faces, storey spacing 3.975 m, open corner terrace about 56.9 to 60.8 m above datum, roof deck 97.8 m, parapet 107.8 m, plant roofs 102.2 and 106.8 m, cooling tower, west unit and main duct positions, Bell Street canopy at 6.2 m, plaza gallery roof at 18.05 m. Datum is 7th Avenue and plaza grade, NAVD88 31.9 m. 8th Avenue lies about 5.5 m lower, so the published 113.8 m height, counted from there, agrees. The map is flat and that lower storey is omitted. Returns mirrored inside the glass walls were discarded. Estimated from photos: fin module, lengths, depth and colours, terrace depth and the exact ends of the terrace on the 8th Avenue and Bell Street faces, 8.6 m soffit, columns, gallery frit bands, golden fins, 8th Avenue canopy, shopfronts and night rooms. The skybridge is left to the live map, which already draws it, and Nitro South stays a separate building. Plaza, planting, artwork, public pavements, signs and lettering are left out. Overhead: USDA NAIP 2023 was opened and compared with the straight-down view.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, returns within 45 by 60 m of the tower centre, all depths, noise classes 7 and 18 excluded",
+      "use": "Position, angle, folded plan, floor lines, terrace level, parapet, roof equipment, canopy and plaza gallery",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "terms": "reference-only",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07. Folded short faces, pale roof inside a deep parapet, two offset white plant rooms, cooling tower near the north corner, thin bridge to the south tower. No pixels measured"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.seattle.gov/resource/76t5-zqzr.json?$where=originaladdress1=%272200%207TH%20AVE%27",
+      "terms": "reference-only",
+      "use": "City of Seattle building permits. Block 21 office buildings at 2200 7th Avenue, Tower 1 office floors 6 to 24, works completed 2020"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/nitro-north/31172",
+      "terms": "reference-only",
+      "use": "Seen as a search summary only, the page refused access. Name, 2250 7th Avenue, 113.8 m, 2020 completion"
+    },
+    {
+      "kind": "reference",
+      "url": "https://gly.com/projects/amazon-block-21",
+      "terms": "reference-only",
+      "use": "Two towers, retail at street level, skybridge about 70 feet long"
+    },
+    {
+      "kind": "reference",
+      "url": "https://senecagroup.com/portfolio/nitro-north-and-south",
+      "terms": "reference-only",
+      "use": "Photos of the plaza side. Staggered pale fins, corner terrace, yellow-finned box, fritted bridge, orange soffits, canopies"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.archilovers.com/projects/322279/nitro.html",
+      "terms": "reference-only",
+      "use": "2020 photos of the finished building. Blue fins on the 7th Avenue face, roofline and relation to the south tower"
+    }
+  ]
+}

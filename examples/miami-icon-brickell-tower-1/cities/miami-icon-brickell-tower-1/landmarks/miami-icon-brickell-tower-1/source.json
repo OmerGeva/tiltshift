@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "miami-icon-brickell-tower-1/miami-icon-brickell-tower-1",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Icon Brickell Tower 1, the north tower at 465 and 475 Brickell Avenue, Miami. Completed in 2008 and standing. MEASURED from USGS lidar, above a 1.1 m NAVD88 grade: the four corners of both joined bars (2019 and 2023 surveys agree within about 0.3 m, except 1.2 m at the south corner), slab levels about every 3 m, the taller recessed floors at 66 to 71 and 126 to 131 m on the river bar and 86 to 91 m on the west bar, main roofs at 179.2 and 164.0 m, crown rims at 187.0 and 170.3 m, and the penthouse, cooling plant, west lift housing and ducts. The highest rooftop vents reach about 189 m. The published 179 m height matches the main roof, not the crown. ESTIMATED by eye from reference photographs: bay widths, balcony depth and curve, mullions, crossbar pattern, crown screens, colors, the lower glazed storeys, columns and entrance. The south face of the west bar is the least documented. Lit rooms are invented. The yellow stair light follows a night photograph. The shared podium, pool deck, W Miami hotel and Tower 2 are not modelled. The live map's podium outline touches about 9% of the footprint, because the real podium adjoins the tower, so it stays in place. All signs, lettering and artwork are omitted. Miami-Dade County footprints and address points were used only to confirm identity, because their terms give no redistribution grant.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2019",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT nodes at depth 6 and below, returns within -80.1900..-80.1873, 25.7678..25.7700",
+      "use": "Placement, four corners of each bar, floor slab levels, recessed floors, crown heights and 1.1 m grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2023",
+      "record": "USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz, returns within 75 m of -80.1886, 25.7691",
+      "use": "Rooftop levels and equipment positions, check of the outline and heights",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1902,25.7680,-80.1872,25.7707&bboxSR=4326&imageSR=4326&size=1400,1400&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead image, opened and inspected. No capture date returned. Checked the two joined bars, wide flat white rims, penthouse, four cooling fans, side trenches, ducts and west lift housing. The image leans north to south, so the roofs appear displaced. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/ArcGIS/rest/services/GeoAddress_gdb/FeatureServer/0",
+      "use": "Miami-Dade County address points. 465 and 475 Brickell Avenue share folio 0141381470001 at the north tower. 485 is the hotel and 495 the south tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Icon_Brickell",
+      "use": "Names, 2008 completion, 58 floors, 179 m published height, architect Arquitectonica and the three separate towers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Icon_Brickell_North_Tower_from_Wachovia_Financial_Center_parking_garage.jpg",
+      "use": "North side, about 2010. Bay rhythm, recessed floors, corner frames, base storeys and columns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Icon_Brickell_from_the_north.jpg",
+      "use": "North side, about 2010. Relation of the two bars, crown and hotel podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Icon_Brickell_Downtown_Miami,_31_December_2023.jpg",
+      "use": "Bay side, 2023. Southeast balconies, curved slabs, crown screens and the narrow heel of the west bar."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Icon_Brickell_2020.jpg",
+      "use": "Bay side, 2020. White frame color and stacked tiers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Icon_Brickell_3.jpg",
+      "use": "Night view from the north. Scattered lit rooms and the yellow vertical stair light."
+    }
+  ]
+}

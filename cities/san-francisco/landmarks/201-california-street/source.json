@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/201-california-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "201 California Street, a 17-story office building of 1980 at Front Street. Original geometry from the DataSF footprint and classified USGS 3DEP returns, with heights above the local sidewalk at 3.85 m NAVD 88. Measured from lidar: tower faces 32.4 by 43.2 m, seven bays on the long faces and five on the short faces, two narrow window strips per middle bay, folded corner glass projecting 0.65 m, floor pitch 3.87 m, second-floor ledge 8.9 m, shaft glass 10.65 to 59.5 m, tall crown openings 60.8 to 67.3 m, parapet 69.95 m, roof deck 68.47 m, plant block 74.0 m, lift housing 76.95 m, cooling units about 77 m, second-floor terrace 5.8 m and its outline. Estimated: granite and glass colors, window heads and spandrel split, mullions, depth and glazing of the street arcade, glazing behind the terrace on the west and south sides, planters, railings, louvers, small roof equipment and roof track supports. Lit rooms are illustrative. The blank blade sign has no lettering. A few isolated lidar returns above the north and east parapets, 75 to 76.5 m, may be the permitted telecom antennas. They have no visible support in the survey and are absent from the reference photograph, so they are left out. The low service court south of the terrace and street trees remain with the base map.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "USGS The National Map orthoimagery, mostly USDA NAIP. Exact capture date not given for this tile. Overhead check of the pale rectangular roof, dark opening near the west side of the plant block, dark equipment east of centre, dark recess toward the southeast corner and separation from 255 California Street. No pixels were measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://columbia.reit/portfolio/san-francisco/201-california",
+      "use": "Address, corner of California and Front Streets, 17 stories, 1980 completion, renovations and second-floor terrace. The exterior photograph was used by eye for rose-colored granite, narrow window strips, folded corner glass, large crown windows, pointed second-floor bays and the open street arcade. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll for parcel 0262021, 2025. Confirms 201 California Street, office use, 17 stories and 1980 construction year."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0262 lot 021 through November 2026. Confirms the building is standing and in use, two replacement cooling towers in 2017, and rooftop telecom work."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001942, filtered row 1941, pack san-francisco/3/2_3/24",
+      "use": "Building identity, tower position, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes through depth 10 within 45 m of -122.399024, 37.793029",
+      "use": "Tower faces, bay spacing, floor pitch, window strip and fold profiles, ledges, roof steps, equipment and terrace levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

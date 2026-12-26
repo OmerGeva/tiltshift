@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "san-francisco/572-folsom-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "572 Folsom Street, also 576 Folsom Street, the J. E. Bier Building. A three-story brick commercial loft over a basement, built in 1912 to a design by Salfield & Kohlberg. Measured: a 15.2 by 22.2 m plan and frontage angle from the DataSF footprint, and from USGS laser returns the roof fall (28.6 to 28.2 m NAVD88), stepped side parapets, front parapet (29.67 m), low central gable (30.5 m), cornice level, flagpole top (39.6 m), eight condensing units, duct, vent housing and front sidewalk (15.9 m). Local zero is 15.4 m NAVD88. This puts the front sidewalk on the coarser city terrain, about 1 m below its surveyed elevation, and keeps true heights above the sidewalk. The laser plan sits about 0.8 m southwest of the footprint, and the model keeps the footprint position. By eye from a photograph: three bays, tripartite windows, spandrel diamonds, jack arches, belt and shopfront layout. Estimated: floor lines, window and trim sizes, colors, the dark trim beyond the belt photographed in 2016, dentil and bracket counts, duct shape, the rear openings and all night lighting. No clear photo of the rear or side walls was found. Overhead check: city aerials from 2024 and 2025 were opened and viewed only. Original simplified geometry with no lettering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0011454, MBLR SF3736025. Filtered row 11453. Pack san-francisco/3/3_2/23",
+      "use": "Placement, frontage angle, plan width and depth, and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, 48 nodes through d10, 26 m half-width square centred on -122.3963013, 37.7861679",
+      "use": "Roof fall, stepped parapets, gabled front parapet, cornice, flagpole, rooftop equipment and sidewalk elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, terrain grid around the site in the published city pack",
+      "use": "Ground level at the local origin and the front sidewalk.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3736025.pdf",
+      "use": "City historic survey form, recorded 2007-10-25, with a photo dated 2007-09-24. Name, 1912 date, architect, three stories, three bays, American bond brick, timber shopfronts with doors in the corner bays, tripartite 9/1 and 12/1 sashes, spandrel panels, jack arches, dentil frieze and bracketed cornice. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.sf.gov/api/WMTSCapabilities.xml",
+      "use": "City of San Francisco overhead photos, layers p2025_rgb8cm and p2024_rgb8cm, exact days not given. Checked pale roof, two rows of round-fan condensers, slim duct with square hood, flat hatch, vents by the northeast parapet, the narrow gap at the rear and the separate neighbors on both sides. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://storage1.openstreetcam.org/files/photo/2016/6/2/proc/7021_b584c_574fbd6813408.jpg",
+      "use": "KartaView street photo, 2016-06-01. Northeast edge of the front: red brick and dark slate belt cornice, beside the pale bay-windowed 568 Folsom Street. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 3736025: 572 to 576 Folsom Street, office, built 1912, still on the roll. It lists four stories, which appears to count the basement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Address points 572 and 576 Folsom Street on parcel 3736025."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3736025 contains the footprint."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits: three existing stories, basement offices, structural strengthening completed 2000, reroofing completed 2020 and interior work issued 2017. No demolition permit in the results."
+    }
+  ]
+}

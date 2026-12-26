@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "miami-the-mark-on-brickell/the-mark-on-brickell",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Mark on Brickell, 1155 Brickell Bay Drive, Miami: a condominium tower completed in 2001, with its own attached garage. MEASURED from the 2018 USGS point cloud: position and 13.3 degree bearing; walls 65.9 by 20.5 m, or 68.8 by 23.1 m over the balconies; every balcony bay and the seven floors with wider corners; slab tops at 7.6, 10.9, 13.7 and 16.5 m, then every 2.714 m from 19.7 to 95.7 m; roof steps at 98.75, 102.1 and 105.75 m; the tiled gables; screened plant yards to 111.45 m; the central roof to 118.1 m and its rod to 119.3 m; the garage outline and 19.7 m deck, tennis court, pool, garden pavilion, entrance canopy and bayside room; grade and the main palms. Zero is local grade, 0.9 m in the survey's own heights. Listings give 128 m (420 ft). The survey shows no return above 119.4 m, so the survey height is used. ESTIMATED by eye: window sizes and spacing, mullions, garage openings, ground floor glazing, the red base height, colors, the corner fountain, small roof equipment, planting beds, hedge heights and night lighting. The roof is drawn symmetric where the survey has a small scan shadow at the north gable. The twin tower to the north is a separate building and is not modeled. All lettering is left out and the fountain panel is blank. A straight-down preview was compared with the overhead photo: the roof steps, plant yards, court, pool, trellis and canopy agree. The live map check reports a service road on the lot. It is two short drives that the live map runs from Brickell Bay Drive to the garage's surveyed west wall, so the lot cannot avoid them. The overhead photo is too shaded there to confirm the ramps, and none are modeled. The drop-off drive under the canopy is left to the live map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, all 94 octree nodes to depth 13 that meet longitude -80.1902..-80.1878, latitude 25.7610..25.7632. 2,533,951 returns flown 30 November 2018. Noise classes 7 and 18 excluded.",
+      "use": "Position, bearing -13.3 degrees, tower and garage outlines, balcony bays, slab levels, roof tiers, canopy, pavilion, pool, grade and palm heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.18965,25.7615,-80.18835,25.76267&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead imagery, no capture date returned. Top-down photo opened and inspected. Checked the red tiled center roof, the paired end roofs, the plant yards with two fans each, the glass canopy, blue court with red surround, stepped pool, red trellis and the gap to the north tower. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Mark_at_Brickell.JPG",
+      "use": "Wikimedia Commons, street front. Order of balcony and window bays, center gable, stepped parapets, wide corner balconies and the colored base.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.miamicondoinvestments.com/the-mark-on-brickell-condos",
+      "use": "Street front photo and listing. Window rhythm, address and use as condominiums.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.condoblackbook.com/brickell/the-mark/",
+      "use": "Recent exterior photos. Current cream walls, red base and gable, white slabs, pale glass railings, slate plinth, corner fountain, canopy and the bay-side view. Lettering seen there is omitted.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://demo.processwire.com/cities/miami/the-mark-on-brickell",
+      "use": "Name, address, 36 floors, completion in 2001 and the listed 420 ft height.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.wikidata.org/wiki/Q7750369",
+      "use": "Name, 36 floors and 2001 opening. Its coordinate is too coarse and was not used.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1155+Brickell+Bay+Dr,+Miami,+FL+33131&benchmark=Public_AR_Current&format=json",
+      "use": "U.S. Census geocoder. Confirms that the address lies on this block of Brickell Bay Drive.",
+      "terms": "reference-only"
+    }
+  ]
+}

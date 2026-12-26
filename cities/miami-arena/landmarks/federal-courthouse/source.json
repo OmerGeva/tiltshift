@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "miami-arena/federal-courthouse",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Wilkie D. Ferguson Jr. U.S. Courthouse, 400 North Miami Avenue, completed in 2007. Measured from 2019 federal lidar, with heights above the plaza: position and outline, two slabs on an 11.0 m high undercroft, slab roofs at 60.4 m with parapets to 62.35 m, bent glass bays topping out at 60.35 m (south) and 58.25 m (north), the pointed hull with its 66.65 m roof and 68.7 m parapet, the outward lean of the bow and stern, floor lines of the four tall upper stories, plant well and fan units, penthouses at 69.85 m, the skylight at 73.65 m and the low north canopy. The published height is 68.3 m, which excludes the skylight. Lidar underneath the slabs is sparse, so column size and spacing, the lobby end wall and the recessed north ground floor are estimated by eye from photos. Window sizes, mullion rhythm, lower floor lines and louver slots are also by eye. No clear photo of the west or north fronts was found, so their patterns repeat the east and south fronts. The site is modeled flat. The live map supplies the lawns, trees and plaza. Engraved lettering, seals and the patterned stone lobby murals are left out. The earthwork artwork on the lawn is outside the lot and is not modeled. Lit windows are illustrative. The site also lies inside the bounds of the miami-arena pack, which has no model of this building. It is supplied as a standalone lot by request.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT, 67 nodes to octree depth 13 around 25.7777, -80.1944. 818,775 returns in the block. Noise classes 7 and 18 excluded. Heights relative to the paved plaza, 4.02 m.",
+      "use": "Position, outline, slab and roof heights, glass bay planes, leaning bow and stern, plant well, penthouses and skylight. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS and USDA NAIP orthophoto, nadir view of the site, retrieved 2026-12-25. The service gave no capture date for this frame. Overhead comparison only. Pale pointed hull over two slabs, bow to the south, bent glass bays on both long sides, open plant well with two round fans, round blue skylight with a glazed strip to its north, two southern penthouses. The model was compared with it from straight above, north up. Hull, slabs, bays, fans, skylight and penthouses agree."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archinect.com/arquitectonica/project/wilkie-d-ferguson-jr-united-states-courthouse",
+      "use": "Arquitectonica project page. Photographs by Robin Hill and Mike Kelley checked for the south front window layout, faceted bow, column shapes, bent glass bays, blank stone fascia, louvered stone returns and night lighting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://msensidoni.myportfolio.com/wilkie-d-ferguson-federal-us-courthouse",
+      "use": "Designer portfolio. East front, open passage below the hull, colonnade paving and limestone shades, floor pattern of the passage glazing. Describes slabs raised three stories on limestone columns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/wilkie-d-ferguson-jr-united-states-federal-courthouse/23317",
+      "use": "Published height of 68.3 m and 14 floors, compared with the 68.7 m surveyed hull parapet."
+    }
+  ]
+}

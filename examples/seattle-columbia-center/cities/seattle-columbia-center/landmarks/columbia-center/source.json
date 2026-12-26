@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-columbia-center/columbia-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Columbia Center, 701 Fifth Avenue, Seattle. Measured from USGS 2021 lidar: the curved outlines of the three slabs, flat roofs 160, 223 and 280 m above Fourth Avenue grade (about 37 m elevation), raised roofs at 227 and 284 m, the highest rooftop return near 291 m, the terrace at 14.5 m, the low Fourth Avenue wing at 22 to 27 m and the two lower corner steps. Zero is the Fourth Avenue sidewalk. Fifth Avenue is about 13 m higher in reality, and the flat map cannot show that slope, so the terrace there appears as a storefront wall. The open plaza at Fifth and Columbia is left out for the same reason. The north and east terrace edges are estimates drawn close to the tower. Estimated by eye from photos: storey height of 3.72 m, facade bay widths, granite piers and lobby height, gallery framing, small rooftop dishes and masts, colours and lit rooms. The overview groups curved floor bands in pairs and flat floor lines in fives. No lettering, logos or artwork are included. The live map draws a short service road up to the Cherry Street wall, so the lot check reports contact there. The lot edge follows the measured wall with about a metre of margin and was not moved to suit the map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, EPSG:3857, all 43 occupied nodes meeting a 340 m Web Mercator square centred on -122.3307, 47.6046. Noise classes 7 and 18 excluded. 618,735 returns in the crop.",
+      "use": "Position, curved outlines, setback, terrace and roof heights and equipment top. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-122.3319,47.6037,-122.3295,47.6055&bboxSR=4326&imageSR=3857&size=1000,1112&format=jpg&f=image",
+      "use": "USGS The National Map, Imagery Only overhead, capture date not stated. Visual comparison only. Tall slab with pale grey roofs, black walls, stepped lower roofs, low wing along Fourth Avenue and separate buildings across every street. The tower leans in the image and shadow hides part of the base. King County's sharper 2025 aerial was not used because its imagery is governed by an EagleView license."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbia_Center_from_Smith_Tower_(2026).jpg",
+      "use": "Southwest view in 2026. Fine even grid on flat faces, pale bands on curved faces, granite piers and terrace, white framed gallery on the low wing, rooftop dishes and masts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Columbia_Center,_by_Ww7021.jpg",
+      "use": "North view from Fifth Avenue. Convex face of the tall slab, concave north wall with alternating bands, black glass on the flat faces and scattered lit rooms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:5th_Ave,_Columbia_Center.jpg",
+      "use": "Southeast view. Concave south wall with floor bands and the notch between the two lower slabs."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Columbia_Center",
+      "use": "Current name, 701 Fifth Avenue, 76 storeys, two setbacks, 284 m architectural height, 295 m tip and carnelian granite base."
+    }
+  ]
+}

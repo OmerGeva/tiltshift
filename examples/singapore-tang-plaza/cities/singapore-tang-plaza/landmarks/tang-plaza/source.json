@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "singapore-tang-plaza/tang-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Tang Plaza, 320 Orchard Road, Singapore 238865, completed in 1982. One building holding the Singapore Marriott Tang Plaza Hotel tower and the Tangs store. Sourced inputs: the site position from a pinned Wikidata P625 statement, and an approximate block bearing plus eastern limit from one machine-inferred Open Buildings outline of neighboring Lucky Plaza. No individual Tang Plaza outline of usable confidence exists in that extract. The podium extent is an original estimate. Its Orchard Road front and rear follow the front and rear of Lucky Plaza in that Open Buildings outline, and its west side is an eye estimate kept well inside the published site of about 156,077 sq ft (14,500 sq m). The block is 121 by 82 m with a cut corner. The tower center sits on the axis of that corner, as photographs show, 17 m from the Wikidata point, which marks the hotel without saying which part. The second replacement area is an assumed planted forecourt, 9 m deep on Orchard Road and about 19 m at the junction and Scotts Road. It was sized after a live-map check so that the base map's own Tang Plaza canopies do not stand in front of the model. It is a mask, not a measured outline, and it suggests the real podium reaches farther toward the junction than modeled. The hotel service drive crosses this forecourt. Also estimated by eye from photographs and floor counts, not surveyed: granite wall to 17 m, tiled podium ridge near 25 m, octagon about 36 m across, 24 visible window floors at an assumed 3.15 m, tower wall to about 98 m and finial near 122 m. Expect roughly 10 m uncertainty in height and in the plan edges. The Straits Times lists a 26-storey tower on a four-storey podium, matching a venue listing of 30 storeys. The National Heritage Board says 33. The rear parking decks, roof plant, pool terrace and Orchard Road entrance position are simplified estimates. No permitted overhead photograph was found: Wikimedia Commons searches for aerial views returned none, web searches gave no licensed vertical view, and commercial map imagery was not used. Roof layout therefore rests on oblique and street photographs. All signs, displays and flags are blank or omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "hotel-position",
+      "record": "Q11308512 revision 1873475907, P625 statement 74F1E004-8AE3-4747-84C0-1F9DB4887CBF",
+      "use": "WGS84 position of the hotel site and origin of the lot. The tower offset from it is an estimate.",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11308512.json?revision=1873475907",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58R3M+RH5F, confidence 0.8904, neighboring Lucky Plaza",
+      "use": "Approximate block bearing, Orchard Road building line, rear line and eastern limit of the site, from its west side. Machine inferred, not a survey.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.roots.gov.sg/places/places-landing/Places/landmarks/orchard-heritage-trail/tang-plaza",
+      "use": "National Heritage Board. Name, address, 1982 replacement of the 1958 store, 33-storey pagoda-like tower on a podium, green tiled roof and red colonnades."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.meetings-conventions.com/Meeting-Event-Venues/Singapore-Singapore/Convention-Hotel/Singapore-Marriott-Tang-Plaza-Hotel-p51368794",
+      "use": "Venue listing. Thirty-storey count, 1982 completion and 2015 renovation. Conflicts with the 33 storeys above."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://static1.straitstimes.com.sg/s3fs-public/attachments/2015/07/15/st_20150715_map15_1513347.pdf",
+      "use": "Straits Times property table, July 2015. 310 and 320 Orchard Road, freehold, completed 1982, site of roughly 156,077 sq ft, 26-storey tower and shared four-storey podium. Facts only, map not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Marriott_Tang_Plaza,_Singapur,_2023-08-18,_DD_03.jpg",
+      "use": "2023 street view. Counted window floors, round white columns, paired ledges, three bracket sets per side, red soffit and green podium roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Tang_Plaza_(left)_and_Scott_Square_Shopping_Mall_(right)_Store_Singapore_2021.jpg",
+      "use": "2021 elevated oblique from the rear. Olive concave tower roof, red finial, white plant blocks and banded white parking decks with a rounded end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marriott_Singapore.JPG",
+      "use": "Street view of the junction. Cut corner, two-tier entrance roof, terrace balustrade and stacked white roof posts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marriott_Singapore_2.JPG",
+      "use": "Street view of the junction entrance. Hipped green roofs, granite wall, meander band and red ground-floor columns."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marriott_Hotel,_panorama,_Dec_06.jpg",
+      "use": "Night view. Scattered lit rooms, red floodlit soffit and warm entrance ceiling."
+    }
+  ]
+}

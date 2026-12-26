@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "miami-arena/bezel-miami",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Bezel Miami (Bezel at Miami Worldcenter, earlier called Luma), 650 NE 2nd Avenue, a completed 43-story apartment tower. MEASURED from the February 2024 USGS survey, with zero at the 3.0 m ground elevation: position, 1.65 degree angle, 45 m by 28 m plan, wall and frame planes, frame depth 11.15 m, crown top 147.27 m, screen top 144.2 m, roof deck 137.3 m, rooftop rooms and platforms, 2.94 m residential floor pitch and the taller club and top floors, balcony positions and projection, and base volumes at 24.4 m and 16 m. The published 493 ft (150.3 m) equals the crown elevation above sea level, so the model uses the measured height above local ground. ESTIMATED by eye from photos: slot, window and glass strip widths, recess depth, frame thickness on the cheeks and crown, crown slits, balcony shape and rails, ledges, street level glazing and canopies, vertical light slots, small roof units, colors, lit rooms and lighting. The model supplies only the tower. The attached Block H garage with its pool deck and shops is a separate building and is not modeled. The leasing banner and all lettering are omitted and the sign field is blank. A small unidentified object on the west roof edge is omitted. A straight-down render was compared with the overhead photo. The live map draws the neighboring garage much lower than its surveyed 41 to 48 m height, so the plain lower west wall shows there.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2024-0026",
+      "record": "USGS_LPC_FL_MiamiDade_D23_LID2024_318451_0901, returns within 45 m of the tower, flown February 2024",
+      "use": "Tower position, 1.65 degree angle, wall and frame planes, floor levels, balcony positions, roof equipment, crown height and local ground level.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318451_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1935,25.7785,-80.1890,25.7825&bboxSR=4326&imageSR=4326&size=1300,1284&format=png&f=image",
+      "use": "USGS National Map NAIP Plus overhead photo, opened and inspected. No capture date was returned. The unfinished tower to the south dates it to about 2022 to 2023. The view leans east. Checked the pale crown slab over the east end, the pale rooftop rooms beside a darker lower roof, the garage and pool deck attached on the west and the Metromover guideway close to the east front. No pixels measured or traced.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://floridayimby.com/2021/11/final-touches-underway-for-moinian-groups-43-story-bezel-at-miami-worldcenter.html",
+      "use": "Address, 43 stories, club floors 13 and 14, grey stucco and photos of all four sides. Portal frame, three east bays, four recessed slots on each long side, angled balconies, white ledges, west balcony stack and dark street base.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://miamiworldcenter.com/wp-content/uploads/2022/03/Block-H-Completion-Press-Release-3-3-22-FINAL.pdf",
+      "use": "Completion by March 2022 under the name Bezel Miami. Confirms that the garage and amenity deck belong to Block H next door.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://miamiworldcenter.com/directory/bezel",
+      "use": "Current name in the 2025 district directory and a finished view of the east front.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://moinian.com/bezel",
+      "use": "Owner's description. 43 stories, 434 rental homes and Stantec as architect.",
+      "terms": "reference-only"
+    }
+  ]
+}

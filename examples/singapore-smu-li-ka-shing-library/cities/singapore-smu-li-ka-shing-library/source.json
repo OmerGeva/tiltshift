@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-smu-li-ka-shing-library",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at the SMU Li Ka Shing Library. Position from Wikidata, street axis from one adjacent machine-inferred footprint.",
+  "datasets": {
+    "library-position": {
+      "name": "Wikidata contributors, Li Ka Shing Library (Q47089415)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q47089415.json?revision=2401164331",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 position from P625 only. The statement carries no upstream reference.",
+      "sha256": {
+        "Q47089415.json": "bbfd51d2d61f5b839c50cbf60fabf51caeb7014492d5e58a2f43943bcb2a273c"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Bearing of the neighbouring business school wing (6PH57VW2+5469, confidence 0.8592), used only to estimate the shared Queen Street axis. No library outline or dimension comes from it."
+    }
+  }
+}

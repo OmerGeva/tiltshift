@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-francisco/515-folsom-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "515 Folsom Street, a three-story 1918 loft, now offices (parcel 3749500). The city footprint still shows the west corner cut off in the 1950s. A 2014 permit covers its restoration, and the laser returns and current photos show it rebuilt, so the model follows the present outline. Measured from USGS laser returns in NAVD88 metres, rounded to about 0.1 m, then moved about 0.7 m along Folsom to agree with the city footprint: outline about 33.8 by 28.2 m, main roof 26.25, plain parapets 27.1, cornice 27.15, attic 27.9, stair head 30.0, wedge roof 29.8, skylight rows, main equipment, upper window sills, and the bay rhythm on the front, rear and side walls. The map's coarse terrain is about 1.7 m above surveyed grade at the centre, so the model datum is 14.8 to seat the Folsom Street front on the map sidewalk. The rear and parking side therefore sit partly below the map ground. By eye from photos: street window divisions, pilasters, blank shield ornament, olive and cream paint, tan recess, awnings, lobby portal, drive-in door and two side windows. Estimated: window heads, ornament sizes, ground-floor openings at the rear, rear sash divisions, duct routes, colors and night lighting. Lettering, tenant signs, banners and logos are omitted. The parking lot and fence are not modelled. Original simplified geometry.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 3469, sf16_bldgid 201006.0003470, SF3749500. Pack san-francisco/3/3_2/84",
+      "use": "Position, orientation, footprint cross-check and replacement mask. Predates the rebuilt west corner.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, nodes through d11 within 55 m of -122.3947143, 37.7867761",
+      "use": "Current outline with the rebuilt corner, roof, parapet, attic, stair, wedge roof, skylight and equipment positions and heights, floor sills and window bays, street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, terrain grid cell around the site in the published city pack",
+      "use": "Seating the model on the map ground along Folsom Street.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tile.sf.gov/api/WMTSCapabilities.xml",
+      "use": "Overhead photo. City of San Francisco layer p2025_rgb8cm, 2025, exact day not given, zoom 20 tiles 167786-167788 / 405251-405253. Checked the rebuilt west corner, recessed bay, pale roof, seven skylights in one row and six in the other, wedge-shaped stair roof on the parking side, northeast stair head, equipment and ducts, 501 Folsom across a narrow gap, and the parking lot. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://ipgsf.com/wp-content/uploads/2024/11/515-folsom-St_latest.pdf",
+      "use": "Leasing brochure photos viewed for facts only: three left bays, recessed tan bay with awnings, one-bay west corner, cornice and attic, pilaster shields, window divisions, roll-up door, lobby portal, plain board-marked side wall and its two windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3749500 at the site is 515 Folsom Street. Earlier lot 053 was retired in 2011."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Address point 515 Folsom Street belongs to parcel 3749500."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025: standing office building, 1918, three stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits: 2014 restoration of the corner removed in the 1950s, 1989 parapet reinforcement, and later tenant and mechanical work. No demolition permit found."
+    }
+  ]
+}

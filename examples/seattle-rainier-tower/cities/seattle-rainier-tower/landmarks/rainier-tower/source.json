@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "seattle-rainier-tower/rainier-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of Rainier Tower, 1301 Fifth Avenue, a standing office building completed in 1977. Measured from USGS 3DEP WA_KingCo_1_2021 returns, with zero at 48.5 m, the grade beside Fifth Avenue: center, 32.25 degree turn, 42.3 m square shaft with a 43 m skirt, skirt ledge at 37.85 m, roof deck at 157.65 m, parapet at 158.85 m, four roof wells, equipment outlines and tops, the shop roof at 5.3 m and the lobby roof at 7.5 m. The published 514 ft (156.67 m) roof height is consistent with a higher grade on the sloping block. Estimated from photos and published facts: the pedestal curve and its 21.2 m base (published as about half the tower width), the crown underside at 149.2 m, 29 equal office stories, pier width and depth, 14 bays per face extended to the two faces not seen, glazing, shopfronts, stair, canopy depths, Fifth Avenue door, aerial positions, colors and the pattern of lit rooms. The real University Street sidewalk falls about 3 m toward Fourth Avenue. The lot is flat, so the lobby stair is shorter than the real one. Close view 3,976 triangles in 5,119 bytes, distant view 3,030 triangles in 4,031 bytes. The low shop building and glazed lobby that touch the pedestal are included. Rainier Square Tower, its podium and terrace are separate and omitted. All signs and lettering are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 43 nodes to depth 10, 754,764 returns within 130 m of the tower",
+      "use": "Position, angle, tower envelope, skirt, roof deck, parapet, wells, rooftop equipment, base deck and street grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "terms": "reference-only",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07. Checked the pale square roof, continuous parapet, dark wells near the corners, pale equipment boxes and the separate tower to the northwest. Visual comparison only, no pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Rainier_Tower",
+      "terms": "reference-only",
+      "use": "Current name, address, 1977 completion, 41 stories, 514 ft published height, 121 ft concrete base, aluminum mullions and recessed dark spandrels, neighbor completed in 2020"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.buffaloah.com/a/virtual/us/seatt/rain/rain.html",
+      "terms": "reference-only",
+      "use": "Pedestal base described as half the width of the tower above"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.djc.com/news/co/12153040.html",
+      "terms": "reference-only",
+      "use": "Completed renovation and reopened entrance beside Fifth Avenue"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_(September_2022%CC%A0)_-_18.jpg",
+      "terms": "reference-only",
+      "use": "Current base: glazed lobby, stair, canopy, stone shop building, concrete flare, dark corner joint and projecting skirt"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rainier_Tower_in_Seattle.jpg",
+      "terms": "reference-only",
+      "use": "Fourteen bays on each visible face, two panes per bay, narrow glazed corner, plain crown"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Rainier_Tower_from_48th_floor_of_1201_Third_Avenue.jpg",
+      "terms": "reference-only",
+      "use": "Pier and spandrel proportions, crown joints, curved flare, rooftop boxes and two aerials"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rainier_Tower_Seattle_Washington.jpg",
+      "terms": "reference-only",
+      "use": "Crown depth, corner facet and pedestal silhouette"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Rainier_Tower_Upshot_Closeup.jpg",
+      "terms": "reference-only",
+      "use": "Pier returns, center mullions, skirt profile and meeting of the curved concrete faces"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_2745.jpg",
+      "terms": "reference-only",
+      "use": "Scattered lit rooms at dusk"
+    }
+  ]
+}

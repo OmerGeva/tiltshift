@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "san-francisco/hotel-union-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Hotel Union Square, 100 to 116 Powell Street, on the northeast corner of Powell and Ellis Streets. One six-storey survey building on former assessor lot 0327012, retired in April 2024. The separate building at 120 Powell Street is not included. The hotel opened as the Golden West Hotel. Sources give 1908, 1909 and 1913. Measured: outline and orientation from the DataSF footprint. The Powell wall plane, all thirteen Powell window columns, sills and heads of floors two to five, belt courses, the two fire escapes, cornice edge and top, parapet, light court, rooftop suite, lift tower, stair heads, larger roof plant and the roof mast come from the 2023 USGS laser survey, rounded to about 0.1 m. Laser returns sit about 0.3 m west and 0.4 m south of the footprint, so they were shifted to the footprint frame. Heights are relative to 13.6 m, the map's ground at the anchor. The footprint's narrow step on Powell Street matches the former entrance canopy, absent from the 2023 returns, and is left out. Estimated: the whole Ellis Street bay layout, because no permitted photo of it was found and the laser returns there are sparse, the sixth-floor openings, storefront divisions and entrance position, court and east windows, joinery, ornament, small vents, colors and occupied rooms. The street sides are painted white as seen in 2020 and 2025, with the grey storefronts of 2025. Rooftop aerials follow the 2023 returns. A 2023 permit removed one carrier's equipment, so a few may be gone. The newer building at 72 Ellis Street, on the east side, is missing from the city survey, so the plain east wall is exposed on the map. Ornament is original and generic. All signs are omitted. The overhead photo is 0.6 m NAIP imagery, viewed for comparison only. Its lean and resolution do not resolve small equipment.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USDA NAIP served by USGS, public domain. Capture date not confirmed for this export. Observed the pale cornice on two streets, long narrow court east of centre, raised suite west of it, terrace to the south, north-east lift tower and plant near Ellis Street. Viewed for comparison, never measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell-Mason_cable_car_17_at_Powell_and_Ellis_20250606.jpg",
+      "use": "June 2025 view. White paint, paired windows in banded end bays, plain middle, fire escape, attic pilasters, bracketed cornice, grey band and dark storefronts between banded piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Powell_Street_at_Ellis_Street,_San_Francisco,_California,_May_19,_2020.jpg",
+      "use": "May 2020 view up Powell Street. Two fire escapes, window order, cornice, and the canopy then still in place."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Union_Square,_San_Francisco.JPG",
+      "use": "Earlier close view. Identity, brick wall, sash type, sills and fire escape layout."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Hotel_Union_Square",
+      "use": "Name, address, Golden West Hotel origin and conflicting completion dates."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.propertyshark.com/mason/Property/166224775/100-Powell-St-San-Francisco-CA-94102/",
+      "use": "Current parcel 0327-058, six storeys, 1909, hotel use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 0327 lot 012. Six storeys, storefront replacement from 2018 on, equipment removal in 2023, and no demolition of the building found."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Assessor lot check. Lot 0327012 retired 2024-04-29. Lot 0327058 carries 114 Powell Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Address check. 100, 102, 106, 114 and 116 Powell Street all sit on lot 0327012."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004223, mblr SF0327012. Filtered row 4222. Pack san-francisco/3/1_2/89",
+      "use": "Outline, orientation, placement and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 48 Web Mercator metres each side of -122.4076968, 37.7857732",
+      "use": "Street grade, Powell wall plane, window columns, sills and heads, belts, fire escapes, cornice, parapet, court and rooftop masses.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

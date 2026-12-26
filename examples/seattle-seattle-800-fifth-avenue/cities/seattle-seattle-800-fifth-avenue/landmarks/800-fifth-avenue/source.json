@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-800-fifth-avenue/800-fifth-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "800 Fifth Avenue, a 42-story office tower completed in 1981 and formerly Bank of America Fifth Avenue Plaza, with its attached podium and raised courtyard. Measured from 2021 lidar, with zero at the Fifth Avenue frontage (54.0 m in the survey): tower envelope 27.05 by 64.5 m, Columbia Street projection 8 by 22.95 m, main roof 161.3 m, rim 163.95 m, plant house 166.1 m, slender rooftop equipment to 170.5 m, podium roof 22.9 m, courtyard and terrace 3.2 m. The published 165.5 m height agrees with the plant house. Estimated: 36 regular office levels at 3.81 m, window and pier widths, the hidden Cherry Street bay count, the 9.5 m porch, podium parapet, ground-level glazing, garage doors, planting and lights. The entry pavilion was built after the lidar flight; its position and 8.2 m height are visual estimates. The real block climbs about 11 m toward Sixth Avenue. This lot is flat at Fifth Avenue level, so podium walls there appear taller than from the actual street. The live map draws a service lane from Cherry Street that ends at the podium wall, beside the two modeled garage doors, so the lot check reports it. No lettering, logos or artwork.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer/export?bbox=550290,5272640,550430,5272780&bboxSR=26910&imageSR=26910&size=1100,1100&format=jpg&f=image",
+      "use": "King County 2023 overhead (EagleView imagery). Visual comparison only. T-shaped tower roof with a raised plant house, four cooling fans in an offset well, dish toward Fifth, C-shaped podium around a courtyard, and a new flat-roofed pavilion by Cherry Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2021/MapServer/export?bbox=550290,5272640,550430,5272780&bboxSR=26910&imageSR=26910&size=1100,1100&format=jpg&f=image",
+      "use": "King County 2021 overhead, before the pavilion. Courtyard planting, terrace steps and light-colored roof rim. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer/export?bbox=550290,5272640,550430,5272780&bboxSR=26910&imageSR=26910&size=1100,1100&format=jpg&f=image",
+      "use": "King County 2025 overhead. Confirms that the tower, podium and pavilion stand. Visual comparison only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/800_Fifth_Avenue",
+      "use": "Current and former names, completion in 1981, 42 floors, published height of 165.51 m."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_America_Fifth_Avenue_Plaza_Building.jpg",
+      "use": "Horizontal window strips, two bays on the Sixth Avenue face, light metal panels and blank crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Municipal_Tower_and_800_Fifth_Avenue_%E5%B7%9E%E9%96%93%E9%AB%98%E9%80%9F%E9%81%93%E8%B7%AF5%E5%8F%B7%E7%B7%9A%E6%80%A5%E8%A1%8C_-_panoramio.jpg",
+      "use": "Blank podium wall toward the freeway and pier rhythm on the Columbia Street side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapillary_(KOjxVqF1EDz2PUoHMb7hfB)_(pedestrian_mapping)_2025-01-02_09H40M40S953.jpg",
+      "use": "January 2025 street view at Fifth and Columbia. Open corner porch, lit lobby, blank lower panels, lower window strips and granite planters."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, points within 230 m of 47.6058 N, 122.3302 W, noise classes 7 and 18 excluded. EPSG:3857 converted to EPSG:26910, rotated 57.85 degrees clockwise from grid east.",
+      "use": "Position, angle, tower and podium outlines, roof heights, rooftop equipment and terrace levels",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

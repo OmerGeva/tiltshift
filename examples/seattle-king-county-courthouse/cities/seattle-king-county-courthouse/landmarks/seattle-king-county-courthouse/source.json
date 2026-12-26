@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "seattle-king-county-courthouse/seattle-king-county-courthouse",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "King County Courthouse, 516 Third Avenue, Seattle. In use, built 1914-16 and raised 1929-31. Measured from 2021 lidar: position, 58.2 degree clockwise turn, 74.7 m square cornice outline, H plan with two 27 m wings, wall faces about 1.1 m inside the cornice, 57.1 m cornice, 55 m roof deck, 62.1 m penthouse ridge, twelve Third Avenue wing monitors and four others, both cooling towers, plant boxes, four flues to 65.2 m, a dish at 65.5 m, the 6.8 m James Street court terrace and the 17 m Jefferson Street portico. Estimated by eye: storey and band heights below the cornice, bay spacing, window sizes, moldings, columns, colors, which bronze panels have been cleared (Fourth Avenue especially), penthouse glazing and the three Third Avenue doors. The site is modeled flat at the middle of the Third Avenue front. The real street climbs about 6.5 m to Fourth Avenue, so that side shows a ground floor that is mostly below grade in reality. The high skybridge to the jail crosses a public street and is left out. The carved lettering and seal on the portico are omitted, leaving a blank frieze and parapet. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 37 nodes to octree depth 10 around 47.6026, -122.3305. 565,898 returns in a 202 m square. Noise classes 7 and 18 excluded. Heights relative to the median class 2 ground return along the middle of the Third Avenue front, 21.64 m.",
+      "use": "Position, angle, wall and cornice outline, courts, roof levels, penthouse, monitors, lift houses, equipment and street elevations. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-122.3317,47.6018,-122.3293,47.6034&bboxSR=4326&imageSR=26910&size=1100,1086&format=png&f=image",
+      "use": "USDA NAIP orthophoto served by USGS, capture date not given by the service. Overhead comparison only. H plan with open courts to the northwest and southeast, long pale penthouse on the link, a row of dark skylight monitors on each half of the Third Avenue wing, a plant box on the James Street half of the Fourth Avenue wing, cooling towers at both ends of the link and the skybridge to the jail. Compared with a straight-down render at the same orientation: plan, courts, penthouse, monitors, plant boxes and cooling towers agree. The comparison corrected the roof rim to a thin green edge."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/King_County_Courthouse",
+      "use": "Name, address, streets on each side, construction dates, 1930 addition and 1967 alterations."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/5108",
+      "use": "Address, full-block site, 1929-31 addition and overall height near 195 feet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://kingcounty.gov/en/court/superior-court/about-superior-court/history/downtown-courthouse",
+      "use": "Granite lower floors, gray brick above, arched attic openings, copper cornice, 1967 aluminum curtain wall, closed Jefferson Street entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_demonstration_on_behalf_of_David_Huerta_(SEIU)_-_2025-06-09_-_11.jpg",
+      "use": "James Street and Fourth Avenue corner, June 2025. Current condition, bay pattern, pedimented corner windows, arches, balustrades, dark cornice and paired flues."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:December_28,_2022,_Seattle_-_105.jpg",
+      "use": "Jefferson Street court. Three-bay portico with two round columns, bronze window frames, balustrade, court bays and bronze panels. Lettering and carving noted only to leave them out."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_King_County_Courthouse_and_other_buildings_from_the_top_of_the_Butler_Garage.jpg",
+      "use": "Third Avenue front. Thirteen arches between corner windows, bronze panels, restored first bay by James Street and fan stacks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_looking_up_James_Street_from_near_the_top_of_the_Butler_Garage.jpg",
+      "use": "Third Avenue front. Which bays have cleared windows and the storey count."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_King_County_Courthouse_01.jpg",
+      "use": "James Street side. Five bays per wing end, five arches on the link, floor bands and cornice depth."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_City_Hall_Park_%26_King_County_Courthouse_01.jpg",
+      "use": "Third Avenue and park corner. Granite base, tall order and window proportions."
+    }
+  ]
+}

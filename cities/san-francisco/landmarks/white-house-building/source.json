@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "san-francisco/white-house-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The White House Building, 255 Sutter Street and 256 Grant Avenue, Assessor block 0293 lot 009. Former White House department store of 1908 by Albert Pissis, now shops below a parking garage. Original stylized reconstruction. Measured from public survey data: 83.7 m by 41.8 m plan, 10.3 m corner radius, nine Sutter Street bays, three curved bays and four Grant Avenue bays, shop ledge, upper shop cornice, main cornice, balustrade, attic and parapet heights, sloping roof, south penthouses, roof plant, roof pads, balcony, pediment and blade sign positions. The parapet stands about 31 m above the Grant Avenue corner sidewalk and the tallest penthouse about 39 m. Estimated by eye: window and pier widths, sash divisions, exact window heads and sills, arch profile, moldings, corner canopy thickness, equipment type, colors and night lighting. The base sits 0.22 m higher than the survey elevation to split the difference with the map's smoothed terrain. The low light court east of the building lies inside the same footprint record and is kept as a plain floor. Tenant names, cornerstone lettering and logos are omitted. The two dark blade signs stay blank. Carved capitals and borders are reduced to plain blocks and strips. The overhead photo was reviewed by eye only, with no tracing or pixel measurement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000542, parcel SF0293009. Filtered row 541. Pack san-francisco/3/1_2/199",
+      "use": "Site, orientation, outline cross-check, light court extent and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, nodes through depth 11 within 62 m of -122.404752, 37.7894345",
+      "use": "Wall planes, corner radius, bay centres, ledges, cornices, attic, parapets, roof slopes, penthouses, rooftop equipment, balcony, pediment and blade sign positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled through the published city terrain grid at the site",
+      "use": "Offset between survey elevations and the map ground.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthomosaic, captured 5-8 February 2025. Checked the pale flat roof, rounded northwest corner, south penthouses, separate roof plant units, repeated low pads, the taller attic beside a lower Grant Avenue neighbor and the light court to the east. Building leans north and west in the photo.",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Photos checked for identity, curved corner, bay and sash counts, giant pilasters, bracketed cornice, balustraded attic, arched Sutter Street entrance with balcony and pediment, black shop frames and dusk lighting.",
+      "url": "https://noehill.com/SF/LANDMARKS/poi_white_house_department_store.asp",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Checked history and a recent street photo showing white paint and blank dark blade signs.",
+      "url": "https://www.sanfranciscostory.com/the-white-house/",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "DataSF assessor roll 2023, parcel 0293009. 255 Sutter Street, built 1908.",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "DataSF parcels, active lot 0293009 at 256 Grant Avenue.",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "terms": "reference-only"
+    }
+  ]
+}

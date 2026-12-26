@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-apollo/apollo",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Amazon Apollo, 325 9th Avenue North, a twelve-story office building completed in 2015. Measured from the 2021 federal point cloud: podium and tower outlines including the bowed 9th Avenue front and both end notches, terrace at 13.9 m, tower underside near 17.7 m, main roof 49.1 m, roof screen 51.7 m, rooftop units and a 56.1 m plant penthouse, canopies near 4.3 m, the entry portal top and terrace trees. Heights start from 17.5 m NAVD88 at the 9th Avenue entrance. The real site rises about 1.2 m to the plaza and 1.7 m along the alley. The model uses one flat base, so lower openings on those sides are approximate. Estimated by eye: floor bands, window rhythm, mullions, ribs, louvers, doors, loading bays, parapet height, bracing, colors, occupied rooms and plaza planting. Address numerals, tenant signs and the separate mesh sculpture on the plaza are left out. Overhead comparison used the public domain USGS NAIP image. The sharper King County 2023 aerial was not used because EagleView licenses it to the county.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 260 m Web Mercator square centered on -122.3399, 47.62155. 31 octree nodes to depth 10, 328,448 points, class 1 and 2 returns used",
+      "use": "Podium, terrace, tower and roof plant outlines, heights above 17.5 m NAVD88 grade at the 9th Avenue entrance, canopy levels and terrace tree positions",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3412,47.6209,-122.3388,47.6225&bboxSR=4326&imageSR=26910&size=900,900&format=jpg&f=image",
+      "use": "USGS NAIP Plus overhead, capture date not stated in the export. Visual comparison only. White roof edge around a screened plant yard, end notches, bowed east side, green pavilion roof, two southern planting beds, alley gap to the west building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.seattle.gov/resource/76t5-zqzr.json?originaladdress1=325%209TH%20AVE%20N",
+      "use": "City of Seattle building permits 6354261-PH and 6369324-CN. Address, new office and retail construction completed in 2015, Amazon tenancy on floors 1-12 and continued use in 2026."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/news/re/12082841.html",
+      "use": "Daily Journal of Commerce, October 22, 2015. Completion, twelve stories, Graphite Design Group. Gives the earlier 333 9th Avenue North address."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archinect.com/firms/project/150015079/apollo/150406831",
+      "use": "Architect's project page and photographs. Name, 325 address, facade materials and rhythm, gold entry, terrace planting and south plaza."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://dci-engineers.com/work/the-apollo",
+      "use": "Structural engineer's page and two 2015 oblique photographs. Extended podium, setbacks, fourth-floor deck and rooftop equipment arrangement."
+    }
+  ]
+}

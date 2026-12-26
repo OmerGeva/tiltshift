@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "los-angeles-aon-center/aon-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Aon Center, 707 Wilshire Boulevard at Hope Street, completed 1973. Measured from 2023 lidar, with heights above the 85.35 m plaza: position, 37.5 degree clockwise turn, white crown about 32.0 by 50.1 m with cut corners, roof deck 260.9 m, curtain wall bays ending at 253.45 m, their gradual taper from about 36.5 by 56.2 m near the plaza to 34.7 by 53.2 m at the top, the lobby glass at both ends rising 13.9 m and standing 0.8 m proud, the skylit northwest court, roof wells, helicopter deck, lift house and a window washing crane reaching 265.9 m. Published roof height is 858 ft (261.5 m). Estimated by eye or from published descriptions: 62 window rows at 3.96 m, 18 and 30 panes per side, plant floor positions, pier width at the base, depth of the lobby halls, columns, escalator, fan sizes, masts, planters and colors. The court and the ramps beside it are simplified. The plaza is modeled flat at its own level, although Wilshire Boulevard is about 1.9 m lower and Hope Street about 1.5 m lower, so the corner steps are left out. Occupied rooms are an illustrative pattern, the same at both levels of detail. Letters and logos on the crown, the helicopter deck markings and the lobby's colored wall compositions are omitted, and the crown stays as a blank white band. Overhead check: a straight-down render agrees with the 2014 county photo on the cut corners, helicopter deck, lift house, fan line and wells. Fan centers follow the 2023 lidar. The live map reports a service road at the lot edge. It is the garage ramp, which the lidar also shows in an open cut on both sides of the skylit court and which passes beneath it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 51 nodes to octree depth 12 in a 190 m square around 34.04917, -118.25694. 471,765 returns. Noise classes 7 and 18 excluded. Heights relative to the plaza at 85.35 m.",
+      "use": "Position, -37.5 degree turn, crown and facade extents, taper, lobby glass, skylit annex, roof wells, helipad, rooftop equipment and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2014/MapServer",
+      "use": "Overhead photo. Los Angeles County, LARIAC4 4-inch orthophoto, flown 2014, public map service. Visual comparison only, no pixels measured or traced. Pale perimeter walk with cut corners, square helicopter deck at the Wilshire end, lift house at the opposite end, a line of round fans along Hope Street, an L-shaped well on the other two sides, a glazed roof beside the northwest wall, and terraces at both ends."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Aon_Center_(Los_Angeles)",
+      "use": "Current name, 707 Wilshire Boulevard, completed 1973, 62 storeys, 858 ft roof, bronze cladding with white trim, architect Charles Luckman."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.johnsonfain.com/projects/architecture/commercial/707-wilshire-boulevard/",
+      "use": "Renovated lobbies at both ends: clear point-supported walls about 73 by 45 ft, two feet in front of the older dark curtain wall, double height halls, escalator, open terraces and a skylit court. Photographs checked for the base and the pattern of lit offices."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:AON_Center_LCCN2013631685.jpg",
+      "use": "Carol M. Highsmith photograph, January 2013. Eighteen panes across the narrow side, two dark plant floors, white crown and piers, shadow gap below the crown, rooftop masts."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aon_Center_LA.jpg",
+      "use": "Fins, spandrels, blinds, corner piers with cut edges and the slight taper."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aon_Center_Night_Drone.png",
+      "use": "Scattered office lights and unlit crown at dusk in 2019."
+    }
+  ]
+}

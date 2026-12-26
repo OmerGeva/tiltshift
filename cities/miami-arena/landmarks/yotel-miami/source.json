@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-arena/yotel-miami",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "YOTEL Miami, 227 NE 2nd Street, with the YOTELPAD residences above the hotel. One building with both uses, completed in 2022. Measured from February 2024 federal laser returns: center and bearing, 24.5 by 40 m tower, street-side and east wall planes, southeast terrace at 37 m, residential soffit near 42.9 m, 2.94 m floor spacing, east, north and corner balcony projections, roof levels at 93.7, 94.9 and 97.4 m, parapets near 98.4 m, two bulkheads up to about 105.3 m, rooftop plant and the 9.6 m service roof. Heights are above the median nearby ground. The hidden west and north podium planes, hotel floor height, loggia depth, exact window sizes, west and north room divisions, deck piers and core, pool position, louvres, colors and occupied rooms are estimates. The low roof on the east side is read as part of this building. Metromover, neighboring garage, street and sidewalk are not modeled. All sign panels are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2024-0026",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318451_0901.laz. NAD83(2011) Florida East ftUS with NAVD88 heights. A 201 m wide crop around grid (922880, 525280) ft, flown February 2024. Median class 2 ground 9.43 ft. Withheld and class 18 points excluded.",
+      "use": "Position, bearing, outline, setbacks, floor spacing, balcony projections, roof levels and heights from the federal point cloud. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318451_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.18995,25.7761,-80.18945,25.7766&bboxSR=4326&imageSR=3857&size=1100,1100&format=jpg&f=image",
+      "use": "Miami-Dade County overhead service, credited to its GIS Groups. Service text says 2026 aerial imagery, exact capture date not stated. Visual comparison only: two white bulkheads end to end, twin cooling fans to the northwest, long air handlers on the east, recessed southern roof, stepped southwest corner and furnished southeast terrace. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1903,25.7758,-80.1885,25.7774&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS National Map overhead service, capture date not returned. Visual check of the west face: alternating pale and dark vertical bays over a dark lower volume, clear of the Metromover. No tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://floridayimby.com/2022/11/aria-development-group-celebrates-the-grand-opening-of-yotelpad-miami.html",
+      "use": "Opening coverage and photographs. Nearly black hotel wall with ten window rows, dark loggia columns, lilac entrance light, white tower with three street openings at the deck and grouped glazing above. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.bdcnetwork.com/home/news/55162279/31-story-yotelpad-miami-combines-222-hotel-rooms-and-231-condominiums",
+      "use": "Address, 31 stories, Stantec design, hotel on floors 2 to 12, amenity level between the volumes and residences above. Visual sense of the west facade rhythm from the published illustration. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.yotel.com/en/hotels/yotel-miami-1",
+      "use": "Current hotel name and operation, covered pool deck with thick white piers, pale ceiling, timber shelters and planting. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/yotelpad-miami/30474",
+      "use": "Search listing used to cross-check completion in 2022 and 31 floors. Its 116 m height is itself estimated from the floor count and was not used."
+    }
+  ]
+}

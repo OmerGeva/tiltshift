@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/240-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Marine Firemen's Union hall, 240 Second Street, two storeys, built 1957. Outline from the DataSF footprint, with the rear edges, rear step and stair adjusted by up to 0.6 m to USGS laser returns. Measured from those returns, above the entrance pavement: roof 9.97 m, parapet 10.8 m, rear stair parapet 9.05 m, rooftop units 10.95 to 11.2 m, flagpole 15.5 m. Street bay edges, 0.38 m window recess, sills at 1.3 m and 6.6 m, frieze and the northwest bay rhythm also come from laser returns. The pavement falls 1.1 m to the northwest and rises 1.0 m to the southeast. Marble piers, red granite spandrels, paired windows and glazed doors follow public photos by eye. Window heads, glazing bars, room air conditioners, materials on the northwest side, all rear windows, colors, small roof vents and night lighting are estimates. The 1957 relief by Olof Carl Malmquist is left out and its recess is a blank stone panel. No sign lettering or emblem. The sunken rear ramp and parking lot are not modeled.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/index.html",
+      "use": "Top-down photo. NOAA NGS orthophoto, captured 2025-02-05 to 2025-02-08, 0.25 m, CC0. Building standing, L-shaped flat grey-buff roof with a pale rim, two pale units near the middle, a rust-red group near the rear parapet, deeper northwest rear wing, parking behind. Compared by eye. Terms: https://www.fisheries.noaa.gov/inport/item/75476"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Firemen%27s_Union_building,_exterior,_San_Francisco_(June_2022).jpg",
+      "use": "June 2022 street view of the entrance. Veined white marble piers, four-leaf glazed doors with a transom, recessed panel, red granite spandrels, window divisions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marine_Firemen%27s_Union_building.JPG",
+      "use": "January 2015 street view. Bay order, paired windows, frieze set back above each bay, continuous coping, window air conditioners and bare roof flagpole."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cyclotram.blogspot.com/2009/11/sf-marine-firemens-union.html",
+      "use": "2009 photos. Building name and address, marble coursing and granite spandrels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://yerbabuena.org/art/marine-firemens-union",
+      "use": "Identity, address, 1957 opening and authorship of the relief, which is not reproduced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3735055 and address 240 2nd St."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll, parcel 3735055. Commercial office, two storeys, built 1957."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for the parcel. Two-storey office and no demolition or replacement permit."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 3246, sf16_bldgid 201006.0003247, parcel 3735055. Pack san-francisco/3/3_2/9",
+      "use": "Outline, orientation, placement, height check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 34 m around -122.397705, 37.786036",
+      "use": "Street grade, roof, parapet, rear stair, rooftop equipment and flagpole heights. Bay edges, recess depths and sill levels from wall returns.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

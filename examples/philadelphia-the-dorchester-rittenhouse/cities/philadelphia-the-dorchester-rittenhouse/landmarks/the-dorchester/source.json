@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "philadelphia-the-dorchester-rittenhouse/the-dorchester",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Dorchester, 224-30 West Rittenhouse Square (also listed as 226), on the southwest corner of the square. An occupied L-shaped apartment tower by Milton Schwartz, opened in the early 1960s. Measured from the 2015 federal lidar above local grade: the 9.6 degree turn from north, the 19.7 by 36.9 m west wing, the 46.7 by 19.75 m east wing and the link between them, the west roof at 85.25 m, the pool terrace at 82 m, parapets, the cooling yard, the lift house at 90.75 to 91.35 m, the chimney at about 92.8 m, balcony positions and their 1.3 m projection, a 2.61 m floor spacing and three triangular bays on the north side. Directories give 339 ft, which the lidar does not support, so the measured height is used. Estimated by eye: window divisions, pier widths, recess depth, colors, the open street level, lobby, shop fronts, awnings, terrace furniture, pool depth and the pattern of lit rooms. The painted mural on the lift house and all lettering are left out. The model supplies only this building. The neighboring tower to the north stays on the live map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes of USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 to depth 11, clipped to longitude -75.1746 to -75.1727 and latitude 39.9484 to 39.9498. 280,975 returns, 91,312 classified as ground.",
+      "use": "Position, 9.6 degree angle, wall lines, balcony positions and projection, floor spacing, roof levels, penthouse, pool, cooling yard and local grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2025/MapServer/export?bbox=-75.1743,39.9486,-75.1730,39.9496&bboxSR=4326&imageSR=3857&size=1100,1100&format=jpg&f=image",
+      "use": "City of Philadelphia 2025 orthophoto, served by PASDA. Visual comparison only. Red-brown pool terrace on the east wing with a covered pool, small bulkhead to its east, tan roof and stepped lift house at the joint, three banks of fans in the northwest yard, three triangular bays on the north side, and a narrow court beside the separate tower to the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://chicagoapartment.blogspot.com/2011/10/rittenhouse-dorchester.html",
+      "use": "Photographs of the east, south and northwest sides. Architect, 1963 date, order of window bays and balconies, solid balcony fronts with open metal ends, dark openings in the top storey and brick lift house."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://allandomb.com/?p=695",
+      "use": "Listing page and photographs. Address, 1963 date, balconies, rooftop pool, corner piers and recessed glass lobby facing the square."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.phillymag.com/?p=3627",
+      "use": "Philadelphia Magazine. Milton Schwartz as architect, 1964 opening, exposed concrete exterior, L plan, 32 stories and current residential use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://phl.carto.com/api/v2/sql?q=select+location,year_built,building_code_description+from+opa_properties_public+where+location+ilike+%27224-30+W+RITTENHOUSE+SQ%27+limit+1",
+      "use": "City property record. Address and masonry residential condominium use only. No coordinate was used."
+    }
+  ]
+}

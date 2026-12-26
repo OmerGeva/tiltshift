@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-500-brickell-east/500-brickell-east",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of the east tower at 500 Brickell Avenue, with the link beside it: the podium, pool deck and roof canopy across the void. The link stops at the inner wall of the west tower, about 28 m from this tower. The west tower and the podium below it are not modeled, and a future west tower should leave the link out. Measured from 2019 USGS lidar: position, 13.4 degree bearing, podium and tower wall planes, 2.84 m floor spacing, podium deck 33.1 m, avenue terrace 119.6 m, roof 126.1 m, parapet 129.9 m, cooling tower about 130.4 m, canopy top 129.8 m, oculus radius about 11 m and the main plant rooms, all above ground near 2.9 m on the survey datum. Estimated: canopy depth, balcony bay widths, window sizes and positions, podium opening spacing and diameter, colours, street level, corner glazing, frame thickness, deck furniture, palms and lights. The circular openings are plain painted discs. Occupied rooms are a fixed pattern. Sign lettering is left out. The live map check reports a service lane at the lot edge, because the map draws lanes up to both long podium faces. They appear to be garage entries, so the surveyed outline was kept. Lidar horizontal coordinates were used as WGS84 without a datum shift, which can leave an offset of about a metre.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes intersecting 170 m (EPSG:3857) of WGS84 -80.1902, 25.7685. Classes 7 and 18 excluded; heights relative to ground near 2.9 m",
+      "use": "Position, bearing, podium, tower and terrace wall planes, floor spacing, roof levels, rooftop plant and oculus opening",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "use": "USGS / USDA NAIP overhead imagery, opened for the block around 25.7685, -80.1902. Capture date not shown in the export. Checked the round canopy opening, white parapet, square cooling tower, plant rooms and the three-part open frame with a round pool at the avenue end. No pixels traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://arquitectonica.com/architecture/?p=364",
+      "use": "Architect's page. Facts checked: 42 storeys, ten garage levels, about 350 circular openings on each long podium face, painted grating, white stucco, 75 ft illuminated oculus. Photos viewed for bay rhythm, window pattern and colour order."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.miamicondoinvestments.com/500-brickell-condos-east-tower",
+      "use": "Photos viewed to understand the avenue face, corner glazing, open roof frame, terrace pool, balconies and podium colour order."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://flic.kr/photos/miamiboy/51679911600",
+      "use": "Night photo viewed for scattered occupied rooms, the lit oculus rim and the north face of the lower wing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/500-brickell-east-tower/4575",
+      "use": "Search summary only: name, 42 floors, 129.9 m (426 ft), completed 2008."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/500_Brickell",
+      "use": "Facts checked: two towers completed in 2008, shared ten-storey base and connected roof with a round opening. Its coordinates were not used."
+    }
+  ]
+}

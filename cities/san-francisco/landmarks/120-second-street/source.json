@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/120-second-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "120-124 Second Street (assessor range 120-130), a four-story iron-frame brick commercial building of 1907 at Minna Street, finished in stucco. Measured: DataSF footprint and mask, modeled as a 23.8 by 18.4 m rectangle inside a survey outline that is up to 0.5 m wider at the rear; USGS laser heights above local ground at 6.96 m for the parapet (18.5 m), sloping roof (17.1 to 17.9 m), stair bulkheads, skylight peaks (20.2 and 20.45 m) and rooftop units; window bay spacing, sills and heads on both streets; fire escape balconies and stairs; awning slope and projection; blade panel; shopfront openings. Laser features were moved 0.5 m along Minna and 0.3 m along Second to register with the footprint. Estimated by eye: recess depth, sash and trim sizes, colors, shopfront framing, entrance surround, service door, downpipe, equipment type, and occupied rooms. The street-level photo dates from 2007 and permits show a 2011 shopfront change, so ground-floor finishes are illustrative. The two party walls are blank and hidden by taller neighbors. Original stylized geometry. The Minna Street mural, tenant names, lettering and logos are omitted, leaving a plain wall and blank awning and sign panel.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 7975 (sf16_bldgid 201006.0007976, parcel 3722002). Pack san-francisco/3/2_2/16",
+      "use": "Building location, orientation, outline, 17.54 m median height and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all returns within 45 m of -122.3995774, 37.7875267",
+      "use": "Parapet and roof heights, window bay and opening dimensions, fire escape, awning, sign panel, bulkheads, skylights and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanninggis.org/docs/DPRForms/3722002.pdf",
+      "use": "Identity, address, 1907 date, four stories, stucco, four bays on Second Street and five on Minna Street, paired double-hung windows, segmental fourth-floor heads, fire escape in the third bay, plain parapet moulding, and a September 25, 2007 street photo for colors, trim and window character. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo viewed, USDA NAIP via USGS, tile m_3712213_se_10_060_20220518, captured May 18, 2022. Dark roof with a pale parapet line on both streets, long pale skylight and small units toward the rear, bulkheads at the north and south corners, much paler roof on the Mission Street neighbor and an amenity deck behind. A straight-down preview was compared with it. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for block 3722 lot 002. Four stories, 1984 parapet supports, 1990 seismic bracing, 2011 ground-floor and shopfront work, a December 2025 sidewalk permit and no demolition found."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll for parcel 3722002. Current address range, 1907 and four stories."
+    }
+  ]
+}

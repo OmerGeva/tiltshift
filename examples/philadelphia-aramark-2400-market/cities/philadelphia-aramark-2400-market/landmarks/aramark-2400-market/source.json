@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "philadelphia-aramark-2400-market/aramark-2400-market",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "2400 Market Street, headquarters of Aramark. One building between Market and Chestnut Streets, west of 24th Street. Measured from 2024 to 2025 federal laser returns: plan about 59 by 137 m, turned 9.3 degrees clockwise, terraces at 17.4, 21.9, 26.5 and 35.5 m, main roof at 40.4 m, parapet at 41.7 m and equipment screen at 47.6 m. Heights start at the Market Street deck, 11 m NAVD88, because Market and Chestnut Streets and the river walk all meet the building near that level. 24th Street lies about 7 m lower, so the lowest service level is left out on the flat lot. Estimated by eye: pier spacing, window divisions, the 8 m entrance recess, the whole 24th Street elevation, canopy details, planting, equipment shapes, dish sizes and lit rooms. Four roof sign panels are blank. The bridge to the garage across 24th Street and the walkway beside the building to the east are not modeled. Compared with city aerials from 2024 and 2025 at the same orientation: roof outline, open screen, overruns, dish row, pergola and west terraces agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "PA_17County_D24, PA_17Co_5_D24, tile 18SVK484422. EPSG 6347 with NAVD88 Geoid18 heights. Returns in a 260 m square around the site, withheld, noise classes 7 and 18 excluded.",
+      "use": "Position, angle, footprint, terrace and roof levels, screen wall, rooftop equipment envelopes, promenade edge and street grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/PA_17County_D24/PA_17Co_5_D24/LAZ/USGS_LPC_PA_17County_D24_18SVK484422.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia, 2025 aerial basemap at 3 inches. Visual comparison only. White roof with a long open equipment screen, stepped west terraces, pergola on the southwest terrace, lower northeast roof corner, garage across 24th Street and a new building east of the north end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2024_3in/MapServer",
+      "use": "City of Philadelphia, 2024 aerial basemap at 3 inches. Visual comparison only. Same roof layout, dish row at the north screen and Market Street vestibule."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2400+Market+St%2C+Philadelphia%2C+PA&benchmark=Public_AR_Current&format=json",
+      "use": "U.S. Census geocoder. Confirms the address range on the south side of Market Street, ZIP 19103."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imegcorp.com/project/headquarters-renovation-and-vertical-expansion/",
+      "use": "IMEG project page and photograph. Nine storeys, concrete original frame, steel overbuild, replaced facade. River elevation, stacked glass boxes and black roof screen."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://buildingenclosureonline.com/articles/88584-office-renovation-re-clad-in-glass-and-aluminum",
+      "use": "Building Enclosure, 2019. Four original storeys with five added, black anodized framing and cherry wood-grain finish. Photograph of the river and Chestnut Street sides."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.metalconstructionnews.com/?p=7207",
+      "use": "Metal Construction News. Close photograph of painted brick piers, pale carved bases, black spandrels, timber reveals and the tall recessed entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archinect.com/varenhorst/project/2400-market-street",
+      "use": "Varenhorst and Gensler project page. Built status, 1920s car plant origin, river promenade and design views of the Market Street side."
+    }
+  ]
+}

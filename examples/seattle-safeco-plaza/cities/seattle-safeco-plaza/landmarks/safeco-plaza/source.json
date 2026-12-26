@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-safeco-plaza/safeco-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Safeco Plaza, 1001 Fourth Avenue, Seattle, completed 1969, formerly the Seattle First National Bank Building and 1001 Fourth Avenue Plaza. Standing in the 2021 lidar and the 2023 aerial photo. Measured from USGS 3DEP lidar: center, bearing 31.8 degrees, tower walls 44.4 by 38.7 m, corner columns projecting about 1 m, 1.423 m fin spacing giving 30 and 26 bays, 3.653 m storeys, window sill levels, the 11, 13 and 12 window rows between two plant bands, roof deck 169.95 m and parapet 171.2 m above the plaza, raised core roof, two small roof boxes, eight open wells, rooftop rig and mast, and the outlines and heights of the low wings, planter and two plaza trees. Height zero is the Fourth Avenue plaza, 50.0 m in the survey. The real site falls about 14 m to Third Avenue, so the model stands about 14 m lower than the published 609 to 630 ft, which are counted from Third Avenue. The lot format is flat, so the granite base below the plaza, its Third Avenue shops and the sidewalk stairs and escalators are left out. Estimated: lobby setback, piers and glass divisions, 11 m soffit, window head height, fin depth, column flare at the foot, the shapes of the rooftop rig, wing facades, skylights, planting, benches, colors and all lighting. The Henry Moore sculpture on the plaza is protected artwork and is left out. No logos or sign lettering. Wing fascias are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT nodes to depth 14 within 130 m of -122.334, 47.6061 (750,350 returns)",
+      "use": "Position, bearing, tower and podium plan, storey and mullion spacing, roof and plaza heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.3352,47.6052,-122.3325,47.6070/900x890.png?collection=naip&item=wa_m_4712230_nw_10_060_20231007_20240209&assets=image&asset_bidx=image%7C1,2,3",
+      "use": "Overhead photo. USDA NAIP, item wa_m_4712230_nw_10_060_20231007_20240209, captured 2023-10-07, viewed by eye only. Shows a plain rectangular roof with projecting corner columns, a pale raised centre inside a tan margin, two rows of four dark openings beside Third Avenue, two small pale boxes and rooftop equipment toward Madison Street, low wings on the Spring and Madison sides and an open Fourth Avenue plaza in shadow.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:1001_Fourth_Avenue_Seattle_Washington.jpg",
+      "use": "Vertical fins, window rows in groups of 12, 13 and 11 between two blank plant bands, blank crown, freestanding corner columns at the foot, rooftop equipment, dark bronze color.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Seafirst_Building,_1969.jpg",
+      "use": "Lower 11 window rows, blank band over a tall recessed glass lobby with solid piers, corner columns reaching the terrace, original base before the retail wings.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.bxp.com/properties/safeco-plaza",
+      "use": "Current name Safeco Plaza, 1001 Fourth Avenue, 50 stories, ownership, and an exterior view of the corner columns and plant bands.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://en.wikipedia.org/wiki/Safeco_Plaza",
+      "use": "Existing 1969 tower, name history, bronze aluminum and glass, two-story lobby, rooftop helipad, 630 ft published height.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://pcad.lib.washington.edu/building/4265",
+      "use": "Rectangular form, full block site, 50 stories and 609 ft height, which agrees with the lidar height above Third Avenue.",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "url": "https://buildingsdb.com/WA/seattle/safeco-plaza-building/",
+      "use": "Welded Vierendeel facade joined to corner columns that widen toward the base, four plant floors, column-free two-story lobby and its 2022 to 2023 renovation.",
+      "terms": "reference-only"
+    }
+  ]
+}

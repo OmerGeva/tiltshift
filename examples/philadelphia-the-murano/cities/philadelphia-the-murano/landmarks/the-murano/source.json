@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "philadelphia-the-murano/the-murano",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Murano, 2101 Market Street, a residential tower completed in 2008 and still standing. The model supplies the tower and its own attached garage on 21st Street, because the live map holds both in one outline and hides them together. No other tower shares the garage. All neighbors stay with the live map. Measured from USGS laser returns: center, 9.15 degree clockwise turn, 42.5 by 29 m curved plan, southeast setback at 25.7 m, slab levels to 134.5 m, the 134.5 m east roof, louvred crown at 141.0 m, penthouse at 140.6 m, chiller deck, the davit at 143.4 m, and the 38 m wide garage with its 20.5 m deck and stair, all above the Market Street sidewalk. The published 475 ft (145 m) height was not used because the returns top out lower. The 2015 flight postdates completion. Estimated from photographs: window module, bay and balcony widths, balcony depths, railings, slab thickness, louvre spacing, colors, small roof plant and beacons. The north elevation mirrors the south except for its middle balcony stack, and the shopfront, doors and canopy detail are estimates because no clear view was found. The garage bays and 21st Street screen are simplified estimates and the sloping grade beside it is drawn flat. Lit rooms are invented. All signs are omitted. The live check notes a service lane at the lot edge. It ends at the garage's west wall, where the 2025 overhead also shows paving, so the lot stays at the measured wall with a 0.4 m margin.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, EPT nodes intersecting a 340 m square around 75.1753 W, 39.9541 N in EPSG 3857. 756,974 returns, noise class 7 excluded. 18,439 returns more than 100 m above grade on the tower.",
+      "use": "Position, angle, curved outline, 25.7 m setback, slab levels, roof tiers, davit, attached garage and heights above local grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2025/MapServer/export?bbox=-75.1765,39.9532,-75.1741,39.95504&bboxSR=4326&imageSR=3857&size=1000,1000&format=jpg&f=image",
+      "use": "City of Philadelphia 2025 imagery served by PASDA, exact capture day not stated. Visual comparison only. Rounded west crown open at its tip, square lower roof on the east, central penthouse with a bank of fans to its west, crown buttresses, davit area on the south, and a garden terrace separating the tower from the garage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://opendataphilly.org/datasets/aerial-photography/",
+      "use": "City aerial photography listing, terms and available years."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Murano_a.jpg",
+      "use": "Street view from the west. Blue glass, white bands on every fourth floor, taller lower floors, balcony slot at the west tip and louvred crown."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Murano_complete.jpg",
+      "use": "Distant view from the southwest. Open frame at the east end of the crown, two balcony stacks on the south side, lower east block, davit and red beacons."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Murano_(skyscraper)",
+      "use": "Name, 21st and Market location, 2008 completion, architect, 43 floors, published height, ground floor shops and adjacent garage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://skyscraperpage.com/forum/archive/index.php/t-95477-p-14.html",
+      "use": "User report from 2007 of a screen fitted to the garage along 21st Street. Used only for the presence of a screen."
+    }
+  ]
+}

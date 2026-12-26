@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/631-howard-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "631 Howard Street (621-631 Howard), the Volker Building, a 1929 reinforced concrete loft by George Kelham with a brick Art Deco front. DataSF gives the site, orientation and mask. USGS 2023 laser returns, taken from Howard Street at 8.3 m, give the wall planes, roof at 16.8 m, front coping 17.95 m, pier fins 18.8 m, rear parapet 17.58 m, window sills near 7.1, 10.6 and 14.1 m, nine pier positions, annex roof 6.83 m, plant rooms up to 21.95 m, air handlers, ducts, canopy, fire escape landings and flagpole top 23.5 m. Pier and window widths, sash divisions, brick pattern, fin shapes, shopfront framing, doors, dock details, vents, colors and lit rooms are estimates by eye. The southwest wall is drawn blank because returns show no sills. The canopy numerals, tenant signs and all lettering are left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo, USGS/USDA NAIP. The export did not return a capture date. Viewed for the near-white roof, plant room on the southwest edge, two air handlers with ducts, room at the Tehama edge, planted terrace next door and lower annex. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, 5 to 8 February 2025, CC0-1.0 per https://www.fisheries.noaa.gov/inport/item/75476. The roof is in deep tower shadow. Confirmed the building still stands, plant layout and neighbors. No measurements taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanning.s3.amazonaws.com/default/files/meetingarchive/planning_dept/commissions.sfplanning.org/hpcpackets/2012.1320H.pdf",
+      "use": "Planning Department case report. Identity, 1929 date, George Kelham, glazed brick, cast parapet, multi-light steel sash, stucco rear, fire escape, dock infill, annex skylights, penthouse removal, and counts of side and rear window bays. Facts only. Plans not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.ellispartners.com/projects/631-howard",
+      "use": "Owner page and street photograph. Eight bays of paired windows between nine piers, three upper rows, diamond brick panels, fins, wall tubes, doors, canopy and flag. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor parcel 3735005, 631 Howard, office, five stories, 1929. Identity check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits through April 2026 show an occupied building and no demolition. Status check only."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001237, mblr SF3735005. Filtered row 1236, pack san-francisco/3/3_2/111",
+      "use": "Location, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to depth 10, 124 m square centred on -122.3985565, 37.7860486",
+      "use": "Wall planes, roof and parapet levels, piers, sills, rooftop equipment, canopy, fire escape, annex and flagpole heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

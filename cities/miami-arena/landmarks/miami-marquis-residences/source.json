@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "miami-arena/miami-marquis-residences",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Marquis Residences (Marquis Miami), 1100 Biscayne Boulevard, Miami, completed 2009. Measured from 2019 USGS lidar: 1.8 degree bearing, skewed Z plan, about 46.5 by 48 m tower envelope with podium to 58 m west, 3.245 m typical floor spacing, garage and pool terrace at 37.6 m, terrace house roofs 44.7 m, lower roof 203.8 m, high bar roof 212.2 m with crown 213.5 m, roof track 215.6 m, corner frame from about 151.6 m, pool water outline. The site is treated as flat although grade varies by about 1 m. Estimated from photographs by eye: the opening through the tower (37.9 to 60.7 m, about 7 m wide), its pool, facade mullion spacing, room lighting pattern, lobby bays, garage slot heights, the hanging five-bay window, terrace furniture and small roof equipment. The south podium face is partly hidden from the survey and is estimated. All sign lettering is omitted and the panel under the opening is blank. The address also lies inside the generated miami-arena survey pack. This recipe is a separate standalone lot and does not alter that pack.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT, octree nodes covering web-mercator box -8926820..-8926600 E, 2972374..2972554 N (663,389 returns, noise classes 7 and 18 excluded, heights less 1.5 m NAVD88 local grade)",
+      "use": "Position, bearing, tower and podium outline, floor spacing, roof levels, corner frame and relative heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-8926852.2,2972354.2,-8926612.2,2972574.2&bboxSR=3857&imageSR=3857&size=1440,1320&format=png&f=image",
+      "use": "USGS The National Map, NAIP overhead photograph, public domain, capture date not stated by the service. One Thousand Museum is complete to the south, so about 2019 or later. Visual comparison only: Z-shaped tower, twin fans in a well at the northwest roof, diagonal roof track, rooms and terraces on the lower roof, C-shaped terrace houses around a rectangular pool, separate tower south across NE 11th Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Marquis_Miami",
+      "use": "Name, address, 2009 completion, 67 floors, 214 m published height, neighboring streets."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://arquitectonica.com/architecture/?p=739",
+      "use": "Architect's project page. Program, street frontages and photographs. East balconies, two-storey corner bays, illuminated corner frame, opening with pool, blank panel position, glazed terrace houses."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marquis_Miami_20090208.jpg",
+      "use": "View from the north. Dark glazing with pale floor lines, recessed vertical slot, northwest balconies and hanging podium window."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marquis_Miami_2011_street_view.jpg",
+      "use": "View from the southeast. Balcony depth, party walls, opening and projecting panel."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marquis_Miami_at_night.JPG",
+      "use": "Night lighting. Frame lines on the northeast corner, roof edge and north slot. Sparse occupied rooms and lit garage slots."
+    }
+  ]
+}

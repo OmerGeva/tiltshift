@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "san-francisco/metropolitan-entrance-pavilion",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Entrance block and roof terrace of The Metropolitan, 333-355 First Street, 2004. This is the low building between the two condominium towers, with its own survey footprint. The towers are separate records and are not modeled or masked here. Measured from USGS laser returns of April 2023: wall planes, terrace at 13.25 m and parapet at 14.75 m above the anchor, side stair houses at 16.7 m, central stair house at 18.2 m (highest fixed part), arched trellis crown at 17.2 m, canopy edge, lower planted decks, sloped side roofs, court level and tree crowns. Estimated by eye: stone course spacing, window sizes and divisions, soffit and lobby setback, garage portals, beds, furniture, colours and lighting. No photograph of the rear or the sides facing the towers was found, so windows there are illustrative. A strip of the shared garden court behind the building is included to its measured retaining wall, cut off plainly at the east end where the court continues behind the south tower. The canopy fascia is blank and all lettering is omitted.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "NOAA National Geodetic Survey orthophoto, February 5-8, 2025, CC0. Overhead check only: low terrace building present between two towers, rear court edge and lane, with the central stair house faintly outlined. The terrace is in deep tower shadow, so furniture, planting and the trellis are not legible. Compared with a straight-down preview. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Orthophoto capture dates and CC0 terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Addresses 333 and 355 First Street on parcel 3748033."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hellermanus.com/the-metropolitan",
+      "use": "Two towers above a three-storey podium, porte-cochere, roof terrace, and evening photo of the entrance block: banded stone, glass sides, arched trellis."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sfhighrises.com/buildings/the-metropolitan/",
+      "use": "Photos of the entrance and terrace: glazed bay, hung canopy, dark and pale stone courses, garage portals, planter bowls, tan terrace walls, raised beds and bamboo."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 6041, sf16_bldgid 201006.0006042, parcel SF3748033",
+      "use": "Building identity, outline cross-check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT nodes to depth 11, April 2023, within 85 m of -122.3936537, 37.7870954",
+      "use": "Wall planes, terrace, parapets, stair houses, side roofs, trellis, canopy, garden court and crown heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled through the city relief grid at the site",
+      "use": "Ground level at the anchor and around the outline.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

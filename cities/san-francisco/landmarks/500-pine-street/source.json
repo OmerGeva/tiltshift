@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/500-pine-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original stylized model of 500 Pine Street (also assessed as 401-415 Kearny Street), a five-story office by Heller Manus Architects completed in 2017 with a public extension of St. Mary's Square on its roof. MEASURED: The DataSF footprint gives the site. USGS lidar (CA_SanFrancisco_1_B23) gives the 9.14 degree bearing, confirmed to 0.1 degree along the parapet, roof border and plant screen, the visible outline and elevations above a local zero of 18.2 m NAVD88: park deck 12.9 m, box parapet 13.85 m, terrace canopy 17.5 m, fifth-floor roof 17.1 m, roof border 17.9 m, plant screen 20.4 m and north block parapet about 21 m and two vents near 22 m, plus planter, plant and garage court positions. The deck, main roof border and vents are 15.5, 20.5 and about 24.7 m above the Kearny sidewalk at 15.6 m NAVD88. Local zero is an adjustment: the coarse map terrain is about 2 m above the surveyed Kearny sidewalk, so the whole building is raised about 2 m to keep the ground floor visible. ESTIMATED: 6 m bays, glass box underside, floor lines, mullions, window sizes, stone joints, shopfronts, doors, step planters, slat spacing, planting, plant details, colors and lighting, from looking at photos. The north and west walls were not seen clearly and are plain estimates; the real west side is largely banked against the park and garage, which the map terrain does not show. The generated block had a false 84 m slab north of the building, where lidar shows an open driveway near 20.4 m NAVD88. A simplified driveway and Kearny Street wall of the neighboring garage fill that masked strip. The garage elevator building and the park west of the parcel are left to the map. The memorial sculpture on the roof park (2017) is protected and deliberately omitted. Tenant signs, street numbers and garage signs are blank panels.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead visual check, USDA NAIP via USGS The National Map, exported for -122.4055,37.7912 to -122.4037,37.7927; tile m_3712213_se_10_060_20220518, captured 2022-05-18. Shows the pale roof park to the south, the kidney-shaped planter against the fifth floor, the screened plant, the higher pale north block and the open garage driveway between it and 601 California Street. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hellermanus.com/500-pine-street",
+      "use": "Architect's project page and photographs. Name, 2017 completion, five stories with a partial fifth floor, mechanical penthouse, link to St. Mary's Square. By eye: five Kearny bays and a lobby slot, three glass bays and a stone half with two large windows on Pine, metal frames, louvred terrace canopy, fence and planter, and an overhead drone view agreeing with the roof layout. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfrecpark.org/602/500-Pine-Street---St-Marys-Square-Extens",
+      "use": "Public park extension of 6,127 square feet on the roof, required with the project approval."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0258041",
+      "use": "Current 2025 assessor roll: 401-415 Kearny, commercial office, built 2017, 5 stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0258042",
+      "use": "Active parcel record confirming that 500 Pine Street and 401-415 Kearny Street share mapped lot 0258041. Identity check; the outline in the model follows the lidar edges."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001471, filtered row 1470. Pack san-francisco/3/1_3/146",
+      "use": "Site identity and replacement mask. Its 2010 median height of 0.4 m predates the building.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, nodes through depth 10 within 70 m of -122.4046165, 37.7919718",
+      "use": "Bearing, building outline, roof, parapet, canopy, plant, planter, garage court and sidewalk elevations and positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}
