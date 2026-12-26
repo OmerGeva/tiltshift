@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {source} from './modules.mjs';
 const {Camera}=await source('src/camera.ts');
-const {reprojection,retention}=await source('src/gl/history.ts');
+const {FadeClock,reprojection,retention}=await source('src/gl/history.ts');
 
 test('reprojection follows the previous lens at each depth and host padding',()=>{
   const city={origin:[-74,40.75],scale:[84460,111126]};
@@ -30,4 +30,22 @@ test('uneven frame intervals preserve the same response at a given time',()=>{
     assert.ok(Math.abs(weight-(.5+.5*Math.cos(Math.PI*next)))<1e-6);
     t=next;
   }
+});
+
+test('lot turns drop old silhouettes even during a fade and resume fading at rest',()=>{
+  const city={origin:[13,52],scale:[68500,111126]};
+  const clock=new FadeClock(190);
+  const step=(bearing,pitch,id,lots=true)=>{
+    const camera=new Camera(city,{zoom:19,center:city.origin,pitch,bearing,altitude:0},1400,900);
+    return clock.advance({camera,lots,night:1,batches:[{id}]},1400,900,true);
+  };
+  assert.equal(step(-85,65,1).retain,0);
+  assert.ok(step(-85,65,2).retain>0);
+  assert.equal(step(-84.5,65,2).retain,0);
+  assert.equal(clock.active,false);
+  assert.equal(step(-84,65,3).retain,0);
+  assert.equal(step(-84,65,3).retain,0);
+  assert.ok(step(-84,65,4).retain>0);
+  assert.equal(step(-84,64,4).retain,0);
+  assert.ok(step(-83,64,5,false).retain>0);
 });

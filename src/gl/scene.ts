@@ -25,6 +25,8 @@ export interface Frame {
   batches:Batch[];
   /** A cold tile contains both streets and buildings. Show its surface first. */
   groundOnly?:boolean;
+  /** Standalone lots leave gaps to the host map. */
+  lots?:boolean;
   /** Invalidate a settled image when its material overrides change. */
   paintRevision?:number;
   /** Replace the projected land texture once, or clear it when changing city.
