@@ -56,3 +56,11 @@ test('leaving out distant footprints does not change the share',()=>{
   }
   assert.ok(covered>50&&covered<350,covered+' of 400 are covered');
 });
+
+test('replacement keeps the original 200 m vertex margin',()=>{
+  const square=r=>[[-r,-r],[r,-r],[r,r],[-r,r]];
+  assert.equal(share(square(10),[square(400)]),0);
+  assert.equal(share(square(10),[square(210)]),0);
+  assert.equal(share(square(10),[square(209)]),1);
+  assert.equal(share(square(10),[square(400),square(1)]),1);
+});

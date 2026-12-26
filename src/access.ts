@@ -76,6 +76,8 @@ export function share(outline:Point[],footprints:Point[][]):number {
   const xs=outline.map(p=>p[0]),ys=outline.map(p=>p[1]);
   const w=Math.min(...xs),s=Math.min(...ys),dx=(Math.max(...xs)-w)/samples,dy=(Math.max(...ys)-s)/samples;
   const e=w+dx*samples,n=s+dy*samples;
+  // Keep the original replacement eligibility test before pruning the sample search.
+  if(!footprints.some(f=>f.some(([x,y])=>x>w-200&&x<e+200&&y>s-200&&y<n+200)))return 0;
   // Most buildings are nowhere near the lot. Only a footprint whose bounds
   // meet the outline's can cover any of it.
   const near=footprints.filter(f=>{
