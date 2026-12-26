@@ -4,7 +4,7 @@ import {execFile,execFileSync} from 'node:child_process'
 import {appendFileSync,readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {setTimeout as sleep} from 'node:timers/promises'
-import {releasable} from './release-comment.mjs'
+import {forkModel,releasable} from './release-comment.mjs'
 
 const repo='tiltshift-maps/tiltshift'
 const {HEAD:head,PULL:pull,BASE:base}=process.env
@@ -75,6 +75,11 @@ function candidate(){
   git('fetch','--quiet','origin','refs/pull/'+pull+'/head')
   if(git('rev-parse','FETCH_HEAD')!==head)throw Error('A newer commit arrived')
   const files=git('diff','--no-renames','--name-only','-z',tip+'...'+head).split('\0').filter(Boolean)
+  if(process.env.FORK_MODEL==='true'){
+    if(process.env.OPERATION!=='stage'||!forkModel(files))throw Error('Expected a model-only fork preparation')
+    const modes=git('ls-tree','-r',head,'--',...files).split('\n')
+    if(modes.some(line=>!/^100644 blob /.test(line)))throw Error('Fork preparation requires plain model files')
+  }
   const kind=route(files)
   const tree=git('merge-tree','--write-tree',tip,head)
   if(!/^[a-f0-9]{40}$/.test(tree))throw Error('Unexpected merge tree')

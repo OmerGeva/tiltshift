@@ -68,9 +68,11 @@ export function fingerprint(entry,hashes,lot){
     ground:lot?.ground,replace:lot?.replace,driveway:lot?.driveway,origin:lot?.origin}))
 }
 
-export async function inventory(credits){
+// Keep one request in flight per worker and preserve the registry order.
+export async function inventory(credits,{load=json,request=download}={}){
   const models=[]
-  async function add(city,read,lot){
+  async function entries(city,read,lot){
+    const result=[]
     for(const entry of city.landmarks){
       const model=city.id+'/'+entry.id
       const hashes=[]
@@ -78,21 +80,33 @@ export async function inventory(credits){
         if(!/^landmarks\/[a-z0-9-]+\.bkm$/.test(path))throw Error('Unexpected mesh path '+path)
         hashes.push(sha(gunzipSync(await read(path))))
       }
-      models.push({model,fingerprint:fingerprint(entry,hashes,lot),authors:[...credits.get(model)?.values()??[]]})
+      result.push({model,fingerprint:fingerprint(entry,hashes,lot),authors:[...credits.get(model)?.values()??[]]})
+    }
+    return result
+  }
+  for(const {id} of (await load('tiles/catalog.json')).cities){
+    const root='tiles/'+id+'/'
+    models.push(...await entries(await load(root+'city.json'),p=>readFile(root+p)))
+  }
+  const lots=await load('site/ui/lots.json')
+  const results=new Array(lots.length),pending=lots.entries()
+  let failure
+  async function worker(){
+    for(const [index,{tiles,lot}] of pending){
+      if(failure)return
+      try{
+        if(!/^https:\/\/tiles\.tiltshiftmaps\.com\/examples\/[a-f0-9]+\/$/.test(tiles))throw Error('Unexpected lot URL')
+        const root=tiles+lot.id+'/'
+        const city=await (await request(root+'city.json')).json()
+        if(city.id!==lot.id||city.landmarks.length!==1||city.landmarks[0].id!==lot.place.id)throw Error('Lot mismatch')
+        const [entry]=await entries(city,async p=>Buffer.from(await (await request(root+p)).arrayBuffer()),lot)
+        results[index]=entry
+      }catch(error){failure??=error;return}
     }
   }
-  for(const {id} of (await json('tiles/catalog.json')).cities){
-    const root='tiles/'+id+'/'
-    await add(await json(root+'city.json'),p=>readFile(root+p))
-  }
-  const lots=await json('site/ui/lots.json')
-  for(const {tiles,lot} of lots){
-    if(!/^https:\/\/tiles\.tiltshiftmaps\.com\/examples\/[a-f0-9]+\/$/.test(tiles))throw Error('Unexpected lot URL')
-    const root=tiles+lot.id+'/'
-    const city=await (await download(root+'city.json')).json()
-    if(city.id!==lot.id||city.landmarks.length!==1||city.landmarks[0].id!==lot.place.id)throw Error('Lot mismatch')
-    await add(city,async p=>Buffer.from(await (await download(root+p)).arrayBuffer()),lot)
-  }
+  await Promise.all(Array.from({length:Math.min(12,lots.length)},worker))
+  if(failure)throw failure
+  models.push(...results)
   if(!models.length||new Set(models.map(m=>m.model)).size!==models.length)throw Error('Check model inventory')
   return {models,lots:lots.map(l=>l.tiles)}
 }
@@ -104,7 +118,9 @@ export async function prepareLedger(previous,options={}){
   const pulls=pullIndex()
   if(options.pr)pulls.set(revision,{pr:options.pr.number,identity:'github:'+options.pr.user.id,evidence:'pull'})
   const credits=contributions(previous.since??{},revision,pulls)
+  const started=Date.now()
   const {models,lots}=await inventory(credits)
+  console.log('Verified '+models.length+' models including '+lots.length+' standalone lots in '+(Date.now()-started)+' ms')
   const {id:tiles}=await json('tiles.json')
   const id=randomUUID(),bearer=options.bearer?options.bearer(id):'Bearer '+randomUUID()+randomUUID()
   const release={id,parent:previous.id??'',revision,tiles,models,proof:sha(bearer)}

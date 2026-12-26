@@ -1,6 +1,6 @@
 # Releasing a prepared change
 
-When a writer opens a ready model PR, GitHub can compile it and stage a Worker with no live traffic. For an eligible site PR, GitHub tests the merge and prepares the static site. Staging uses Worker code and deployment tools from the current main branch. Changes to those Worker inputs, dependencies or tile configuration use the regular release path.
+GitHub automatically prepares eligible model PRs, including contributions from forks, with zero live traffic. For an eligible site PR from a writer, GitHub tests the merge and prepares the static site. Staging uses Worker code and deployment tools from the current main branch. Changes to those Worker inputs, dependencies or tile configuration use the regular release path.
 
 **Ready to ship** in the bot comment means a staged version exists for the displayed main revision. A writer can tick **Release to tiltshiftmaps.com** after reviewing the named commit. That one action authorizes testing, merging and production activation. If a new commit arrives, review the new revision before releasing. A writer can also release before staging completes. Allow time for the remaining work.
 
@@ -10,10 +10,12 @@ The release token can reuse [a workflow already on a branch in this repository](
 
 ## Preparing an outside contribution
 
-Review the full diff, including the model recipe. To prepare a trusted model from a contributor without write access, a writer can run this from the upstream repository with the reviewed PR number and full commit ID.
+For contributors without write access, the bot accepts up to 100 standard model and metadata paths. A separate Ubuntu service runs the recipe with a clean environment and private checkout. A fresh job validates the files and stages the catalog using the publisher from main. The authorship check verifies up to 12 standalone lots concurrently and keeps the original registry order. Approval still requires a writer.
+
+Review the full diff, including the model recipe. To retry preparation manually for a reviewed fork model, use the upstream repository, PR number and full commit ID.
 
 ```sh
-gh workflow run release.yml --ref main -f operation=stage \
+gh workflow run release.yml --ref main -f operation=stage -f fork_model=true \
   -f pull_request="$PR_NUMBER" -f head="$REVIEWED_SHA"
 ```
 

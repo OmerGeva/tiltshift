@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises'
+import {chmod,mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {delimiter,join,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -40,11 +40,23 @@ console.log(JSON.stringify(process.argv[3].endsWith('/main')?{object:{sha:TIP}}:
   const plan=(extra={})=>execFileSync(process.execPath,[resolve('scripts/release-queue.mjs'),'plan'],{
     cwd:dir,stdio:'pipe',env:{...process.env,PATH:dir+delimiter+process.env.PATH,BASE:'',PULL:'206',
       HEAD:head,APPROVED:head,TIP:tip,GITHUB_OUTPUT:output,...extra}})
-  plan()
+  const fork={FORK_MODEL:'true',OPERATION:'stage'}
+  assert.throws(()=>plan({...fork,OPERATION:'release'}),/model-only fork/)
+  plan(fork)
   const tree=git('merge-tree','--write-tree',tip,head)
   assert.equal(await readFile(output,'utf8'),'kind=model\ntree='+tree+'\nbase='+tip+'\n')
   assert.equal(git('rev-parse','HEAD'),start)
   assert.throws(()=>plan({APPROVED:tip}),/PR changed/)
+  git('switch','-q','proposal')
+  const file='examples/landmark-81/cities/landmark-81/landmarks/landmark-81/model.py'
+  await chmod(join(dir,file),0o755)
+  git('update-index','--chmod=+x',file)
+  git('commit','-qm','executable')
+  const bad=git('rev-parse','HEAD')
+  git('switch','-q','--detach',start)
+  git('update-ref','refs/pull/206/head',bad)
+  assert.throws(()=>plan({...fork,HEAD:bad,APPROVED:bad}),/plain model files/)
+  git('update-ref','refs/pull/206/head',head)
   git('switch','-q','main')
   const conflict=await building('landmark-81','different')
   git('switch','-q','--detach',start)

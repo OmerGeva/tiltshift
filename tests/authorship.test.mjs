@@ -5,7 +5,8 @@ import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {authorship} from '../hosting/authorship/api.js'
 import {correction} from '../scripts/credit.mjs'
-import {fingerprint} from '../scripts/authorship.mjs'
+import {gzipSync} from 'node:zlib'
+import {inventory,fingerprint} from '../scripts/authorship.mjs'
 
 function database(){
   const sql=new DatabaseSync(':memory:')
@@ -118,4 +119,33 @@ test('license credits link each public author to their own PR and honor override
   assert.deepEqual(await read(),[{login:'author3',pr:null},{login:'author4',pr:1},{login:'author2',pr:2}])
   db.sql.exec(correction(1890341,{model,version:1,reason:'Version attribution',authors:[{identity:'github:2'}]}))
   assert.deepEqual(await read(),[{login:'author2',pr:2}])
+})
+
+test('standalone verification bounds concurrent reads and preserves order, hashes and credits',async()=>{
+  const lots=Array.from({length:30},(_,i)=>({tiles:'https://tiles.tiltshiftmaps.com/examples/'+i+'/',lot:{id:'lot-'+i,place:{id:'house'}}}))
+  const load=async path=>path==='tiles/catalog.json'?{cities:[]}:lots
+  let active=0,peak=0,calls=0
+  const request=async url=>{
+    const [,id,file]=url.match(/\/(lot-\d+)\/(.+)$/)
+    calls++
+    peak=Math.max(peak,++active)
+    await new Promise(done=>setTimeout(done,id==='lot-0'?8:1))
+    active--
+    return file==='city.json'?Response.json({id,landmarks:[{id:'house',file:'landmarks/a.bkm',overview:'landmarks/b.bkm'}]}):
+      new Response(gzipSync(id+file))
+  }
+  const authors=new Map([['lot-0/house',new Map([[1,credits[0]]])]])
+  const result=await inventory(authors,{load,request})
+  assert.equal(calls,90)
+  assert.equal(peak,12)
+  assert.deepEqual(result.lots,lots.map(l=>l.tiles))
+  assert.deepEqual(result.models,lots.map(({lot},i)=>({
+    model:lot.id+'/house',authors:i?[]:[credits[0]],
+    fingerprint:fingerprint({},['a','b'].map(name=>createHash('sha256').update(lot.id+'landmarks/'+name+'.bkm').digest('hex')),lot)
+  })))
+  await assert.rejects(inventory(authors,{load,request:url=>url.endsWith('lot-2/landmarks/b.bkm')?
+    Promise.reject(Error('missing overview')):request(url)}),/missing overview/)
+  assert.equal(active,0)
+  lots[0].tiles='https://example.org/'
+  await assert.rejects(inventory(authors,{load,request}),/Unexpected lot URL/)
 })
