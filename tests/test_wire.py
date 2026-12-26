@@ -1,9 +1,10 @@
 import gzip
 from pathlib import Path
+from random import Random
 from tempfile import TemporaryDirectory
 import unittest
 
-from optimize import optimize
+from optimize import build, optimize, run
 from tile import Tile
 from wire import encode, decode
 
@@ -48,3 +49,31 @@ class WireTest(unittest.TestCase):
             self.assertLess(b,a)
             self.assertEqual((b,b),optimize(path))
             self.assertEqual(decode(gzip.decompress(path.read_bytes())),tile.data)
+
+    def test_native_twin(self):
+        binary = build()
+        if not binary:
+            self.skipTest('Needs Rust')
+        tile = Tile(2,0,0)
+        for i in range(1200):
+            x = (i%50)*18
+            y = (i//50)*33
+            ring = [(x,y),(x+8,y),(x+8,y+20),(x,y+20)]
+            tile.building((x+4,y+10),i%4,i%256,9,29,[(29,[ring]),(31,[ring])])
+        tile.label("École",24,24,0)
+        data = bytes(tile.data)
+        packed = encode(data)
+        self.assertEqual(run(binary,'encode',[data,b'nope',data[:-1]]),[packed,None,None])
+        self.assertEqual(run(binary,'decode',[packed,data,packed[:-1]]),[data,data,None])
+        with TemporaryDirectory() as d:
+            files = []
+            for name,with_binary in (('python',None),('native',binary)):
+                path = Path(d)/f'{name}.bkt'
+                tile.save(path)
+                before,after = optimize(path,with_binary)
+                self.assertLess(after,before)
+                files.append(path.read_bytes())
+            self.assertEqual(*files)
+            path.write_bytes(gzip.compress(b'nope'+Random(1).randbytes(600)))
+            with self.assertRaisesRegex(ValueError,'Unexpected source tile'):
+                optimize(path,binary)
