@@ -1005,6 +1005,7 @@ uniform vec2 clip;
 uniform vec2 pixel;
 uniform vec2 scale;
 uniform float opacity;
+uniform mat3 camera;
 void main() {
   vec2 uv=gl_FragCoord.xy*pixel;
   float d=texture(zbuf,uv).r;
@@ -1013,6 +1014,12 @@ void main() {
   vec3 delta=depth*ray-centre;
   float x=max(0.,1.-dot(delta,delta)/(lamp.w*lamp.w));
   float falloff=x*x*x*.235;
+  // Dim the pool on upward-facing surfaces near the lamp base.
+  // Lamp cores and vertical surfaces keep their existing intensity.
+  vec3 normal=cross(dFdx(delta),dFdy(delta));
+  float facing=abs(dot(normal,camera[2]))/max(length(normal),.000001);
+  float nearBase=1.-smoothstep(.5,1.5,dot(delta,camera[2]));
+  falloff*=mix(1.,.05,smoothstep(.65,.92,facing)*nearBase);
   if(lamp.w>0. && depth>centre.z-lamp.w*.07) {
     vec2 offset=(ray.xy*centre.z-centre.xy)/lamp.w;
     float r=dot(offset,offset);
