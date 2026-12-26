@@ -1,5 +1,5 @@
 """Le Gendarme, former Ninth Precinct station. Charles Street is local south."""
-from art import ashlar, brick, glass, metal, window, warm
+from art import edges, ashlar, brick, glass, metal, window, warm
 
 PLACE = dict(name="135 Charles Street", at=[-74.007824, 40.734357], angle=10.4,
              group="building", detail=65, replace=[[0, 0, 5, 5]],
@@ -18,14 +18,24 @@ GOLD = window("90765d")
 AMBER = warm("91674b")
 
 
+# Sills and opening heights. The basement grilles sit below these five stories.
+STORIES = [(2.18, 1.94), (4.66, 2.19), (8.55, 2.86), (13.08, 3.04), (17.7, 1.95)]
+RED = brick("a36250")
+
+
 def build(m):
     # Separate roof elevations, with the low east light court left open above 9.5 m.
     plan = [(-11.65,-9.5), (-4.12,-9.5), (-4.12,-7.5), (4.15,-7.5),
             (4.15,-8.9), (11.65,-8.9), (11.65,.7), (4.8,.7), (4.8,4),
             (11.65,4), (11.65,10.1), (-11.65,10.1), (-11.65,2),
             (-9.2,2), (-9.2,-.85), (-11.65,-.85)]
-    m.prism(plan, 0, 7.7, BASE)
-    m.prism(plan, 7.7, 20.7, BUFF, cap=SLATE)
+    for a, b in edges(plan):
+        if a[0] == b[0] and abs(a[0]) == 11.65:
+            m.wall(a,b).panel(abs(a[1]-b[1])/2, 0, abs(a[1]-b[1]), 20.7, RED, 0)
+        else:
+            for low, high, tint in [(0,7.7,BASE), (7.7,20.7,BUFF)]:
+                m.quad((*a,low), (*b,low), (*b,high), (*a,high), tint)
+    m.cap(plan,20.7,SLATE)
     m.box(8.225, 2.35, 0, 6.85, 3.3, 9.5, BASE, top=SLATE)
     rear = [(-11.65,2), (4.8,2), (4.8,4), (11.65,4), (11.65,10.1), (-11.65,10.1)]
     m.prism(rear, 20.7, 21.4, BUFF, cap=PALE)
@@ -52,14 +62,47 @@ def build(m):
         if tower:
             wall.box(5,21.8,width,.21,.44,STONE)
             wall.box(5,22.24,width+.12,.35,.12,TRIM)
+        if x < 0:
+            # The western pair shares tall surrounds across the two lower floors.
+            for s in (3.85, 6.15):
+                wall.panel(s,2.05,1.56,4.94,FRAME,.05)
+                wall.panel(s,4.14,1.45,.46,SHADOW,.12)
+                if m.detail:
+                    wall.box(s,4.08,1.62,.24,.12,STONE,.16)
+        elif x > 0:
+            # Infilled former patrol entrance below the second-floor pair.
+            wall.box(5,1.89,4.5,.24,2.49,SHADOW,.13)
+            wall.panel(5,2,3.86,2.28,FRAME,.28)
+            wall.box(5,4.3,4.88,.64,.23,TRIM,.26)
+        if tower:
+            for j in range(5):
+                s = 2.12+j*1.44
+                wall.panel(s,.15,1.22,1.31,FRAME,.1)
+                if m.detail:
+                    for k in range(4):
+                        wall.panel(s-.45+k*.3,.18,.05,1.22,SHADOW,.14)
+                    for z in (.56,1.02):
+                        wall.panel(s,z,1.18,.05,SHADOW,.14)
         offsets = [-1.06,1.06] if tower else [-2.6,0,2.6]
         for i,dx in enumerate(offsets):
             s = 5+dx
-            for floor,(z,h) in enumerate([(.33,1.04),(2.6,3.84),(8.5,2.73),
-                                           (13.2,3.05),(17.69,1.92)]):
-                if not tower and floor in (0,1,4):
+            for floor,(z,h) in enumerate(STORIES,1):
+                if not tower and floor not in (3,4):
                     continue
-                arch = floor == (4 if tower else 3)
+                if floor <= 2:
+                    bay = 5+dx*(1.085 if x<0 else .84)
+                    out = .32 if x>0 and floor==1 else .09
+                    w = 1.31 if x<0 else 1.23
+                    wall.panel(bay,z-.08,w+.16,h+.16,FRAME,out)
+                    wall.panel(bay,z,w,h,GOLD if i==0 and x>0 and floor==2 else BLUE,out+.04)
+                    if m.detail:
+                        wall.panel(bay,z+h*.55,w,.08,FRAME,out+.09)
+                        if x>0 and floor==1:
+                            wall.box(bay,z,.86,.36,.39,SLATE,.52)
+                        if floor==2:
+                            wall.box(bay,z+h+.1,w+.4,.31,.14,TRIM,.14)
+                    continue
+                arch = floor == (5 if tower else 4)
                 width_pane = 1.48 if tower else 1.55
                 tint = [BLUE,BLUE,GOLD,BLUE,AMBER,BLUE,BLUE][(i*3+floor+round(x))%7]
                 if arch:
@@ -72,8 +115,8 @@ def build(m):
                 if m.detail:
                     wall.box(s,z-.19,width_pane+.45,.41,.15,TRIM,.15)
                     wall.panel(s,z+h*.58,width_pane,.085,FRAME,.24)
-                    if floor == 1:
-                        wall.panel(s,z,width_pane*.046,h,FRAME,.18)
+                    if floor in (3,4) and tower:
+                        wall.panel(s,z,width_pane*.04,h,FRAME,.18)
                     if not arch:
                         wall.box(s,z+h+.1,width_pane+.38,.27,.15,STONE,.1)
             if m.detail and not tower:
@@ -115,21 +158,24 @@ def build(m):
                                 ((-11.65,10.1),(-11.65,2),3),
                                 ((11.65,4),(11.65,10.1),2)]):
         wall = m.wall(a,b)
-        for f in range(6):
+        for f,(sill,height) in enumerate(STORIES,1):
             for i in range(n):
                 s = (i+.5)*wall.length/n
-                z = 1.08+3.35*f
+                z = sill+.08
+                h = min(2.14,height-.16)
                 tint = GOLD if (i*5+f*3+k)%9 in (1,4) else BLUE
-                wall.panel(s,z,1.27,2.03,tint,.06)
+                wall.panel(s,z,1.27,h,tint,.06)
                 if m.detail:
-                    wall.panel(s,z+1,1.27,.08,FRAME,.1)
+                    wall.panel(s,z+h*.55,1.27,.08,FRAME,.1)
                     wall.box(s,z-.14,1.55,.24,.13,STONE,.09)
-    back = m.wall((4.8,6.6),(-1.1,6.6))
-    for s in (1, 2.95, 4.9):
-        back.panel(s,22,1.4,2,GOLD if s==1 else BLUE)
-    for i in range(6):
-        m.box(-7.9+2.15*i,-.89,22,1.49,.1,2.01,GOLD if i==2 else BLUE)
+    # The setback roof volume is surveyed. No verified residential window row.
     if m.detail:
+        roof = m.wall((-9.2,-.85),(4.8,-.85))
+        roof.panel(2,21.86,1.03,2.04,SLATE)
+        for s in (9.4,11.15):
+            roof.panel(s,22.6,1.32,.81,SHADOW)
+            for j in range(4):
+                roof.panel(s,22.66+j*.19,1.32,.06,STONE,.08)
         for x,y,w,d in [(-7.8,-4.9,5.9,6.2),(-7.6,6,6,6)]:
             z = 21.8 if y<0 else 21.4
             m.box(x,y,z,w,d,.07,"a78668")
