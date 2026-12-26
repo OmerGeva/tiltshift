@@ -93,7 +93,7 @@ export function addSearch(root,{city,near}){
   }).observe(sheet)
   // The city gives its place to a long address on phones. Its name keeps its
   // own width, so the label can glide between the name and an icon.
-  new ResizeObserver(([{borderBoxSize:[box]}])=>root.style.setProperty('--city',Math.ceil(box.inlineSize)+1+'px')).observe($('select'))
+  new ResizeObserver(([{borderBoxSize:[box]}])=>root.style.setProperty('--city',Math.ceil(box.inlineSize)+1+'px')).observe($('.pick button'))
   const same=(a,b)=>a.title.toLowerCase()===b.title.toLowerCase()&&a.city===b.city
   // Where the map was at the last key press. It may keep moving after that.
   let spot=''

@@ -105,12 +105,12 @@ await session(async(browser,origin)=>{
     for(const [width,url] of [[390,'/map?local&city=san-francisco'],[320,'/map?local&city=washington-dc'],[1200,'/map?local&city=san-francisco']]){
       const {page,errors,input}=await open(()=>({json:{results:[]}}),{url})
       await page.setViewportSize({width,height:844})
-      const city=()=>page.evaluate(()=>{const s=document.getElementById('city'),r=s.closest('label').getBoundingClientRect(),i=document.querySelector('.skyline').getBoundingClientRect()
+      const city=()=>page.evaluate(()=>{const s=document.querySelector('#city-button span'),r=s.closest('.pick').getBoundingClientRect(),i=document.querySelector('.skyline').getBoundingClientRect()
         return {width:r.width,height:r.height,name:getComputedStyle(s).opacity,icon:getComputedStyle(document.querySelector('.skyline')).opacity,middle:Math.abs(i.x+i.width/2-r.x-r.width/2)<1,over:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.id}})
       await page.waitForTimeout(60);const before=await city();assert.equal(before.icon,'0');assert.equal(before.name,'1')
       await input.focus();await page.keyboard.type('600 montgomery');await page.waitForTimeout(60);const small=await city()
       if(width>510)assert.deepEqual(small,before)
-      else assert.deepEqual(small,{width:48,height:44,name:'0',icon:'0.8',middle:true,over:'city'})
+      else assert.deepEqual(small,{width:48,height:44,name:'0',icon:'0.8',middle:true,over:'city-button'})
       await page.locator('#search .clear').click();await page.waitForTimeout(60);assert.deepEqual(await city(),before)
       assert.deepEqual(errors,[]);await page.close()
     }
@@ -231,14 +231,15 @@ await session(async(browser,origin)=>{
   async function menu(){
     // Places with a model or two stay out of the menu, except while they are on.
     const {page,errors,input}=await open(()=>({json:{results:[]}}),{url:'/map?local&city=yale'})
-    const names=()=>page.locator('#city option:not([hidden])').allTextContents(),main=['Boston','New York','San Francisco','Austin','Washington, DC']
-    assert.equal(await page.locator('#city').inputValue(),'yale');assert.equal((await names()).length,6)
+    const names=()=>page.locator('#city option:not([hidden])').allTextContents(),all=await names(),main=all.filter(n=>n!=='Yale University')
+    for(const name of ['Austin','Boston','New York','San Francisco','Washington, DC','London','Singapore'])assert.equal(main.filter(n=>n===name).length,1,name)
+    assert.equal(await page.locator('#city').inputValue(),'yale');assert.equal(all.length,main.length+1)
     await input.focus();await page.keyboard.type('flatiron');await page.keyboard.press('Enter')
     await page.waitForFunction(()=>map.tiltshift.city==='new-york'&&!map.isMoving(),null,{timeout:20000})
     assert.deepEqual(await names(),main)
     await input.focus();await page.keyboard.type('harkness');await page.keyboard.press('Enter')
     await page.waitForFunction(()=>map.tiltshift.city==='yale'&&!map.isMoving(),null,{timeout:20000})
-    assert.equal(await page.locator('#city').inputValue(),'yale');assert.equal((await names()).length,6)
+    assert.equal(await page.locator('#city').inputValue(),'yale');assert.deepEqual(await names(),all)
     await page.locator('#city').selectOption('boston');await page.waitForFunction(()=>map.tiltshift.city==='boston')
     assert.deepEqual(await names(),main);assert.deepEqual(errors,[]);await page.close()
   }

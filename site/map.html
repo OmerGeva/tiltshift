@@ -18,13 +18,13 @@
 <header>
  <div id="search" class="pane">
   <div class="bar">
-   <label><select id="city" aria-label="City">
+   <div class="pick"><select id="city" class="sr" aria-label="City" aria-hidden="true" tabindex="-1">
     <option value="new-york">New York</option>
     <option value="boston">Boston</option>
     <option value="san-francisco">San Francisco</option>
     <option value="austin">Austin</option>
     <option value="washington-dc">Washington, DC</option>
-   </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><svg class="skyline" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 20.5V11h5v9.5M10 20.5V4.5l4-1.5v17.5M14 9h5v11.5M7.5 14v0M7.5 17v0M16.5 12.5v0M16.5 16v0"/></svg></label>
+   </select><button id="city-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="City"><span>New York</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><svg class="skyline" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 20.5V11h5v9.5M10 20.5V4.5l4-1.5v17.5M14 9h5v11.5M7.5 14v0M7.5 17v0M16.5 12.5v0M16.5 16v0"/></svg></button></div>
    <form class="ph-no-capture" role="search" autocomplete="off">
     <input type="text" role="combobox" aria-label="Search addresses and landmarks" placeholder="Search" aria-expanded="false" aria-controls="found" aria-autocomplete="list" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80">
     <button type="button" class="clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
@@ -60,7 +60,7 @@
 </div>
 <nav class="pane" aria-label="Landmarks">
   <button id="prev" title="Previous" aria-label="Previous landmark"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-  <label><select id="place" aria-label="Landmark"></select><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></label>
+  <div class="pick"><select id="place" class="sr" aria-label="Landmark" aria-hidden="true" tabindex="-1"></select><button id="place-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Landmark"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></div>
   <button id="next" title="Next" aria-label="Next landmark"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
 </nav>
 <button id="ride" class="pane" hidden>Ride the tram</button>

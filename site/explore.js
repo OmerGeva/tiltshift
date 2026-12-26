@@ -10,11 +10,14 @@ import {loadStations,placesFor,stationCredit} from './ui/places.js'
 import {addSearch} from './ui/search.js'
 import {addPin} from './ui/found.js'
 import {fillStrip} from './ui/strip.js'
+import {addMenu} from './ui/menu.js'
+import {groupCities,groupOf,placesOf} from './ui/groups.js'
 
 const $=id=>document.getElementById(id)
 // Before anything measures the map.
 fillStrip()
 const city=$('city'),place=$('place'),status=$('status'),ride=$('ride'),drive=$('drive')
+const cityMenu=addMenu(city,$('city-button')),placeMenu=addMenu(place,$('place-button'))
 const query=new URLSearchParams(location.search)
 const readView=()=>{
   const a=(query.get('view')||'').split(',').map(Number)
@@ -29,13 +32,18 @@ const preferred=query.get('city'),placeId=query.get('place')
 if(!viewpoint.center)viewpoint=cityView(preferred)??viewpoint
 // The menu lists cities with enough to explore. The other places open from the
 // search, a link or a look around, and join the menu only while they are on.
-const enough=10
-let regions=worldCities,guest
+const enough=5
+let regions=worldCities,groups=[],guest
+// A city of separate lots has one entry, which holds the lot in use.
 function setCity(id=''){
+  const group=groupOf(groups,id),options=Array.from(city.options)
+  const known=options.find(o=>o!==guest&&(o.value===id||group?.regions.some(r=>r.id===o.value)))
+  if(known)known.value=id
   if(guest?.value!==id){guest?.remove();guest=undefined}
-  const extra=!Array.from(city.options).some(o=>o.value===id)&&regions.find(c=>c.id===id)
-  if(extra)city.add(guest=new Option(extra.name,extra.id))
+  const extra=!known&&!guest&&(group??regions.find(c=>c.id===id))
+  if(extra)city.add(guest=new Option(extra.name,id))
   city.value=id
+  cityMenu.sync()
 }
 const near=()=>viewpoint.center&&cityNear(viewpoint.center,viewpoint.zoom)?.id
 const opening=viewpoint.center?undefined:Array.from(city.options).find(o=>o.value===preferred)?.value||
@@ -72,7 +80,7 @@ let whereabouts=()=>city.value
 const finder=addSearch($('search'),{city:()=>city.value,near:()=>whereabouts()})
 $('locate').onclick=()=>{locateRequested=true}
 function entitle(place){
-  const name=city.selectedOptions[0]?.text||'World'
+  const name=regions.find(c=>c.id===city.value)?.name||city.selectedOptions[0]?.text||'World'
   document.title=mapTitle(name,place)
   $('heading').textContent=mapHeading(name,place)
 }
@@ -81,6 +89,7 @@ function earlyMenu(id,placeId){
   const known=home&&(!placeId||home.id===placeId)
   place.closest('nav').hidden=!known
   if(known)place.replaceChildren(new Option(home.name,home.id))
+  placeMenu.sync()
   // The page already names the place. A crawler may never get to the map.
   if(known||!placeId)entitle(known&&home.name)
 }
@@ -216,21 +225,41 @@ async function start(){
     appendHomes(list)
     regions=[...cities,...worldCities]
     finder.index(cities)
+    fillCities()
   }
   if(!initial){
     search.addEventListener('focusin',finishDirectory)
     if(search.contains(document.activeElement))finishDirectory()
   }
-  const main=cities.filter(c=>c.places.filter(p=>p.group!=='detail').length>=enough)
-  city.replaceChildren(world,...main.map(c=>new Option(c.name,c.id)))
-  setCity(region?.places.length?region.id:near())
+  let main
+  function fillCities(id=city.value){
+    groups=groupCities(cities)
+    main=groups.filter(g=>placesOf(g).length>=enough).sort((a,b)=>a.name.localeCompare(b.name))
+    guest=undefined
+    city.replaceChildren(world,...main.map(g=>new Option(g.name,g.regions[0].id)))
+    setCity(id)
+  }
+  fillCities(region?.places.length?region.id:near())
   function populate(id,browsing=false){
-    const choices=cities.find(r=>r.id===city.value)?.places.filter(l=>l.group!=='detail'||l.id===id)??[]
+    const group=groupOf(groups,city.value),choices=group?placesOf(group,id):[]
     place.closest('nav').hidden=!choices.length
     const prompt=new Option('Explore landmarks','')
     prompt.disabled=prompt.hidden=true
-    place.replaceChildren(prompt,...choices.map(l=>new Option(l.name,l.id)))
-    place.value=choices.find(l=>l.id===id)?.id||(browsing?'':choices[0]?.id||'')
+    place.replaceChildren(prompt,...choices.map(l=>{
+      const option=new Option(l.name,l.id)
+      option.dataset.city=l.city
+      return option
+    }))
+    const here=choices.filter(l=>l.city===city.value)
+    place.selectedIndex=choices.indexOf(here.find(l=>l.id===id)??(browsing?undefined:here[0]))+1
+    for(const button of ['prev','next'])$(button).disabled=choices.length<2
+    placeMenu.sync()
+  }
+  // The next landmark of a city can be on a lot of its own.
+  function follow(){
+    const to=place.selectedOptions[0]?.dataset.city
+    if(to&&to!==city.value)setCity(to)
+    placeMenu.sync()
   }
   populate(selected,!!viewpoint.center)
   const step=amount=>{
@@ -241,7 +270,7 @@ async function start(){
     place.onchange()
   }
   let pendingPlace=false
-  place.onchange=()=>{pendingPlace=true}
+  place.onchange=()=>{follow();pendingPlace=true}
   city.onchange=()=>{populate();place.onchange()}
   const {altitude,...view}=viewpoint
   // The city can be dragged before the rest of the page is ready.
@@ -283,6 +312,7 @@ async function start(){
       $('minus').onclick=()=>{if(!pendingPlace)first.zoomBy(-1)}
       $('north').onclick=()=>{if(!pendingPlace)first.resetNorth()}
       place.onchange=()=>{
+        follow()
         // A preview has just one city. Keep a cross-city destination for the host.
         pendingPlace=city.value!==region?.id
         if(pendingPlace){notify('Opening '+city.selectedOptions[0].text+'…');return}
@@ -443,6 +473,7 @@ async function start(){
     const aim=layer.viewFor(spot.id,city.value)
     if(!shown([base.x,base.y])&&!shown(layer.project(aim.center,aim.altitude))){
       place.value=''
+      placeMenu.sync()
       refreshLabels()
     }
   }
@@ -473,6 +504,7 @@ async function start(){
   $('minus').onclick=e=>stepZoom(-1,e)
   const pin=addPin(map,library,labels)
   function go(){
+    follow()
     stopRide()
     pin.clear()
     finder.reset()
@@ -519,7 +551,7 @@ async function start(){
   // further out the middle says little, and across the globe nothing.
   whereabouts=()=>{
     const own=privateView||locating(),zoom=map.getZoom()
-    if((own||zoom<12)&&main.some(c=>c.id===layer.city))return layer.city
+    if((own||zoom<12)&&main.includes(groupOf(groups,layer.city)))return layer.city
     if(own||zoom<6)return ''
     const {lng,lat}=map.getCenter().wrap(),digits=zoom<12?1:2
     return lng.toFixed(digits)+','+lat.toFixed(digits)
@@ -533,6 +565,7 @@ async function start(){
     // An address is not one of the landmarks in the menu.
     if(away)populate(undefined,true)
     place.value=''
+    placeMenu.sync()
     stopRide()
     privateView=false
     refreshLabels()
