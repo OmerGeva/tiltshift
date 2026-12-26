@@ -117,6 +117,8 @@ export async function prepareLedger(previous,options={}){
   if(previous.id&&!/^[a-f0-9]{40}$/.test(previous.revision))throw Error('Invalid ledger head')
   const pulls=pullIndex()
   if(options.pr)pulls.set(revision,{pr:options.pr.number,identity:'github:'+options.pr.user.id,evidence:'pull'})
+  for(const {commit,pr} of options.members??[])
+    pulls.set(commit,{pr:pr.number,identity:'github:'+pr.user.id,evidence:'pull'})
   const credits=contributions(previous.since??{},revision,pulls)
   const started=Date.now()
   const {models,lots}=await inventory(credits)

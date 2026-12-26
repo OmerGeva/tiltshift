@@ -1,7 +1,7 @@
 // Stage immutable files concurrently. Only promotion of a matching main
 // revision and ledger parent runs under the production queue.
 import {execFileSync} from 'node:child_process'
-import {existsSync} from 'node:fs'
+import {appendFileSync,existsSync} from 'node:fs'
 import {createHmac} from 'node:crypto'
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises'
 import {dirname,join,resolve} from 'node:path'
@@ -9,7 +9,8 @@ import {pathToFileURL} from 'node:url'
 import {setTimeout as sleep} from 'node:timers/promises'
 import {prepareLedger,previousHead,recordLive} from './authorship.mjs'
 import {checkCatalog,signCatalog,workerVersion} from './promote.mjs'
-import {canStageSite,checkPull,pushMain,requeue,waitForProduction} from './release-queue.mjs'
+import {confirmMember,mergeMembers} from './release-batch.mjs'
+import {verifyChain,canStageSite,checkPull,pushMain,requeue,waitForProduction} from './release-queue.mjs'
 import {pushReview} from './model-pr.mjs'
 import {liveRelease} from './release-check.mjs'
 import {verifyCards} from './share-previews.mjs'
@@ -23,16 +24,17 @@ const pull=()=>JSON.parse(run('gh','api','repos/'+repo+'/pulls/'+process.env.PUL
 const bearer=id=>'Bearer '+createHmac('sha256',process.env.CLOUDFLARE_API_TOKEN)
   .update('tiltshift staged authorship '+id).digest('hex')
 
-export async function stageCatalog(folder,{shared,names,review,images,models,lots}){
+export async function stageCatalog(folder,{shared,names,review,images,models,lots,members=[]}){
   folder=resolve(folder)
   await mkdir(folder,{recursive:true})
   const pr=pull(),base=git('rev-parse','origin/main'),head=process.env.HEAD
   checkPull(pr,head)
+  const parent=mergeMembers(base,members)
   git('add','--',...shared)
-  const commit=git('commit-tree',git('write-tree'),'-p',base,'-p',head,'-m','Merge pull request #'+pr.number,'-m','Add '+names)
+  const commit=git('commit-tree',git('write-tree'),'-p',parent,'-p',head,'-m','Merge pull request #'+pr.number,'-m','Add '+names)
   git('checkout','--quiet','--detach',commit)
   execFileSync(process.execPath,['scripts/site.mjs'],{stdio:'inherit',env:{...process.env,TILTSHIFT_MODEL_PUBLISH:'1'}})
-  return stageVersion(folder,{pr,base,head,commit,review,images,models,lots})
+  return stageVersion(folder,{pr,base,head,commit,review,images,models,lots,members})
 }
 
 // Only restore the tested static files. Worker code, config, dependencies and
@@ -50,11 +52,39 @@ export async function stageSite(folder){
   return stageVersion(resolve(folder),{pr,base,head,tree,commit,models:[],lots:[]})
 }
 
-async function stageVersion(folder,{pr,base,head,tree,commit,review,images,models,lots}){
+// A newer deployment may arrive during the site build, before authorship
+// can walk its history. Only a confirmed advance on main permits a replan.
+export async function stageParent(base,previous,readTip,isAncestor){
+  if(!previous.revision||previous.revision===base)return 'current'
+  const tip=await readTip()
+  if(tip===base&&isAncestor(previous.revision,base))return 'behind'
+  if(tip!==base&&isAncestor(base,tip)&&isAncestor(previous.revision,tip))return 'advanced'
+  throw Error('Production and staged main do not share the expected history')
+}
+
+async function stageVersion(folder,{pr,base,head,tree,commit,review,images,models,lots,members=[]}){
   git('update-ref','refs/heads/staged-catalog',commit)
-  git('bundle','create',join(folder,'catalog.bundle'),'refs/heads/staged-catalog','^'+base,'^'+head)
-  const previous=await previousHead()
-  const ledger=await prepareLedger(previous,{pr,bearer,revision:commit})
+  git('bundle','create',join(folder,'catalog.bundle'),'refs/heads/staged-catalog','^'+base,'^'+head,...members.map(m=>'^'+m.head))
+  let previous=await previousHead()
+  const state=await stageParent(base,previous,()=>{
+    git('fetch','--quiet','origin','main')
+    return git('rev-parse','origin/main')
+  },(a,b)=>/^[a-f0-9]{40}$/.test(a)&&git('merge-base',a,b)===a)
+  if(state==='advanced'){
+    if(['stage','prepare'].includes(process.env.OPERATION)){
+      console.log('Skipping obsolete preview. The post-release refresh uses the new parent.')
+      appendFileSync(process.env.GITHUB_OUTPUT,'obsolete=true\n')
+      return
+    }
+    if(process.env.OPERATION!=='release')throw Error('Unexpected operation during staging')
+    console.log('Main advanced before the authorship scan. Replanning the approved release.')
+    appendFileSync(process.env.GITHUB_OUTPUT,'rebuild=true\n')
+    return
+  }
+  if(state==='behind')previous=await waitForProduction(base,previousHead)
+  const workflow=members.length?JSON.parse(run('gh','api','repos/'+repo+'/actions/workflows/release.yml')).id:undefined
+  const credits=members.map(m=>({commit:m.commit,pr:confirmMember(m,workflow,process.env.GITHUB_SHA)}))
+  const ledger=await prepareLedger(previous,{pr,bearer,revision:commit,members:credits})
   await writeFile('.cache/site/authorship-deployment.txt',ledger.release.id)
   const output=resolve('.cache/worker-version.jsonl')
   await writeFile(output,'')
@@ -79,10 +109,14 @@ async function stageVersion(folder,{pr,base,head,tree,commit,review,images,model
     await cp('.cache/site'+path,dest)
   }
   if(images)for(const theme of ['day','night'])await writeFile(join(folder,theme+'.jpg'),images[theme])
+  for(const member of members)for(const theme of ['day','night'])
+    await writeFile(join(folder,member.number+'-'+theme+'.jpg'),member.images[theme])
   const {id,tiles,parent}=ledger.release
   await writeFile(join(folder,'catalog.json'),JSON.stringify({base,head,tree,commit,version,id,tiles,parent,
-    lots:ledger.lots,models,places,index,review,pull:pr.number}))
+    lots:ledger.lots,models,places,index,review,pull:pr.number,workflow,
+    members:members.map(({number,head,artifact,run,commit,review})=>({number,head,artifact,run,commit,review}))}))
   await signCatalog(folder)
+  if(members.length)appendFileSync(process.env.GITHUB_OUTPUT,'members='+members.map(m=>m.run).join(',')+'\n')
 }
 
 export async function activateCatalog(folder){
@@ -97,7 +131,9 @@ export async function activateCatalog(folder){
   }
   await checkCatalog(folder,runId)
   const plan=await json(join(folder,'catalog.json')),pr=pull()
-  const {base,commit,head,version,id,tiles,lots,parent}=plan
+  const {base,commit,head,version,id,tiles,lots,parent,members=[]}=plan
+  if(members.length&&(ready||plan.tree||runId!==process.env.GITHUB_RUN_ID))throw Error('A combined release requires its original approval run')
+  const confirm=member=>confirmMember(member,plan.workflow,process.env.GITHUB_SHA)
   if(plan.tree&&!ready)throw Error('Site promotion requires a signed preparation')
   if(head!==process.env.HEAD||plan.pull!==pr.number)throw Error('Prepared a different PR revision')
   git('fetch','--quiet','--filter=blob:none','--no-tags','origin','main','+refs/pull/'+pr.number+'/head:refs/pull/'+pr.number)
@@ -117,15 +153,25 @@ export async function activateCatalog(folder){
       requeue({restage:true})
       return
     }
+    for(const member of members){
+      confirm(member)
+      git('fetch','--quiet','origin','+refs/pull/'+member.number+'/head:refs/pull/'+member.number)
+      if(git('rev-parse','refs/pull/'+member.number)!==member.head)throw Error('Combined PR changed during promotion')
+    }
     git('bundle','unbundle',resolve(folder,'catalog.bundle'))
-    if(git('rev-parse',commit+'^1')!==base||git('rev-parse',commit+'^2')!==head)throw Error('Unexpected staged merge parents')
+    verifyChain(base,head,commit,members)
     if(plan.tree){
       if(git('rev-parse',commit+'^{tree}')!==plan.tree)throw Error('Unexpected staged site tree')
     }else{
       const images={day:await readFile(join(folder,'day.jpg')),night:await readFile(join(folder,'night.jpg'))}
       pushReview({pull:pr.number,review:plan.review,images})
+      for(const member of members){
+        const pair={}
+        for(const theme of ['day','night'])pair[theme]=await readFile(join(folder,member.number+'-'+theme+'.jpg'))
+        pushReview({pull:member.number,review:member.review,images:pair})
+      }
     }
-    pushMain(commit)
+    pushMain(commit,members,confirm)
   }
   if(live.id!==id){
     if(live.id!==parent)throw Error('The production ledger moved after staging')

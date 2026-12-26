@@ -38,7 +38,7 @@ async function fetched(url){
     try{
       const response=await fetch(url,{signal:AbortSignal.timeout(60000)})
       if(response.ok)return Buffer.from(await response.arrayBuffer())
-      if(response.status===404||tries===4)throw Object.assign(Error(url+' returned HTTP '+response.status),{final:true})
+      if(response.status===404||tries===4)throw Object.assign(Error(url+' returned HTTP '+response.status),{final:true,status:response.status})
     }catch(error){if(error.final||tries===4)throw error}
     await new Promise(done=>setTimeout(done,500*2**tries))
   }
@@ -81,6 +81,9 @@ const prefix=(list,id,name)=>{
   const found=/^([a-z0-9-]+)\/city\.json$/.exec(name),data=found&&store(list,id,found[1])
   return data?`{"store":${JSON.stringify(data)},`:''
 }
+export function samePrefix(old,list,id,name){
+  return prefix(old,old.pin.id,name)===prefix(list,id,name)
+}
 const wrap=(data,head)=>head?Buffer.concat([Buffer.from(head),data.subarray(1)]):data
 const unwrap=(data,head)=>head&&data.subarray(0,Buffer.byteLength(head)).equals(Buffer.from(head))?
   Buffer.concat([Buffer.from('{'),data.subarray(Buffer.byteLength(head))]):data
@@ -107,13 +110,29 @@ async function differences(files,mode){
   const required=mode==='--models'?Object.fromEntries(Object.entries(files).filter(([n])=>modelInput(n)||Object.hasOwn(have,n))):files
   return compare(required,have)
 }
+// A busy runner can get an isolated denial amid thousands of successful
+// public reads. Retry only those files once after the parallel downloads.
+// Never change hosts, credentials or the pinned digest on a retry.
+export async function pullFiles(names,limit,download){
+  const deferred=[]
+  await pool([...names],limit,async name=>{
+    try{await download(name)}catch(error){
+      if(error.status!==403||deferred.length>=3)throw error
+      deferred.push(name)
+    }
+  })
+  for(const name of deferred){
+    console.warn('Retrying a public tile after HTTP 403: '+name)
+    await download(name)
+  }
+}
 async function pull(mode){
   const {pin,files,folders,packed,base}=await release(),{need,extra}=await differences(files,mode)
   const list={files,folders,packed}
   const bytes=need.reduce((sum,n)=>sum+files[n][1],0)
   console.log(`Tiles ${pin.id} · ${need.length} of ${Object.keys(files).length} files to download · ${(bytes/1e6).toFixed(1)} MB`)
   let done=0
-  await pool(need,process.env.GITHUB_ACTIONS?12:48,async name=>{
+  await pullFiles(need,process.env.GITHUB_ACTIONS?12:48,async name=>{
     const data=await readPinned({base,pin,...list},name)
     const file=join(root,name),part=file+'.'+process.pid+'.part'
     await mkdir(dirname(file),{recursive:true})
@@ -174,7 +193,11 @@ async function publish(...flags){
   const index=JSON.stringify({version:2,folders,files,packed:FORMAT}),id=sha(index).slice(0,16),list=parse(index,id)
   // Prepare the folder first. Then a failed upload can simply run again.
   const stage=resolve('.cache/release',id),own=names.filter(n=>where(n)===null)
-  const same=own.filter(n=>!changed.includes(n)&&!/^[^/]+\/city\.json$/.test(n)),send=own.filter(n=>!same.includes(n))
+  // The pinned hash excludes the city storage prefix. Only server-copy a
+  // manifest if its relative addresses are also identical in this release.
+  const changedSet=new Set(changed)
+  const same=own.filter(n=>old&&!changedSet.has(n)&&samePrefix(old,list,id,n))
+  const copies=new Set(same),send=own.filter(n=>!copies.has(n))
   await pool(own,32,async n=>{
     const file=join(stage,n)
     await mkdir(dirname(file),{recursive:true})

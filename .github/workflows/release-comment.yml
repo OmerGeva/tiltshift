@@ -1,4 +1,10 @@
 name: Release checkbox
+run-name: >-
+  ${{ github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+  github.event.comment.user.login == 'github-actions[bot]' && github.event.sender.type == 'User' &&
+  startsWith(github.event.comment.body, '<!-- tiltshift release ') &&
+  contains(github.event.comment.body, '- [x] **Release to tiltshiftmaps.com**') &&
+  format('Release checkbox {0}', github.event.issue.number) || github.event.pull_request.title || github.workflow }}
 # Only trusted scripts from the default branch run here. A prepared
 # checkbox uses the same protected queue as a manual or cold release.
 on:
@@ -126,11 +132,14 @@ jobs:
 
   # Refresh other ready PRs after releasing the production lock.
   refresh:
+    concurrency:
+      group: refresh-idle-releases
+      queue: max
     needs: publish
     if: needs.publish.outputs.live == 'true'
     permissions: {contents: read, pull-requests: write, actions: write}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {ref: main, persist-credentials: false, sparse-checkout: scripts}

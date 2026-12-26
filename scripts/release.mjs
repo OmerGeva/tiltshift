@@ -224,6 +224,11 @@ async function again(){
 }
 let prepared=false
 async function main(){
+  const batch=take&&process.env.MODEL_STAGE&&process.env.OPERATION==='release'&&process.env.BATCH_MODE==='true'
+  if(batch){
+    const {alreadyPublished}=await import('./release-batch.mjs')
+    if(await alreadyPublished(pull,head))return appendFile(process.env.GITHUB_OUTPUT,'covered=true\n')
+  }
   if(pull&&merged()){
     if(made||process.env.MODEL_STAGE)throw Error(`Pull request ${pull} is already merged`)
     return again()
@@ -247,8 +252,15 @@ async function main(){
   await node('scripts/tiles.mjs',...(made||take?['pull','--models']:[]))
   await node('scripts/model.mjs','sources')
   await leftovers()
-  const models=await pending(),lots=await pendingLots(path=>git('rev-parse','HEAD:'+path)),from=pull&&inputs()
-  const all=[...models,...lots.map(l=>[l.city,l.id])],names=releaseNames(all)
+  // One inventory instead of spawning Git once per standalone model.
+  const trees=new Map(git('ls-tree','-rd','--format=%(path)%x09%(objectname)','HEAD','examples')
+    .split('\n').map(line=>line.split('\t')))
+  const models=await pending(),lots=await pendingLots(path=>{
+    const id=trees.get(path)
+    if(!id)throw Error('Missing committed lot '+path)
+    return id
+  }),from=pull&&inputs()
+  const all=[...models,...lots.map(l=>[l.city,l.id])],names=releaseNames(all),members=[]
   if(!all.length)throw Error('Every model here is already live')
   let images,review
   if(take){
@@ -261,12 +273,38 @@ async function main(){
       baseline=async file=>JSON.parse(await readPinned(old,file.slice('tiles/'.length)))
     }
     images=await accept(take,models,expected,lots,baseline)
+    review=reviewText(await rows(models,lots))
+    if(batch&&all.length===1){
+      const {collect}=await import('./release-batch.mjs')
+      const peers=await collect({base:tip,head,pull})
+      const pins=new Map()
+      for(const peer of peers){
+        const {number,head:other,artifact,run,item,tree,built:receipt,dir}=peer
+        const {project,city,id,folder}=item
+        git('checkout',tree,'--',folder)
+        const add=project?[]:[[city,id]]
+        const isolated=project?[{project,city,id,source:git('rev-parse',tree+':examples/'+project+'/cities')}]:[]
+        const original=git('merge-tree','--write-tree',receipt.base,other)
+        // Always overlay a sibling's rows on the evolving catalog. The rest
+        // must match its own pinned baseline, including same-city siblings.
+        if(add.length&&!pins.has(receipt.base))
+          pins.set(receipt.base,await release(JSON.parse(git('show',receipt.base+':tiles.json'))))
+        const source=async file=>JSON.parse(await readPinned(pins.get(receipt.base),file.slice('tiles/'.length)))
+        const pair=await accept(dir,add,inputs(original),isolated,source)
+        members.push({number,head:other,artifact,run,item,tree,images:pair,review:reviewText(await rows(add,isolated))})
+        models.push(...add)
+        lots.push(...isolated)
+      }
+      if(members.length){
+        await node('scripts/model.mjs','sources')
+        say('Combined approved releases '+[pull,...members.map(m=>m.number)].join(', '))
+      }
+    }
     if(models.length){
       if((await pending()).length)throw Error('The build does not match its recipes')
       await run(bare,python,'tests/website/audit.py','--bundles')
       await node('tests/website/license.mjs')
     }
-    review=reviewText(await rows(models,lots))
     say('Uploading the tiles')
     if(models.length)await run(process.env,process.execPath,'scripts/tiles.mjs','publish','--models')
   }else{
@@ -277,12 +315,16 @@ async function main(){
     await processLots(lots,process.env.BULK_REVIEW_ARCHIVE?4:1,compile)
     review=reviewText(await rows(models,lots))
     // A lot was rendered on the live map while it was built.
-    images=await screenshots(models.length?review.rows[0]:await onMap(lots[0]),node)
     const local=dry||made
+    // In isolated builds tiles.json stays pinned (dry-run). The gallery and
+    // review use separate outputs. Never overlap a real upload with review.
+    const capture=async()=>{images=await screenshots(models.length?review.rows[0]:await onMap(lots[0]),node)}
+    if(!local||!models.length)await capture()
     if(models.length){
       say(local?'Making the license page':'Uploading the tiles and making the license page')
       // The upload is not visible to anyone until tiles.json is on main.
-      const work=await Promise.allSettled([page(models),run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[],...made?['--models']:[])])
+      const reviewDone=local?capture():Promise.resolve()
+      const work=await Promise.allSettled([page(models),reviewDone.then(()=>run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[],...made?['--models']:[]))])
       const failed=work.find(w=>w.status==='rejected')
       if(failed)throw failed.reason
     }
@@ -296,7 +338,7 @@ async function main(){
   }
   if(take&&process.env.MODEL_STAGE){
     const {stageCatalog}=await import('./catalog-publish.mjs')
-    return stageCatalog(process.env.MODEL_STAGE,{shared,names,review,images,models,lots})
+    return stageCatalog(process.env.MODEL_STAGE,{shared,names,review,images,models,lots,members})
   }
   say('Merging')
   await merge(branch,names,review,images)

@@ -89,9 +89,17 @@ function candidate(){
 
 // Publish the required check only on the exact, tested merge commit. The PR
 // head never gets a passing queue check, even while production is deploying.
-export function pushMain(commit){
-  if(!process.env.GITHUB_ACTIONS||!base||git('rev-parse',commit+'^1')!==base||git('rev-parse',commit+'^2')!==head)
-    throw Error('Expected a queued merge of the tested main revision')
+export function verifyChain(base,head,commit,members=[]){
+  let parent=base
+  for(const row of [...members,{head,commit}]){
+    if(!/^[a-f0-9]{40}$/.test(row.commit)||git('show','-s','--format=%P',row.commit)!==parent+' '+row.head)
+      throw Error('Expected a queued merge of the tested main revision')
+    parent=row.commit
+  }
+}
+export function pushMain(commit,members=[],confirm=undefined){
+  if(!process.env.GITHUB_ACTIONS||!base||members.length&&!confirm)throw Error('Expected a queued merge of the tested main revision')
+  verifyChain(base,head,commit,members)
   current()
   const ref='refs/heads/release-candidates/'+commit
   const push=target=>execFileSync('git',['push','--quiet','origin',target],{stdio:'inherit'})
@@ -100,6 +108,7 @@ export function pushMain(commit){
     run('gh','api','repos/'+repo+'/check-runs','--method','POST','-f','name=Release queue',
       '-f','head_sha='+commit,'-f','status=completed','-f','conclusion=success',
       '-f','details_url=https://github.com/'+repo+'/actions/runs/'+process.env.GITHUB_RUN_ID)
+    for(const member of members)confirm(member)
     current()
     push(commit+':refs/heads/main')
   }finally{

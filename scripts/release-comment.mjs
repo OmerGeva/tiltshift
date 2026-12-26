@@ -5,6 +5,7 @@
 //   start             someone changed the comment. Start a release if the box is on
 //   promote           authorize a signed build in the already queued publish job
 //   report STATE      say how far a release is: queued, building, live or failed
+import {setTimeout as sleep} from 'node:timers/promises'
 import {spawnSync} from 'node:child_process'
 import {appendFile,readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
@@ -58,6 +59,33 @@ export function github(path,method='GET',data){
   if(!stdout.trim())return
   const out=JSON.parse(stdout)
   return method!=='GET'||data?out:Array.isArray(out[0])?out.flat():out[0]
+}
+
+// Both release paths share a refresh lock outside the production lock.
+// Wait for other approvals, never for their own refresh or reporting jobs.
+// Re-read main and the open PRs after waiting, even if a peer failed.
+export async function settle(root,id,api=github,pause=sleep,rounds=36){
+  const since=encodeURIComponent(new Date(Date.now()-2*3600000).toISOString())
+  const active=workflow=>{
+    const release=workflow==='release'
+    const event=release?'workflow_dispatch':'issue_comment'
+    const prefix=release?'Release pull request ':'Release checkbox '
+    const query='?event='+event+'&created=%3E%3D'+since+'&per_page=100'
+    const runs=api(root+'/actions/workflows/'+workflow+'.yml/runs'+query).workflow_runs
+    return runs.some(r=>{
+      if(String(r.id)===id||r.status==='completed'||!r.display_title.startsWith(prefix))return false
+      const {jobs}=api(root+'/actions/runs/'+r.id+'/jobs')
+      if(jobs.some(j=>j.name==='publish'&&j.status==='completed'))return false
+      return !jobs.length||jobs.some(j=>!['finished','refresh'].includes(j.name)&&j.status!=='completed')
+    })
+  }
+  try{
+    for(let i=0;i<rounds;i++){
+      if(!active('release')&&!active('release-comment'))return
+      if(!i)console.log('Waiting for pending releases before refreshing idle PRs')
+      await pause(15000)
+    }
+  }catch{console.warn('Queue status unavailable. Refreshing against current main.')}
 }
 
 export async function main([action,state],{repo,event,run,pull,preparedBase,api=github,attempt='1'}){
@@ -127,14 +155,31 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
     if((now.state!=='open'&&!resume)||now.draft||now.base.ref!=='main')return
     if(now.head.sha!==head)return put(comment(now.head.sha))
     const current=ready&&mainTip()===ready[2]
-    if(action==='promote'&&(current||resume)){
+    // This hint can only select a slower route. Every sibling still has
+    // to pass its own writer, checkbox, plan and revision checks.
+    let together=false
+    if(action==='promote'&&current&&!resume&&event.comment.updated_at){
+      const at=Date.parse(event.comment.updated_at)
+      try{
+        const start=encodeURIComponent(new Date(at-20000).toISOString())
+        const recent=api(root+'/actions/workflows/release-comment.yml/runs?event=issue_comment&per_page=50&created=%3E%3D'+start)
+        if(recent.workflow_runs.some(r=>/^Release checkbox [1-9]\d*$/.test(r.display_title)&&
+          r.display_title!=='Release checkbox '+number&&Math.abs(Date.parse(r.created_at)-at)<=20000&&
+          (r.status!=='completed'||r.conclusion==='success'))){
+          const files=api(root+'/pulls/'+number+'/files?per_page=100')
+          together=forkModel(files.flatMap(f=>f.previous_filename?[f.previous_filename,f.filename]:[f.filename]))
+        }
+      }catch{console.warn('Could not check for overlapping clicks. Using the signed preparation.')}
+    }
+    if(action==='promote'&&(current&&!together||resume)){
       put(comment(head,'queued',run))
       return {approved:{head,prepared_run:ready[1],base:ready[2]}}
     }
     put(comment(head,'queued',`https://github.com/${repo}/actions/workflows/release.yml`))
     const inputs={pull_request:String(number),head}
     if(event.comment.updated_at)inputs.approved_at=event.comment.updated_at
-    if(current)inputs.prepared_run=ready[1]
+    if(together)inputs.restage=true
+    else if(current)inputs.prepared_run=ready[1]
     try{api(`${root}/actions/workflows/release.yml/dispatches`,'POST',{ref:'main',inputs})}
     catch(error){put(comment(head,'failed',run));throw error}
     return
@@ -153,6 +198,7 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
 
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   const {GITHUB_REPOSITORY:repo,GITHUB_EVENT_PATH:path,GITHUB_SERVER_URL:server,GITHUB_RUN_ID:id,PULL:pull}=process.env
+  if(process.argv[2]==='refresh')await settle('repos/'+repo,id)
   const result=await main(process.argv.slice(2),{repo,pull,preparedBase:process.env.BASE,attempt:process.env.GITHUB_RUN_ATTEMPT,
     event:JSON.parse(await readFile(path,'utf8')),run:`${server}/${repo}/actions/runs/${id}`})
   if(process.argv[2]==='promote'&&result?.approved){

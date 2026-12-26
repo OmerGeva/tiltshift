@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {bot,comment,main,releasable,ticked} from '../scripts/release-comment.mjs'
+import {bot,comment,main,releasable,settle,ticked} from '../scripts/release-comment.mjs'
 
 const head='a'.repeat(40),newer='b'.repeat(40),repo='example/map',run='https://github.test/run'
 const prepare=(head,operation='stage',extra={})=>['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head,operation,...extra}}]
@@ -228,4 +228,42 @@ test('a refreshed PR uses the branch tip even when GitHub returns its earlier ba
   assert.deepEqual(stale.log,[])
   assert.equal(await main(['promote'],{repo,api:stale.api,run,event}),undefined)
   assert.deepEqual(stale.log.at(-1)[2].inputs,{pull_request:'7',head})
+})
+
+test('nearby checked boxes route prepared models to staging without authorizing a sibling',async()=>{
+  const offer=site({body:comment(head)})
+  await main(['ready'],{repo,api:offer.api,run:run+'/98',pull:'7',preparedBase:newer,event:{inputs:{head}}})
+  const body=offer.log[0][2].body,event=edit(tick(body),body)
+  const at=event.comment.updated_at='2026-12-25T12:12:14Z'
+  for(const [other,files,group] of [
+    ['Release checkbox 8',['cities/boston/landmarks/hall/model.py'],true],
+    ['Release checkbox 7',['cities/boston/landmarks/hall/model.py'],false],
+    ['Release checkbox 8',['src/code.ts'],false]]){
+    const s=site({files})
+    const api=(path,...rest)=>path.includes('release-comment.yml/runs')?
+      {workflow_runs:[{display_title:other,created_at:at,status:'queued'}]}:s.api(path,...rest)
+    const result=await main(['promote'],{repo,api,run,pull:'7',event})
+    if(group){
+      assert.equal(result,undefined)
+      assert.deepEqual(s.log.filter(([method])=>method==='POST').map(x=>x[2].inputs),[
+        {pull_request:'7',head,approved_at:at,restage:true}])
+    }else assert.equal(result.approved.prepared_run,'98')
+  }
+})
+
+test('refresh waits through overlapping approvals including a failed publication and ignores other refreshes',async()=>{
+  let waits=0
+  const api=path=>{
+    if(path.endsWith('/2/jobs'))return {jobs:[{name:'publish',status:waits?'completed':'in_progress',conclusion:waits?'failure':null}]}
+    if(path.endsWith('/3/jobs'))return {jobs:[{name:'refresh',status:'queued'}]}
+    if(path.endsWith('/4/jobs'))return {jobs:[{name:'publish',status:waits<2?'queued':'completed'}]}
+    if(path.includes('release-comment.yml'))return {workflow_runs:[{id:4,display_title:'Release checkbox 4'}]}
+    if(path.includes('release.yml'))return {workflow_runs:[1,2,3].map(id=>({id,display_title:'Release pull request '+id}))}
+    throw Error(path)
+  }
+  await settle('root','1',api,async ms=>{assert.equal(ms,15000);waits++})
+  assert.equal(waits,2)
+  waits=0
+  await settle('root','1',api,async()=>{waits++},1)
+  assert.equal(waits,1)
 })
