@@ -38,7 +38,7 @@ async function fetched(url){
     try{
       const response=await fetch(url,{signal:AbortSignal.timeout(60000)})
       if(response.ok)return Buffer.from(await response.arrayBuffer())
-      if(response.status===404||tries===4)throw Object.assign(Error(url+' returned HTTP '+response.status),{final:true})
+      if(response.status===404||tries===4)throw Object.assign(Error(url+' returned HTTP '+response.status),{final:true,status:response.status})
     }catch(error){if(error.final||tries===4)throw error}
     await new Promise(done=>setTimeout(done,500*2**tries))
   }
@@ -110,13 +110,29 @@ async function differences(files,mode){
   const required=mode==='--models'?Object.fromEntries(Object.entries(files).filter(([n])=>modelInput(n)||Object.hasOwn(have,n))):files
   return compare(required,have)
 }
+// A busy runner can get an isolated denial amid thousands of successful
+// public reads. Retry only those files once after the parallel downloads.
+// Never change hosts, credentials or the pinned digest on a retry.
+export async function pullFiles(names,limit,download){
+  const deferred=[]
+  await pool([...names],limit,async name=>{
+    try{await download(name)}catch(error){
+      if(error.status!==403||deferred.length>=3)throw error
+      deferred.push(name)
+    }
+  })
+  for(const name of deferred){
+    console.warn('Retrying a public tile after HTTP 403: '+name)
+    await download(name)
+  }
+}
 async function pull(mode){
   const {pin,files,folders,packed,base}=await release(),{need,extra}=await differences(files,mode)
   const list={files,folders,packed}
   const bytes=need.reduce((sum,n)=>sum+files[n][1],0)
   console.log(`Tiles ${pin.id} · ${need.length} of ${Object.keys(files).length} files to download · ${(bytes/1e6).toFixed(1)} MB`)
   let done=0
-  await pool(need,process.env.GITHUB_ACTIONS?12:48,async name=>{
+  await pullFiles(need,process.env.GITHUB_ACTIONS?12:48,async name=>{
     const data=await readPinned({base,pin,...list},name)
     const file=join(root,name),part=file+'.'+process.pid+'.part'
     await mkdir(dirname(file),{recursive:true})

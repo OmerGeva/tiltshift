@@ -1,7 +1,7 @@
 // Stage immutable files concurrently. Only promotion of a matching main
 // revision and ledger parent runs under the production queue.
 import {execFileSync} from 'node:child_process'
-import {existsSync} from 'node:fs'
+import {appendFileSync,existsSync} from 'node:fs'
 import {createHmac} from 'node:crypto'
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises'
 import {dirname,join,resolve} from 'node:path'
@@ -50,10 +50,31 @@ export async function stageSite(folder){
   return stageVersion(resolve(folder),{pr,base,head,tree,commit,models:[],lots:[]})
 }
 
+// A newer deployment may arrive during the site build, before authorship
+// can walk its history. Only a confirmed advance on main permits a replan.
+export async function stageParent(base,previous,readTip,isAncestor){
+  if(!previous.revision||previous.revision===base)return 'current'
+  const tip=await readTip()
+  if(tip===base&&isAncestor(previous.revision,base))return 'behind'
+  if(tip!==base&&isAncestor(base,tip)&&isAncestor(previous.revision,tip))return 'advanced'
+  throw Error('Production and staged main do not share the expected history')
+}
+
 async function stageVersion(folder,{pr,base,head,tree,commit,review,images,models,lots}){
   git('update-ref','refs/heads/staged-catalog',commit)
   git('bundle','create',join(folder,'catalog.bundle'),'refs/heads/staged-catalog','^'+base,'^'+head)
-  const previous=await previousHead()
+  let previous=await previousHead()
+  const state=await stageParent(base,previous,()=>{
+    git('fetch','--quiet','origin','main')
+    return git('rev-parse','origin/main')
+  },(a,b)=>/^[a-f0-9]{40}$/.test(a)&&git('merge-base',a,b)===a)
+  if(state==='advanced'){
+    if(process.env.OPERATION!=='release')throw Error('Main advanced during preparation. Refresh the catalog.')
+    console.log('Main advanced before the authorship scan. Replanning the approved release.')
+    appendFileSync(process.env.GITHUB_OUTPUT,'rebuild=true\n')
+    return
+  }
+  if(state==='behind')previous=await waitForProduction(base,previousHead)
   const ledger=await prepareLedger(previous,{pr,bearer,revision:commit})
   await writeFile('.cache/site/authorship-deployment.txt',ledger.release.id)
   const output=resolve('.cache/worker-version.jsonl')

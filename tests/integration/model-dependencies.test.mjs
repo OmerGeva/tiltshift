@@ -52,3 +52,28 @@ test('only reuse a city manifest when every storage prefix still resolves',async
   assert.equal(samePrefix({...old,folders:['yesterday']},{...old,folders:['yesterday']},'today','nyc/city.json'),false)
   assert.equal(samePrefix(old,{...old,packed:'v2'},'today','nyc/city.json'),false)
 })
+
+test('a new live revision after building the site can only replan a confirmed forward movement',async()=>{
+  const {stageParent}=await import('../../scripts/catalog-publish.mjs')
+  const history=['A','B','C']
+  const ancestor=(a,b)=>history.includes(a)&&history.indexOf(a)<=history.indexOf(b)
+  assert.equal(await stageParent('B',{revision:'B'},()=>assert.fail(),ancestor),'current')
+  assert.equal(await stageParent('A',{revision:'B'},()=> 'C',ancestor),'advanced')
+  assert.equal(await stageParent('B',{revision:'A'},()=> 'B',ancestor),'behind')
+  await assert.rejects(stageParent('B',{revision:'X'},()=> 'C',ancestor),/expected history/)
+  await assert.rejects(stageParent('B',{revision:'C'},()=> 'A',ancestor),/expected history/)
+})
+
+test('retry isolated tile 403s after the queue drains, never skip verification',async()=>{
+  const {pullFiles}=await import('../../scripts/tiles.mjs')
+  const calls=[],denied=Object.assign(Error('denied'),{status:403})
+  await pullFiles(['a','b','c'],1,async key=>{
+    calls.push(key)
+    if(calls.length===1)throw denied
+  })
+  assert.deepEqual(calls,['a','b','c','a'])
+  await assert.rejects(pullFiles(['a'],1,async()=>{throw denied}),/denied/)
+  let count=0
+  await assert.rejects(pullFiles(['a'],1,async()=>{count++;throw Error('Wrong contents')}),/Wrong contents/)
+  assert.equal(count,1)
+})
