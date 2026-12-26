@@ -71,7 +71,12 @@ async function stageVersion(folder,{pr,base,head,tree,commit,review,images,model
     return git('rev-parse','origin/main')
   },(a,b)=>/^[a-f0-9]{40}$/.test(a)&&git('merge-base',a,b)===a)
   if(state==='advanced'){
-    if(process.env.OPERATION!=='release')throw Error('Main advanced during preparation. Refresh the catalog.')
+    if(['stage','prepare'].includes(process.env.OPERATION)){
+      console.log('Skipping obsolete preview. The post-release refresh uses the new parent.')
+      appendFileSync(process.env.GITHUB_OUTPUT,'obsolete=true\n')
+      return
+    }
+    if(process.env.OPERATION!=='release')throw Error('Unexpected operation during staging')
     console.log('Main advanced before the authorship scan. Replanning the approved release.')
     appendFileSync(process.env.GITHUB_OUTPUT,'rebuild=true\n')
     return

@@ -323,7 +323,8 @@ async function main(){
     if(models.length){
       say(local?'Making the license page':'Uploading the tiles and making the license page')
       // The upload is not visible to anyone until tiles.json is on main.
-      const work=await Promise.allSettled([...(local?[capture()]:[]),page(models),run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[],...made?['--models']:[])])
+      const reviewDone=local?capture():Promise.resolve()
+      const work=await Promise.allSettled([page(models),reviewDone.then(()=>run(local?bare:process.env,process.execPath,'scripts/tiles.mjs','publish',...local?['--dry-run']:[],...made?['--models']:[]))])
       const failed=work.find(w=>w.status==='rejected')
       if(failed)throw failed.reason
     }

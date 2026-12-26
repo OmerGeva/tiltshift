@@ -132,11 +132,14 @@ jobs:
 
   # Refresh other ready PRs after releasing the production lock.
   refresh:
+    concurrency:
+      group: refresh-idle-releases
+      queue: max
     needs: publish
     if: needs.publish.outputs.live == 'true'
     permissions: {contents: read, pull-requests: write, actions: write}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {ref: main, persist-credentials: false, sparse-checkout: scripts}

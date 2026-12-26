@@ -8,7 +8,7 @@ import {forkModel} from './release-comment.mjs'
 import {needsRebuild} from './model-artifact.mjs'
 
 const repo='tiltshift-maps/tiltshift'
-const run=(...args)=>execFileSync(args.shift(),args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim()
+const run=(command,...args)=>execFileSync(command,args,{encoding:'utf8',maxBuffer:32*1024*1024}).trim()
 const git=(...args)=>run('git',...args)
 const api=path=>JSON.parse(run('gh','api','repos/'+repo+'/'+path))
 const jobs=id=>api('actions/runs/'+id+'/jobs').jobs

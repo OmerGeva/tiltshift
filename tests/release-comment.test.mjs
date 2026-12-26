@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {bot,comment,main,releasable,ticked} from '../scripts/release-comment.mjs'
+import {bot,comment,main,releasable,settle,ticked} from '../scripts/release-comment.mjs'
 
 const head='a'.repeat(40),newer='b'.repeat(40),repo='example/map',run='https://github.test/run'
 const prepare=(head,operation='stage',extra={})=>['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head,operation,...extra}}]
@@ -249,4 +249,21 @@ test('nearby checked boxes route prepared models to staging without authorizing 
         {pull_request:'7',head,approved_at:at,restage:true}])
     }else assert.equal(result.approved.prepared_run,'98')
   }
+})
+
+test('refresh waits through overlapping approvals including a failed publication and ignores other refreshes',async()=>{
+  let waits=0
+  const api=path=>{
+    if(path.endsWith('/2/jobs'))return {jobs:[{name:'publish',status:waits?'completed':'in_progress',conclusion:waits?'failure':null}]}
+    if(path.endsWith('/3/jobs'))return {jobs:[{name:'refresh',status:'queued'}]}
+    if(path.endsWith('/4/jobs'))return {jobs:[{name:'publish',status:waits<2?'queued':'completed'}]}
+    if(path.includes('release-comment.yml'))return {workflow_runs:[{id:4,display_title:'Release checkbox 4'}]}
+    if(path.includes('release.yml'))return {workflow_runs:[1,2,3].map(id=>({id,display_title:'Release pull request '+id}))}
+    throw Error(path)
+  }
+  await settle('root','1',api,async ms=>{assert.equal(ms,15000);waits++})
+  assert.equal(waits,2)
+  waits=0
+  await settle('root','1',api,async()=>{waits++},1)
+  assert.equal(waits,1)
 })
