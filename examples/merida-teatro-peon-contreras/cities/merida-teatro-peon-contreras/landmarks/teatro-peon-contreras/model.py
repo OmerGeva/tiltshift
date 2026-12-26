@@ -8,13 +8,18 @@ from math import cos, pi, sin
 from art import glass, lit_stone, metal, standing_seam, washed, window
 
 FRONT, BACK, HALF = -29.0, 29.0, 18.6
+STEP_HALF, STEP_DEPTH = 18.0, 1.36
 # The site point represents the entrance range, with the skylight over the foyer.
 FOYER = -18.6
 PLACE = dict(
     name="Teatro José Peón Contreras", at=[-89.62247572092305, 20.969488868219972],
     angle=-104, group="attraction", view=[0, -10-FOYER, 8.65, 19.42, 65, 139],
     anchor=[-4, .13-FOYER, 23.4], detail=74,
-    replace=[[-HALF, FRONT-FOYER, HALF, BACK-FOYER]],
+    # Follow the actual masonry base, including the continuous first tread.
+    replace=[[(-HALF, FRONT-FOYER), (-STEP_HALF, FRONT-FOYER),
+              (-STEP_HALF, FRONT-STEP_DEPTH-FOYER), (STEP_HALF, FRONT-STEP_DEPTH-FOYER),
+              (STEP_HALF, FRONT-FOYER), (HALF, FRONT-FOYER),
+              (HALF, BACK-FOYER), (-HALF, BACK-FOYER)]],
     lot=dict(ground=[-19.45, -30.7-FOYER, 19.45, 29.9-FOYER], surface="plaza"),
 )
 
@@ -103,7 +108,8 @@ def entrance(m):
                        point(j-.47, 1), PALE if j==0 else "e4c29d")
     for j in range(3 if m.detail else 1):
         h = .155 if m.detail else .465
-        block(m, -18, FRONT-1.36+.36*j, 18, FRONT+.39, h*j, h*(j+1), "c6ac92", "ead3b5")
+        block(m, -STEP_HALF, FRONT-STEP_DEPTH+.36*j, STEP_HALF, FRONT+.39,
+              h*j, h*(j+1), "c6ac92", "ead3b5")
     block(m, -18.88, FRONT-.38, 18.88, -11.46, 5.98, 6.27, PALE)
     block(m, -18.68, FRONT-.07, 18.68, FRONT+.56, 6.27, 6.93, STONE)
     block(m, -18.8, FRONT-.21, 18.8, FRONT+.6, 6.93, 7.09, PALE)
