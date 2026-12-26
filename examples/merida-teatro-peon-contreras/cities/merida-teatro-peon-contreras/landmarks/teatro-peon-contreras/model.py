@@ -68,11 +68,33 @@ def entrance(m):
                 z = .48+j*.5
                 m.quad((seam-.024, y, z), (seam+.024, y, z), (seam+.024, y, z+.45),
                        (seam-.024, y, z+.45), "aa835b")
-        m.light((l+r)/2, FRONT-.83, 1.12, 3.87, "ffb452")
+        # Amber pools between entrances leave the door recesses in shadow.
+        x = (l+r)/2
+        m.light(x, FRONT-.72, 1.24, 3.43, "ffa12d")
+        m.light(x, FRONT-.88, 4.78, 3.96, "ffa12f")
+        if m.detail:
+            m.box(x, FRONT-.16, 2.27, .145, .19, .31, "725334")
+            m.box(x, FRONT-.186, 2.54, .19, .22, .053, "d4ae6b")
+    for side in (-1, 1):
+        # The two rusticated corner pilasters project beyond the grooves.
+        for outer in (False, True):
+            x = side*(17.84 if outer else 12.13)
+            if m.detail:
+                for i in range(11):
+                    m.box(x, FRONT-.184, .48+i*.5, 1.02, .164, .452,
+                          "e9c59a" if i%3 else "e7c097", bottom=False)
+                m.box(x, FRONT-.19, .01, 1.09, .23, .445, "c79e76", bottom=False)
+                m.box(x, FRONT-.165, 5.81, 1.15, .34, .16, PALE, bottom=False)
+            else:
+                m.box(x, FRONT-.12, .4, 1.07, .24, 5.5, STONE)
+            m.light(x, FRONT-.72, 6.45, 2.03, "ffbe5a")
     for x in BAYS:
         surround(m, x, .44, 2.6, 4.5, FRONT+.29)
         block(m, x-1.3, FRONT-.11, x+1.3, FRONT+.36, 4.94, 5.98, STONE, False)
         if m.detail:
+            # Dressed doorway returns and the five stones of the flat arch.
+            for side in (-1, 1):
+                m.box(x+side*1.32, FRONT+.095, .48, .138, .48, 4.49, "edcbab")
             for j in range(-2, 3):
                 def point(a, over):
                     return (x+a*(.76 if over else .52), FRONT-.19,
@@ -101,7 +123,8 @@ def shaft(m, x, y):
             m.column(x+.43*cos(a), y+.43*sin(a), 12.25, .081, .27, PALE, 4, .135, cap=False)
     else:
         m.column(x, y, 12.15, .37, .54, PALE, 6, .58, cap=False)
-    m.light(x, y-.56, 7.34, 3.71, "fff2d8")
+    m.light(x, y-.56, 7.34, 3.12, "fff1cc")
+    m.light(x, y-.76, 12.2, 2.21, "ffe3af")
 
 
 def end_bay(m, x):
@@ -141,7 +164,9 @@ def end_bay(m, x):
         m.quad(crown(j, 0), crown(j+1, 0), crown(j+1, .24), crown(j, .24), TRIM)
         if m.detail:
             m.quad(crown(j, -.10), crown(j+1, -.10), crown(j+1, 0), crown(j, 0), GOLD)
-    m.light(x, y-.38, 14.77, 2.4, "ffdfa0")
+    m.light(x, y-.9, 14.64, 3.36, "ffce72")
+    for side in (-1, 1):
+        m.light(x+side*1.91, y-.63, 7.64, 2.44, "ffe8bf")
 
 
 def gallery(m):
@@ -183,6 +208,8 @@ def gallery(m):
     for h, width, depth, height, paint in [
             (12.68, 37.7, 18.04, .23, TRIM), (13.89, 37.92, 18.29, .34, PALE)]:
         m.box(0, -20.23, h, width, depth, height, paint, top=ROOF)
+    for x in (-7.5, 0, 7.5):
+        m.light(x, FRONT-.76, 14.31, 2.57, "ffcb68")
     # Break the skyline between the two projecting curved ends.
     m.box(0, -28.7, 14.21, 37.3, .6, 1.04, LIME)
     m.box(0, -28.7, 15.25, 37.55, .79, .15, PALE)
@@ -239,7 +266,8 @@ def wings(m):
             for j in range(10):
                 wall.panel(8.75, 1+j*.5, 17.48, .05, "a9825c", .037)
         for y in (-26.3, -21.3, -16.7, -12.1):
-            m.light(x+side*.39, y, 1.25, 2.83, "ffc574")
+            m.light(x+side*.48, y, 1.25, 2.83, "ffaf44")
+            m.light(x+side*.65, y, 5.15, 2.95, "ffb857")
     rear = m.wall((HALF, BACK), (-HALF, BACK))
     for i in range(7):
         rear.panel(3+i*5.2, .2 if i==4 else 2.32, 4.2 if i==4 else 1.48,
