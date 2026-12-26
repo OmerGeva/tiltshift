@@ -14,9 +14,15 @@ export async function liveRelease(models,{id,code,text,local=built,lots=[],compl
   const [map,script]=await Promise.all([text('/map'),text('/instant/chunk.js')])
   let matches=true
   const mismatch=path=>{matches=false;onMismatch?.(path)}
-  if(!map.includes(id)||!lots.every(address=>map.includes(address)))mismatch('/map')
+  if(!map.includes(id))mismatch('/map')
   if(script!==code)mismatch('/instant/chunk.js')
   if(!matches&&!complete)return false
+  if(lots.length){
+    const directory='/ui/lots.json'
+    const [actual,want]=await Promise.all([text(directory),local(directory)])
+    if(actual!==want)mismatch(directory)
+    if(!matches&&!complete)return false
+  }
 
   // A district can have thousands of records. Limit both open files and
   // connections, and stop taking new work as soon as one record is stale.

@@ -158,7 +158,7 @@ export async function recordLive({release,bearer,lots},out='.cache/site'){
   const early=[250,500,750,1000,1500]
   for(let attempt=0;attempt<33;attempt++){
     if((await text('/authorship-deployment.txt'))===release.id&&
-       await liveRelease([],{id:release.tiles,code,text,lots})){
+       await liveRelease([],{id:release.tiles,code,text,lots,local:path=>readFile(out+path,'utf8')})){
       console.log('Public map and release marker matched after '+(Date.now()-activated)+' ms')
       const result=await fetch(origin+'/api/authorship/commit',{method:'POST',
         headers:{Authorization:bearer},redirect:'error',signal:AbortSignal.timeout(30000)}).catch(()=>null)
