@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {bot,comment,main,releasable,ticked} from '../scripts/release-comment.mjs'
 
 const head='a'.repeat(40),newer='b'.repeat(40),repo='example/map',run='https://github.test/run'
-const prepare=(head,operation='stage')=>['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head,operation}}]
+const prepare=(head,operation='stage',extra={})=>['POST','actions/workflows/release.yml/dispatches',{ref:'main',inputs:{pull_request:'7',head,operation,...extra}}]
 const tick=body=>body.replace('- [ ]','- [x]')
 const edit=(body,from=comment(head),{user=bot,type='User'}={})=>({action:'edited',issue:{number:7},comment:{id:1,body,user:{login:user}},
   changes:{body:{from}},sender:{login:'maintainer',type}})
@@ -37,7 +37,6 @@ test('all ready pull requests get the checkbox and only model changes use the co
   const code=site({files:['src/map.ts']})
   await main(['offer'],{repo,pull:'7',api:code.api})
   assert.deepEqual(code.log,[...good.log.slice(0,1),prepare(head,'prepare')])
-  const fork=site({permission:'read'});await main(['offer'],{repo,pull:'7',api:fork.api});assert.deepEqual(fork.log,good.log.slice(0,1))
   for(const other of [{draft:true},{state:'closed'},{body:comment(head,'building',run)}]){
     const {api,log}=site(other);await main(['offer'],{repo,pull:'7',api});assert.deepEqual(log,[])
   }
@@ -46,12 +45,31 @@ test('all ready pull requests get the checkbox and only model changes use the co
   assert.deepEqual(mixed.log,[])
 })
 
-test('a new production parent reprepares only idle writer PRs without resetting approval',async()=>{
+test('outside models stage on open and refresh, while code and mixed PRs wait for approval',async()=>{
+  const model='examples/theatre/cities/town/landmarks/theatre/model.py'
+  for(const permission of ['read','triage','none']){
+    const files=[model,'examples/theatre/cities/town/city.json','examples/theatre/README.md']
+    const fork=site({permission,files})
+    await main(['offer'],{repo,pull:'7',api:fork.api})
+    const isolated=prepare(head,'stage',{fork_model:'true'})
+    assert.deepEqual(fork.log,[['POST','issues/7/comments',{body:comment(head)}],isolated])
+    const refresh=site({permission,files,body:comment(head)})
+    await main(['refresh'],{repo,api:refresh.api})
+    assert.deepEqual(refresh.log,[isolated])
+    for(const changes of [['src/map.ts'],[model,'scripts/site.mjs'],[model,'examples/theatre/cities/town/run.sh'],Array(101).fill(model)]){
+      const code=site({permission,files:changes})
+      await main(['offer'],{repo,pull:'7',api:code.api})
+      assert.deepEqual(code.log,fork.log.slice(0,1))
+    }
+  }
+})
+
+test('a new production parent reprepares only idle eligible PRs without resetting approval',async()=>{
   const ready=site({files:['src/map.ts'],body:comment(head)})
   await main(['refresh'],{repo,api:ready.api})
   assert.deepEqual(ready.log,[prepare(head,'prepare')])
   for(const extra of [{body:comment(head,'building',run)},{body:comment(head,'failed',run)},
-    {permission:'read'},{runs:[{display_title:'Prepare pull request 7 at '+head}]}]){
+    {permission:'read',files:['src/map.ts']},{runs:[{display_title:'Prepare pull request 7 at '+head}]}]){
     const current=site({body:comment(head),...extra})
     await main(['refresh'],{repo,api:current.api})
     assert.deepEqual(current.log,[])

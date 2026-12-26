@@ -12,6 +12,10 @@ on:
         type: choice
         options: [release, prepare, stage]
         default: release
+      fork_model:
+        description: Isolate automatic model preparation from outside contributors
+        type: boolean
+        default: false
       approved_at:
         description: Original release checkbox edit time for latency reporting only
         type: string
@@ -74,7 +78,9 @@ jobs:
         with: {node-version: 24}
       - id: plan
         run: node scripts/release-queue.mjs plan
-        env: &token
+        env:
+          FORK_MODEL: ${{ inputs.fork_model }}
+          OPERATION: ${{ inputs.operation }}
           GH_TOKEN: ${{ github.token }}
       - id: cached
         env:
@@ -88,7 +94,8 @@ jobs:
         run: node scripts/model-artifact.mjs --wait
       - if: ${{ inputs.operation == 'release' }}
         run: node scripts/release-comment.mjs report building
-        env: *token
+        env: &token
+          GH_TOKEN: ${{ github.token }}
 
   # The candidate runs without any release credentials.
   build:
@@ -101,7 +108,7 @@ jobs:
     permissions: {contents: read, actions: read}
     outputs:
       artifact_run: ${{ steps.cached.outputs.run || github.run_id }}
-    runs-on: ${{ needs.plan.outputs.kind == 'model' && (vars.MODEL_RENDER_RUNNER || 'macos-15') || vars.CODE_BUILD_RUNNER || 'ubuntu-24.04' }}
+    runs-on: ${{ inputs.fork_model && 'ubuntu-24.04' || needs.plan.outputs.kind == 'model' && (vars.MODEL_RENDER_RUNNER || 'macos-15') || vars.CODE_BUILD_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: ${{ inputs.bulk_review && 180 || 45 }}
     steps:
       - &main
@@ -191,7 +198,9 @@ jobs:
           actual=$(shasum -a 256 "$archive" | cut -d' ' -f1)
           test "$actual" = "$REVIEW_DIGEST"
           echo "BULK_REVIEW_ARCHIVE=$archive" >> "$GITHUB_ENV"
-      - if: needs.plan.outputs.kind == 'model' && !steps.cached.outputs.run
+      - if: inputs.fork_model && needs.plan.outputs.kind == 'model' && !steps.cached.outputs.run
+        run: bash scripts/build-fork-model.sh
+      - if: "!inputs.fork_model && needs.plan.outputs.kind == 'model' && !steps.cached.outputs.run"
         env:
           CHANNEL: ${{ runner.os == 'macOS' && 'chrome' || '' }}
         run: |

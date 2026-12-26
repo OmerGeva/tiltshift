@@ -1,7 +1,7 @@
 // The comment with the release checkbox on a pull request. Only this
 // script from main runs, never anything from the pull request.
 //   offer             add or refresh the comment after a push
-//   refresh           reprepare ready writer PRs after the live parent moves
+//   refresh           reprepare eligible PRs after the live parent moves
 //   start             someone changed the comment. Start a release if the box is on
 //   promote           authorize a signed build in the already queued publish job
 //   report STATE      say how far a release is: queued, building, live or failed
@@ -17,6 +17,12 @@ export const bot='github-actions[bot]'
 
 /** Select the model compiler when the whole pull request is a model change. */
 export const releasable=files=>files.some(f=>f.includes('/landmarks/'))&&files.every(f=>model.test(f))
+
+// Unreviewed forks get only the standard recipe and metadata layout.
+// The planner repeats this check against Git, including deletions and renames.
+const recipe=/^(?:examples\/[a-z0-9-]+\/)?cities\/[a-z0-9-]+\/landmarks\/[a-z0-9-]+\/(?:model\.(?:json|py)|source\.json|lot\.json)$/
+const example=/^examples\/[a-z0-9-]+\/(?:README\.md|cities\/[a-z0-9-]+\/(?:city|source)\.json)$/
+export const forkModel=files=>files.length<=100&&files.some(f=>recipe.test(f))&&files.every(f=>recipe.test(f)||example.test(f))
 
 export function comment(head,state='offer',run=''){
   const at='`'+head.slice(0,7)+'`',box=`${empty}\n\nReview the changes first. Checking this box approves ${at} for testing, merge and production deployment. Requires write access.`
@@ -86,14 +92,15 @@ export async function main([action,state],{repo,event,run,pull,preparedBase,api=
         if(previous===head.sha&&!old.body.includes('You approve the result before'))continue
         write(old,number,offer)
       }
-      // Other contributors get the same isolated build when a maintainer approves it.
       const permission=api(root+'/collaborators/'+encodeURIComponent(user.login)+'/permission').permission
-      if(!['admin','maintain','write'].includes(permission))continue
+      const outside=!['admin','maintain','write'].includes(permission)
       const files=api(root+'/pulls/'+number+'/files?per_page=100')
+      const paths=files.flatMap(f=>f.previous_filename?[f.previous_filename,f.filename]:[f.filename])
+      if(outside&&!forkModel(paths))continue
       // Only pure model releases can stage immutable data with the main
       // publisher before approval. Code preflights have no release secrets.
-      const operation=releasable(files.map(f=>f.filename))?'stage':'prepare'
-      api(root+'/actions/workflows/release.yml/dispatches','POST',{ref:'main',inputs:{pull_request:String(number),head:head.sha,operation}})
+      const operation=releasable(paths)?'stage':'prepare'
+      api(root+'/actions/workflows/release.yml/dispatches','POST',{ref:'main',inputs:{pull_request:String(number),head:head.sha,operation,...(outside?{fork_model:'true'}:{})}})
     }
     return
   }
