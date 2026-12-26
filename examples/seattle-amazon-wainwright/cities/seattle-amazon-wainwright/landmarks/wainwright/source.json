@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-wainwright/wainwright",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Amazon Wainwright (SEA23), 535 Terry Avenue North at the southwest corner of Mercer Street, Seattle. Five floors, completed 2010. Measured from the 2021 federal point cloud: outline about 34.5 m wide and up to 78 m long, main roof 23.0 m, brick parapet 24.0 m, penthouse roof about 27.6 m, projecting northeast glass bay, curved southeast corner, angled south wall, one-story north base, rooftop housings, fan units and canopy heights. Heights are above a flat datum at the midpoint of the Terry Avenue frontage. The real street rises about 1.3 m to the south and the west service alley sits lower, so the ground is simplified. Estimated by eye: floor lines, window sizes and spacing, storefronts, louvers, walkway pads, mechanical details, colors and lit rooms. The west facade follows a distant aerial view and most of the south facade is inferred from the adjoining walls. Tenant signs, address numerals, public art, sidewalks and street trees are omitted. The detached buildings to the south and west are separate and keep their own map forms.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 24 nodes within 110 m of -122.337567, 47.624025 (depths 0 to 9, 764,874 returns). Classes 7 and 18 excluded. Horizontal metres corrected for Web Mercator scale.",
+      "use": "Position, outline, roof, parapet, penthouse, equipment, canopy and grade measurements. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer/export?bbox=-122.3385,47.62345,-122.3365,47.6247&bboxSR=4326&imageSR=3857&size=1100,1020&format=png&f=image",
+      "use": "King County 2025 overhead, imagery by EagleView. Visual comparison only, not traced or measured. Gray membrane roof, long off-center penthouse, small housing to the northwest, two round fans north of the penthouse, dark walkway pads, curved southeast corner, angled south wall. Open gaps separate the buildings to the south and west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.seattle.gov/resource/76t5-zqzr.json?$where=originaladdress1%20like%20%27535%20TERRY%25%27&$limit=50",
+      "use": "Seattle building permits. 6770423-CN names SEA23 - WAINWRIGHT at 535 Terry Ave N, 6618340-CN gives five stories, 6070665-CN covers the original shell, finished in 2010. Recent tenant permits show the building in use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Amazon_Wainwright_building_01.jpg",
+      "use": "View from Mercer Street, October 2017. Red brick, wide and narrow window rhythm, louvers over storefronts, glass corner bay, charcoal frame at the northwest."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Amazon_Wainwright_building_02.jpg",
+      "use": "View southwest along Terry Avenue, October 2017. Curved silver-framed glass corner beside the brick wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Amazon_Wainwright_building_03.jpg",
+      "use": "Southeast entrance, October 2017. Four curtain wall floors, round column, fan-shaped glass canopy, charcoal blade at the south end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://vulcanrealestate.com/projects/amazon-phases-1-5/",
+      "use": "Developer page with a 2012 campus aerial. Pale west wall with regular window bays, roof housings and penthouse. NBBJ is credited for phase 1."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.aboutamazon.com/news/amazon-offices/the-surprising-stories-behind-the-peculiar-building-names-at-amazon",
+      "use": "Current building name and its origin in the first customer."
+    }
+  ]
+}

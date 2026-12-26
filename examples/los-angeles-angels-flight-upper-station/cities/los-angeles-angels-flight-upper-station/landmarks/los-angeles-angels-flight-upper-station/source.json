@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-angels-flight-upper-station/los-angeles-angels-flight-upper-station",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Upper station house of Angels Flight at California Plaza, 350 South Grand Avenue. Open, and in this position since the 1996 reinstallation. Measured from USGS lidar above the 118.0 m plaza: position, angle, cornices 6.7 m deep and 10.0 m long overall, pavilion deck 3.3 m, pavilion parapet 3.9 m, house cornice 4.25 m, ridge 4.87 m and pier caps 5.6 m. Estimated by eye: domes, flagpoles to 7.3 m, columns, arches, openings, gate, balustrade pattern and colors. The laser barely registered the rear balustrade, so its height follows the front one. The sign board is blank and the pennants are plain. The recipe leaves out the track, cars, drinking fountain and plaza railing. The plaza is drawn flat although the ground falls away under the track.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, all octree nodes within 9 m of -118.250593, 34.051609. Noise classes 7 and 18 excluded. Heights above the 118.0 m plaza returns.",
+      "use": "Position, angle, outer cornice and parapet lines, pavilion deck, ridge and pier heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-118.2508,34.05145,-118.2504,34.05178/900x900.png?collection=naip&item=ca_m_3411862_se_11_060_20220511&assets=image&asset_bidx=image%7C1,2,3&resampling=bilinear",
+      "use": "USDA NAIP overhead, 11 May 2022, 0.6 m. Three orange pier tops on the plaza side, a continuous orange parapet on the track side, a gray house roof and a paler flat pavilion roof to the northeast. The track starts just beyond the southeast side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-118.2508,34.05145,-118.2504,34.05178/900x900.png?collection=naip&item=ca_m_3411862_se_11_060_20180723_20190209&assets=image&asset_bidx=image%7C1,2,3&resampling=bilinear",
+      "use": "USDA NAIP overhead, 23 July 2018, 0.6 m. Same roof layout and open plaza around the building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/85e2786a-1240-4b3e-8e84-7c92ea2c4558",
+      "use": "National Register form, 2000. Train & Williams, 1910. Tuscan columns, arches, Doric frieze with medallions, three front and two rear domed piers, balustrades, north to south ridge, recessed loading porch with twelve bulbs, four track windows and the flat pavilion."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelesexplorersguild.com/2022/05/06/angels-flight/",
+      "use": "Photos of both long sides. Orange walls, black trim, pedimented window and door, plain pennants, blank wall areas and the rear parapet between two piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://angelsflight.org/",
+      "use": "Current name, operation and the 350 South Grand Avenue address."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "singapore-mustafa-centre-syed-alwi-building/mustafa-centre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The original Mustafa Centre wing at 145 Syed Alwi Road, Singapore 207704. Placement, street angle (-42.0 degrees) and the 99.6 by 28.0 m plan come from one Google Open Buildings outline, plus code 6PH58V64+347C, confidence 0.8831. It is machine inferred, not a survey. Against the official OneMap street map its size and angle agree, but it may sit several metres north-west and back from the street line, so treat position as approximate. The live-map check reports nearby road lines at the front, the north-west end and the rear lane for the same reason. The replacement mask stops 0.8 m inside the north-west party wall to keep the separate shophouse at 137. All heights are estimates from storey counts and ordinary retail storey heights, with no measured source: 4.3 m ground floor, stone band to 9.55 m, two arched-window storeys, parapet at 17.4 m, highest roof housing 19.6 m. The twelve 8.1 m bays, column sizes, shopfronts and window sizes are original approximations of the photographed rhythm. The rear openings and all rooftop plant are estimates without direct visual evidence. The corner block with the rounded glass front at 147, the Verdun Road bridge and the later wings at 151 to 171 are separate and not included. Sign panels and the half-round entrance frame are blank. No permitted overhead photo could be opened: the OneMap Orthophoto layer returned HTTP 403 inside its own public viewer and OpenAerialMap had no image here, so no overhead comparison was made.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V64+347C, Open Buildings v3, confidence 0.8831, eight-point polygon in tile 31d",
+      "use": "Approximate position, street angle and 99.6 by 28.0 m plan envelope including the two rear corner notches",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.roots.gov.sg/places/places-landing/places/landmarks/little-india-heritage-trail-shop-till-you-drop/mustafa-centre",
+      "use": "National Heritage Board. Name, 145 Syed Alwi Road address, 1995 opening and a visitor position that falls inside the chosen outline. Its photo shows the pale wing lower than the corner block. No coordinate copied."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.onemap.gov.sg/?lat=1.310175&lng=103.855361&zoom=19",
+      "use": "Singapore Land Authority OneMap street view of the site. Address label 145, separate number 147 at the Verdun Road corner, shophouses 136 and 137 at the other end and a service lane behind. Identity and scale check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://themustafaexperience.wixsite.com/mustafacentre/architecture-exterior",
+      "use": "2017 exterior photographs viewed for facts. Pale plaster, two rows of paired green round-headed windows, stone columns with leaf-like capitals, dark second-floor glazing, black awnings, half-round entrance frame, car park entry beside the corner block."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Mustafa_Centre",
+      "use": "Address, April 1995 opening and current operation as a shopping centre."
+    }
+  ]
+}

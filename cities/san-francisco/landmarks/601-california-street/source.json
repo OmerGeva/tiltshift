@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/601-california-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "601 California Street, also called the International Building, 1960-1961. DataSF supplied the footprint and identity. USGS laser returns set the 9.1 degree orientation, tower faces, square corner notches, the shallow prow on the west front, the 3.98 m floor rhythm of 17 window floors, podium bands, open penthouse terrace (109.5 m), roof (114.1 m), copper-edged rim (115.15 m), plant screen and cooling units (121.9 m), and the fourth floor terrace with sixteen flagpoles. These are survey elevations. Local zero is 20.7 m, the city terrain height at the anchor, so the model top is 101.2 m. The published 107 m matches the survey top measured from Kearny Street at about 14.9 m. The city terrain is smoother than the street and stands about 2-3 m high at Kearny Street, which shortens the visible street floor. The model supplies the tower, podium and the terrace that reaches west over the garage, with a plain garage wall below it. The rest of the St. Mary's Square Garage and the square are not modelled. The generated building on the lot to the south (parcel 0258033) turns stray laser reflections into a tower-height slab over an open yard surveyed at 20.4 m. A cut 35 by 10 m removes only that strip. A plain low wall (25.2 m) keeps the Kearny Street front continuous there. Estimated: window widths, fold depth, joint spacing, column section, penthouse and fourth floor setbacks, lobby layout, garage openings, planters, screen louvres, colors and lit rooms. The far version flattens the folded bands and omits mullions, joints and small roof units, and keeps the same outline, corner columns, roof, flagpoles and lit rooms. Flags, signs, the sculpture in the square and temporary rigging in the laser returns are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002071, mblr SF0258032. Filtered row 2070 (zero-based, sf16_bldgid order). Pack san-francisco/3/1_3/145",
+      "use": "Tower outline, orientation, identity and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths through d10, 60 m half-width square around -122.4047236, 37.7923474",
+      "use": "Heights, face planes, corner notches, floor rhythm, podium, terrace, flagpole and rooftop extents.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthomosaic, 0.25 m, captured 5-8 February 2025. Checked the square flat roof with a paler inner pad and ribbed edge, the trellised plant enclosure with two cooling units in its open north well and a white room to the south, the west terrace with round planters and umbrellas, the flagpole edge, and the open yard between the tower and its south neighbour. The tower leans east in the photo. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Publisher, capture dates, resolution and CC0 terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/601_California_Street",
+      "use": "Facts only: International Building, Anshen & Allen, 1960-1961, 22 storeys, 107 m, eight corner offices per floor, terrace around the penthouse office, top 18 floors cantilevered over the garage air rights."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:601_California_Street.jpg",
+      "use": "Photo from the Kearny Street corner, 2021. Checked folded precast bands, dark corner columns and their feet, three-window panels, podium bands, deep corner soffits, lobby piers and roof overhang."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:601_California,_SF.jpg",
+      "use": "Photo, 2009. Counted window floors and panel joints. Checked the green copper roof edge and the solid uphill end of the podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Mary's_Square_Parking,_San_Francisco_(17464886176).jpg",
+      "use": "Photo of the uphill California Street side. Checked how the podium meets the cream garage wall with brick piers, and the flagpoles on the terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0258&lot=032",
+      "use": "City building permits filed through December 2026 at 601 California Street. Confirms a standing 22-storey office building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "City parcel record 0258032. Confirms the address of the footprint."
+    }
+  ]
+}

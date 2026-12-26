@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/hilton-san-francisco-tower-3",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The original 1964 San Francisco Hilton block on Mason Street between O'Farrell and Ellis, block 0325 lot 031, now called Tower 3 of Hilton San Francisco Union Square. The 46-story tower on the same lot is a separate model, and the domed Taylor Street wing and low Ellis Street building stay as generated buildings. Outline, orientation and mask follow the DataSF footprint. Measured from classified USGS lidar, rounded, above a 20 m local ground level: street levels, 61.4 by 84.2 m outline, roof 53.05 m, parapet 54.1 m, arched gable crowns 58.2 m and their seven positions, corner roof blocks 57 and 61 m, plant 58.7 to 59.1 m, pool court floor 41.6 m, pool rectangle, tree heights, belt course 11 m and the 2.72 m window sill spacing. A few returns between 62 and 70.5 m over the Ellis parapet have no support below them and are omitted. Estimated by eye: arcade pier spacing, window widths, attic slot count, arch openings, cooling fans, court windows and dividers, spa size, materials, colors and lighting. No usable street photo of the west side or of the Ellis and southern Mason arcades was found, so those are inferred from the O'Farrell corner. Signs and logos are omitted. An original stylized rendering.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000253, block/lot SF0325031. Filtered row 252. Pack san-francisco/3/1_2/3",
+      "use": "Building location, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 60 m around -122.410055, 37.7857039, 1,345,956 returns",
+      "use": "Street levels, window sill levels, roof, parapet, arched gables, pool court, pool outline, planting and rooftop equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4112,37.7849,-122.4090,37.7865&bboxSR=4326&imageSR=26910&size=1100,1010&format=png&f=image",
+      "use": "Overhead photo from the USGS National Map NAIP service, opened 2026-12-25. Checked by eye: roof ring around a pool court, blue pool and round spa, planting, dark blocks at four inner corners, three fan banks on the west range, and separate wings to the west. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 0325031 confirms the address 333 O'Farrell Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Hilton_San_Francisco_Union_Square",
+      "use": "1964 opening, William B. Tabler design, 1985 to 1988 recladding, sixteenth floor pool court, current operation and separate later towers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hilton.com/en/hotels/sfofhhh-hilton-san-francisco-union-square/amenities",
+      "use": "Search listing for this page places the sixteenth floor outdoor pool in Tower 3. The page itself refused automated access."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hilton_San_Francisco_and_Towers.jpg",
+      "use": "Ellis Street face: arched gables, salmon rails, continuous window bands, tall attic slots and single corner windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Mini_Cars_-_panoramio.jpg",
+      "use": "O'Farrell and Mason corner: pink granite arcade, belt course, tall lower glazing and arched bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:O%27Farrell_Street,_San_Francisco_(23256569340).jpg",
+      "use": "O'Farrell face: pier brackets, divided lower glazing, window bands and pale spandrels."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hilton_Hotel_-_panoramio_(1).jpg",
+      "use": "O'Farrell street view: relation of this block to the domed Taylor Street wing."
+    }
+  ]
+}

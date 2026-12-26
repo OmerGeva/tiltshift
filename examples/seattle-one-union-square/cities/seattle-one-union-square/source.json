@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "city": "seattle-one-union-square",
+  "checked": "2026-12-25",
+  "scope": "One freestanding office tower at 600 University Street, downtown Seattle. Two Union Square, the shared plaza and garage are outside this lot. Surroundings are supplied at runtime.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS 3DEP lidar WA_KingCo_1_2021",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Position, angle, outline, street grade, parapets, roof levels and large rooftop equipment. points.npy is the local extract, kept outside Git.",
+      "sha256": {
+        "ept.json": "bdd9ad1f7fe2e55c7ac55849e05d7ca4b9c3008004f988d0cec7153775457697",
+        "points.npy": "0dea91b88b72986de0e1e96d0fbc0d9e198fc72918bbd6992566def9c0d77461"
+      }
+    }
+  }
+}

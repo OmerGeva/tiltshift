@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-spheres/amazon-spheres",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Amazon Spheres, 2111 7th Avenue, Seattle, opened in 2018. Measured from 2021 lidar: position, orientation, and a sphere fitted to each dome. Radii are 19.72, 15.15 and 12.85 m, all centered at 38.12 m elevation. 95 to 99 percent of the returns within 1 m of each fitted surface lie within 0.4 m of it. The rings between domes follow from those spheres. The middle crown is 27.44 m above the modeled ground, which is set at 30.4 m. The real site rises from about 28.8 m at 7th Avenue to 33.3 m at 6th Avenue. The lot is flat, so the northeast dome shows about 1.6 m less wall than it should and the southwest dome about 2.9 m more. The entrance canopy is 6.6 m wide and about 5.2 m above its own ground in the lidar. Only the stretch beside the dome is modeled, and it is lowered to suit the flat lot. The planting ring and the positions of three young trees also follow the lidar, with tree heights approximate. Estimated: 20 flat panes per pentagon, chosen to come near the published total of over 2,600, the turn of the pattern on each dome, the simplified five-armed steel, floor levels and balcony depths, the core and living wall, interior terraces and plants, portal and canopy posts. A second coarse glass skin inside the outer panes is there only to give the glass visible body. The compressed size is over the 17,000 byte target because each mullion between the triangular panes is drawn, and that lattice is the facade. Triangle counts stay within both limits. Lit rooms are illustrative. Sign lettering is left out. Neighboring towers, streets and the dog park are not modeled. City of Seattle building outlines were not used because their terms give no reuse grant. King County's 2023 aerial photo is licensed from EagleView and was not used. The Wikidata position (Q48596158) was rejected because it is imported from Wikipedia and rounded to one arcsecond.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Amazon_Spheres",
+      "use": "Name, 2111 7th Avenue address, 2018 opening, three intersecting domes of 80 to 95 feet, over 2,600 panes, five-sided panels in a pentagonal hexecontahedron, middle dome of four stories around a core with a planted wall. Coordinate used only as a check on the site."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.structuremag.org/article/amazon-spheres/",
+      "use": "60 equal pentagons per sphere, each carrying the same steel framing unit made from curved hollow sections."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.archdaily.com/920029/amazon-spheres-nbbj",
+      "use": "Exterior photograph from the northwest, 2018. Triangular panes, white branching steel behind the glass, rings where domes meet, balconies, planting at the base, glass canopy on white posts and a portal at the side dome."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architecturalrecord.com/articles/13227-amazon-spheres-by-nbbj-open-in-seattle",
+      "use": "Search summary only. Middle dome over 90 feet high and 130 feet in diameter, compared with the lidar fit."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS NAIP Plus overhead image, viewed 2026-12-25. The service gave no capture date for this spot. Overhead comparison only. Three overlapping round roofs in a bent line, the largest in the middle, dark glass with no rooftop equipment, clear of both neighboring towers, white canopies to the northwest and open plaza to the southeast. Most of the site is in shadow."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 48 nodes to octree depth 10 within 150 m of 47.6157, -122.3396. 938,363 returns. Noise classes 7 and 18 excluded. Sphere fits use first returns above 41 m elevation, or 44 m for the middle dome.",
+      "use": "Position, angle, dome centers and radii, ground levels, canopy width and height, planting ring and tree positions. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

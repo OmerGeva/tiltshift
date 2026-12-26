@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "seattle-5th-avenue-theatre/fifth-avenue-theatre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The 5th Avenue Theatre, 1308 5th Avenue, Seattle, in the Skinner Building of 1926 (office entrance 1326 5th Avenue). The theatre is inside the office block, so the whole block-long building is one model. Measured from 2021 federal lidar: position, 58.4 degree clockwise turn, 109.1 by 37.0 m at the eaves, lower eaves 21.2 m, high eaves 29.05 m, tile skirts, recessed top storeys, flat roofs at 21.15 and 28.5 m, light well, pitched auditorium roof to 30.95 m, penthouse to 34.85 m, larger rooftop units, marquee top 6.65 m and blade sign top 24.75 m. Heights are above the sidewalk at the theatre doors. The real site is not flat: 5th Avenue falls from about 2 m above that level at University Street to about 4.4 m below it at Union Street, and the alley is up to 4 m higher at its south end. The map is flat, so the ground storey is drawn at one height all round. Bay counts of 6, 6, 14, 6 and 6 on 5th Avenue come from a 1978 photo. Twelve bays on University Street come from a photo, and Union Street is assumed to mirror it. Estimated by eye: window sizes, storey spacing, cornices, consoles, balconies, shop openings, the marquee width and depth (trees hide its ends in the lidar), the entrance recess and colors. The alley face and light well are plain estimates because no usable photo was found. A few scattered returns above 35 m look like overhead cables and are left out. Sign lettering, the numeral on top of the blade sign, posters and the painted entrance artwork are left out. A plain crown keeps the measured sign height. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 52 nodes to octree depth 11 around 47.6090, -122.3340. 776,384 returns in a 260 m square. Noise classes 7 and 18 excluded. Heights relative to the class 2 sidewalk return at the theatre doors, 48.35 m.",
+      "use": "Position, angle, wall extents, eaves, tile roof slopes, flat roofs, light well, penthouse, auditorium roof, rooftop equipment positions, and the marquee and blade sign heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "Overhead photo by USDA NAIP, 0.6 m, captured 2023-10-07. Compared by eye only: red tile edges on the street sides, hipped tile penthouse at the north pavilion, dark light well with fan units beside it, pale pitched auditorium roof, scattered square units, and a narrow alley to the building behind. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/pdfhost/docs/nrhp/text/78002756.PDF",
+      "use": "National Register nomination, 1978. Wilkeson sandstone, three street fronts, recessed upper centre of fourteen bays, lower ends of five storeys, red mission tile and consoles"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/6b980e62-7d95-4656-999c-fbf3d0f71069",
+      "use": "National Register photographs, 1978. Bay counts of the whole 5th Avenue front, balconies, tile skirts and penthouse"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Skinner_Building_03.jpg",
+      "use": "South pavilion in 2007. Six bays, balcony, spandrels, bracketed cornice and the bowed marquee over the recessed doors"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Skinner_Building_06.jpg",
+      "use": "Corner of 5th Avenue and University Street. Twelve bays on the side, belt courses, shop openings and stone color"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:5th_Avenue_Theater,_Seattle_(53826550146).jpg",
+      "use": "Blade sign on arms above the middle of the marquee, its red field, gilt edge and pointed foot"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:5th_Avenue_Theatre_Marquee,_Holiday_2016.jpg",
+      "use": "Marquee and blade sign at night, bulb rows and red glow"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Fifth_Avenue_Theater_02.jpg",
+      "use": "Recessed entrance: red doors and columns, green beams and gilt trim. Artwork not copied"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/5th_Avenue_Theatre",
+      "use": "Name, current use, opening in 1926 and location inside the Skinner Building"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Skinner_Building_(Seattle)",
+      "use": "Addresses of the theatre and office entrances"
+    }
+  ]
+}

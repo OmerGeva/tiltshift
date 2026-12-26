@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-arena/first-united-methodist",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "First United Methodist Church (First Church Seattle), 180 Denny Way at 2nd Avenue North, completed in 2010 and in use. Measured from 2021 federal lidar: the position, wall lines, brick parapets 13.07 m, low 2nd Avenue wing 12.0 m, metal volume 15.1 m, dished roof 16.1 m at the middle and 16.9 m at its edges, main rooftop units and grade. Heights are above the Denny Way sidewalk at the middle of the front, 30.9 m in the survey. Estimated from photos: windows, doors, soffit heights, lobby recess, columns, metal shingle courses, cross, clerestory, banners, planters and planting. The alley windows and part of the rear are the least certain. The real site climbs about 4.9 m from Denny Way to the rear court. The lot is flat, so the court stands on retaining walls and its stair is longer than the real one. The stained glass is shown as plain tinted panes, the banners are blank, and all lettering is left out. The parking and outreach building across the alley is a separate building and is not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 18 point blocks listed by digest in the lot register, clipped to -122.3538,47.6182 to -122.3526,47.6192. 115,677 returns, 21,113 classified ground.",
+      "use": "Position, wall lines, roof levels, parapets, dished roof section, rooftop equipment and grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2025/MapServer/export?bbox=-122.35365,47.61835,-122.35275,47.61905&bboxSR=4326&imageSR=26910&size=1000,1150&format=png&f=image",
+      "use": "King County 2025 color orthophoto by EagleView Technologies. Overhead visual comparison only, with no tracing or pixel measurement. Raised pale center roof between two lower strips, sunken equipment well behind it, brick wings to the west and north, narrow wing on 2nd Avenue, entrance court at the northeast corner and an alley to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.35365,47.61835,-122.35275,47.61905&bboxSR=4326&imageSR=26910&size=1000,1150&format=jpg&f=image",
+      "use": "USGS NAIP Plus overhead, capture date not checked. Coarse second view that shows the same roof blocks and court."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://bassettiarch.com/portfoliodetails/firstunitedmethodist",
+      "use": "Bassetti Architects project page and photos. Brick wings, titanium skin, glazed lobby, front cross, dished timber roof with clerestory, and window rhythm on Denny Way."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.richaven.com/home/projects/institutional/first-united-methodist-church/",
+      "use": "Richaven project page and photos. Three stories, brick and hammered titanium, cross on the south front, entrances on Denny Way and at the upper court, and the 2nd Avenue side."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://firstchurchseattle.org/",
+      "use": "Congregation site. Current name, 180 Denny Way address and current services at the building."
+    }
+  ]
+}

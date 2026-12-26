@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "miami-the-emerald-at-brickell/miami-the-emerald-at-brickell",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Emerald at Brickell, 218 SE 14th Street, Miami, a 27-storey condominium completed in 2006. Measured from the 2024 federal point cloud: position, 220.7 degree rotation, tower, balcony, garage and drum outlines, 3 m floor spacing, garage deck at 23.6 m, main roof at 83.3 m and a crown of 93.1 m above local ground. A few thin returns reach 94.4 m and are left out as rods or antennas. Estimated from photos: glass and wall colors, bay divisions, garage opening widths, the stripe pattern of the curved metal screen, heights inside the entrance, pool depth, hedges and the blank address stone. Lit rooms are invented. The ground outline stays within about a metre of the building; the service way that touches it is the private drop-off, which runs beneath the tower and curved screen. All lettering is omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_319051_0901.laz, created 2024-06-04. NAD83(2011) Florida East and NAVD88, US survey feet. Returns within 36 m of -80.190230, 25.759604 (tower, garage, drum); withheld returns excluded; heights above the median of classified ground",
+      "use": "Position, 220.7 degree rotation, outlines, balcony extents, 3 m floor spacing, roof levels and 93.1 m crown",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319051_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1916,25.7587,-80.1892,25.7609&bboxSR=4326&imageSR=3857&size=1000,1000&format=jpg&f=image",
+      "use": "USGS National Map NAIP Plus overhead, capture date not returned by the service. Visual comparison only. Rectangular pool along the southeast half of the roof, round spa northeast of it, equipment court and clubroom on the northwest half, small lawn at the west corner, curved garage screen on the northwest and a narrow gap to the neighboring garage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=218+SE+14th+St,+Miami,+FL+33131&benchmark=Public_AR_Current&format=json",
+      "use": "US Census geocoder. Confirms that 218 SE 14th Street is on this block. Its street-range point was not used for placement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.miamicondoinvestments.com/?p=9343",
+      "use": "Name, address, 27 storeys, 142 residences, 2006 completion, Fullerton-Diaz Architects, terraces with glass railings. Two exterior photos: garage opening rows, plain southwest end, green umbrellas and roof volumes."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.condoblackbook.com/brickell/emerald-at-brickell",
+      "use": "Exterior photos and unit layout. Folded balconies, tall white fin beside a glass stair, striped curved screen, open drop-off, wrapped upper terraces and white and green palette. No plan geometry used."
+    }
+  ]
+}

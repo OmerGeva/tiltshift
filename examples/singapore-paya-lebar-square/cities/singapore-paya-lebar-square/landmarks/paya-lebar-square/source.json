@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "id": "singapore-paya-lebar-square/paya-lebar-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Paya Lebar Square, 60 Paya Lebar Road, Singapore 409051, completed 2014. Ten office storeys in a U plan above a three-storey retail podium. No surveyed outline or height was available under usable terms, so every dimension is approximate. Wing widths, spacing and orientation (8.3 degrees) are adapted from four machine-inferred Open Buildings v3 polygons that together cover parts of the roof; no single polygon covers the building. Estimates: the inferred roofs are moved 11 m south along the building axis for apparent image lean, so position may be off by about 8 m; the north-east corner missing from the polygons is completed from photographs; the podium outline (about 106 by 95 m), court, canopy and forecourt are estimated. Heights are estimated: podium 17 m, 4.1 m per office storey, parapet 61.4 m and plant about 64.7 m. The resulting 470 m tower perimeter times 41 m agrees with the facade contractor's 19,300 square metres of curtain wall. Facade bands, fins, lit rooms, roof plant, planting and canopy are original approximations. Signs are blank panels. The live map runs a service lane into the covered vehicle entry under the north podium overhang; photographs show that opening, so the lot check's road notice there is expected. Overhead review: OneMap satellite tiles returned 403 and no open high-resolution orthophoto was found. A 10 m Sentinel-2 mosaic was inspected but is too coarse to show roof details, so the rooftop layout is estimated from street-level photographs. The Wikidata position (Q140466757) was rejected because it cites Google Maps.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V9R+MXJX, confidence 0.8908",
+      "use": "North office wing. Approximate orientation, 26 m width and west end, shifted for apparent roof lean.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V9V+H5MM, confidence 0.8673",
+      "use": "East office spine. Approximate width near 18 m and east side.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V9V+F4C2, confidence 0.8765",
+      "use": "South office wing. Approximate 25.5 m width, west end and gap to the north wing.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V9V+94J8, confidence 0.8510",
+      "use": "Band south of the south wing. Used only to judge how far the roofs lean north of the base.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://seikowall.com/our-work/paya-lebar-square-at-60-paya-lebar-road/",
+      "use": "Facade contractor's page. Address, 2014 completion, DP Architects, curtain wall, sunshade, fin and trellis quantities. Three photographs viewed for the U plan, ten office bands, vertical joints, brown fin screen, court canopy and roof plant."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.99.co/singapore/commercial/paya-lebar-square",
+      "use": "Name, address and office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sg.news.yahoo.com/office-units-paya-lebar-square-072524491.html",
+      "use": "Ten-storey office block above a three-storey retail podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.onemap.gov.sg/maps/tiles/Default/18/206724/130111.png",
+      "use": "Singapore Land Authority OneMap. Building identity and neighbours only: south of the Lifelong Learning Institute, north of Paya Lebar station, west of Eunos Road 8. No coordinates or outlines taken."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&srs=EPSG:4326&bbox=103.8908,1.3170,103.8946,1.3208&width=800&height=800&format=image/jpeg",
+      "use": "EOX Sentinel-2 cloudless mosaic, overhead, capture date not stated. A large grey roof group is visible north of the pale station roof. Wings and equipment cannot be resolved."
+    }
+  ]
+}

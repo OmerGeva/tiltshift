@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/ey-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "EY Plaza (formerly Ernst & Young Plaza, first Citicorp Center), 725 South Figueroa Street, completed 1985. Measured from USGS lidar flown October and November 2023: centre, angle, a 60.0 by 38.3 m plan with corner cuts of about 1.35 m, main roof deck 162.95 m, parapet 164.0 m, raised centre 168.8 m and its end walls 169.8 m above the 7th Street grade, plus the roof plant recess and three small wing units. The deck agrees with the published 163 m roof height. Counted from a photograph: twelve by seven window bays between glazed corners and 39 office window rows above a tall lobby. Estimated: the 3.93 m floor pitch, pier and band widths, window recess, lobby openings, colours, cooling fan layout, landing area markings and all night lighting. The Figueroa Street sidewalk is about 4.7 m below the 7th Street grade; the lot is drawn flat at the 7th Street level. All lettering, logos and the landing area number are omitted. The sign position is a blank panel. The FIGat7th mall, plaza and 777 Tower are separate and are not modelled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23, EPT nodes to depth 12 within 130 m of -118.2611, 34.0492. Flown 2023-10-22 to 2023-11-22. Classes 7 and 18 excluded, tower roof returns 246 to 262 m",
+      "use": "Position, angle, wall planes, corner cuts, roof deck, parapet, raised centre, roof plant recess and street grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2624,34.0481,-118.2598,34.0503&bboxSR=4326&imageSR=3857&size=1400,1430&format=png&f=image",
+      "use": "USGS The National Map orthoimagery, public domain, capture date not returned by the service. Viewed 2026-12-25. Visual comparison only: two pale lower wings, darker sloping flanks, raised centre with a square and circle landing mark, and a recessed fan bank on the side away from 7th Street. The tower stands clear of the round mall court and 777 Tower. Upper floors lean in the image, so no position was taken from it."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:ErnstYoungBuildingLosAngeles.jpg",
+      "use": "2008 street photograph from 7th and Figueroa. Bay and floor counts, pink-beige stone, dark glass, glazed cut corners, double-width top windows and entrances, sloping shoulders of the raised centre."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:7th%2BFig.jpg",
+      "use": "Upward photograph from the mall court. Confirms the same window grid and raised centre on the south-west side and the separation from 777 Tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/EY_Plaza",
+      "use": "Current and former names, address, 1985 completion, 41 floors, 163 m roof height and Skidmore, Owings & Merrill as architect."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/171/",
+      "use": "Pacific Coast Architecture Database. Address, 1982 to 1985 construction, 41 or 42 floors and architect."
+    }
+  ]
+}

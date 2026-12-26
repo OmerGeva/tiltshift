@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "san-francisco/555-pine-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "555 Pine Street, the 17-storey telephone switching tower (lots 0270039 and 0270040) opposite St. Mary's Square. Measured from DataSF and USGS records: position, 8.8 degree orientation, 59.4 x 24.7 m tower, lower 34 x 5.6 m south wing, main roof 116.45 m, parapet about 117.2 m, sunken roof court 113.45 m, wing roof 109.7 m, window strips every 5.48 m, 3.28 m fin module with eighteen Pine Street bays, entrance hood, two cooling units, three rooftop dishes, rack, mast, davit, service yard deck and the Pine Street slope. Heights in the recipe subtract the map's 23.92 m ground level at the anchor. Judged by eye from photos: pale blank tiled end walls, dark granite panels, black fins and shallow glazing. Estimated: 1.2 m glass height, fin width and depth, south facade materials, dish shape, condenser pipes, small roof units, yard shutter and markings, doors, colours and the few lit rooms. The equipment at the east edge of the yard stands beside 430 Bush Street and is simplified. A ramp pit and parked trucks in the yard are left out. Logos and lettering are omitted, leaving a blank entrance hood. The overview keeps the outline, every fin, window strip, lit room and the main rooftop equipment.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001278, SF0270039. Filtered row 1277 (zero-based). Pack san-francisco/3/1_3/140",
+      "use": "Location, orientation, yard outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, centred on -122.4050393, 37.7913519, local window 150 x 150 m",
+      "use": "Tower and wing outlines, roof levels, parapets, 5.47 m floor bands, 3.28 m fin module, entrance, rooftop equipment, yard and street slope.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey 4-band orthomosaic, 0.25 m, captured 5-8 February 2025, CC0 (https://www.fisheries.noaa.gov/inport/item/75476). Confirms the tower still stands. Checked the pale roof, sunken court, two dark cooling units, dishes, south slot and davit, lower south wing, blank west wall and walled yard. The image leans west, so no pixels were measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13626141.6,4549917.6,-13625991.6,4550067.6&bboxSR=3857&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "Second overhead photo, USDA NAIP via USGS, capture date not read. Checked roof court shape, cooling units, tan pipework beside them, the step in the northeast corner and the adjoining Bush Street roofs. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits for 555 Pine Street: 17 storeys, office and telephone exchange use, terra-cotta facing repair in 2024, cooling towers and rooftop antennas. Permits up to July 2025 show an existing building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel records: active lots 0270039 and 0270040, the latter addressed 555 Pine Street, at this point."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://structurae.net/en/structures/att-switch-building",
+      "use": "Search listing only, page not opened: AT&T Switch Building, Pine Street, 16 floors above ground and 88 m, at this position."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Pine_Street,_looking_West_by_Kearny_Street,_San_Francisco_(June_2006).jpg",
+      "use": "Blank tiled east wall, dark panels, black fins, one shallow window strip per floor and the concrete entrance hood in the second bay. Fins counted by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:480_Grant_Avenue_at_Pine_Street.jpg",
+      "use": "Blank west wall in pale rectangular tile, seen in 2017."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco,_California_-_USA_(8385022838).jpg",
+      "use": "Entrance at street level in 2012: recessed dark doorway, concrete hood, single downlight and fins reaching the sidewalk."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco,_California_-_USA_(8385014732).jpg",
+      "use": "Dark stone panels and fins stepping up Pine Street, with the lowest window strip above."
+    }
+  ]
+}

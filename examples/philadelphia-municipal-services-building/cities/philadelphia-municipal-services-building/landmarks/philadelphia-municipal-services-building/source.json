@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "philadelphia-municipal-services-building/philadelphia-municipal-services-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Municipal Services Building, 1401 John F. Kennedy Boulevard, Philadelphia, by Vincent G. Kling and Associates. Measured from 2015 USGS lidar: center, rotation of 9.2 degrees clockwise, a cross about 50.0 m across each way with 28.7 m wide arms, parapet 80.2 m and gravel deck 78.9 m above the plaza, the north equipment court, three south shafts, and equipment reaching 83.0 m. Estimated by eye: window sizes, frame depth, the panel relief, lobby outline, soffit height, column size, steps, colors, roof steelwork and lighting. Storey height follows the stated floor levels. The bays repeat 16 to each arm front and five beside a pier on each wing, or 104 on each of 16 floors. The plaza is flat at the podium level, though the streets to the north and west lie about 3 m lower. The plaza, its statue, the separate transit pavilion to the north and all sign lettering are left out. Overhead photographs from 2024 and 2025 show the same roof layout. A low lattice frame on the south arm, seen in 2025 but absent from the lidar, is omitted. The model has no artwork.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, all 69 octree nodes meeting WGS84 box -75.1659,39.9529,-75.1633,39.9549. 563,144 returns, classes 1, 2 and 7. Plaza grade from class 2 within 33 m of the tower center, roof from returns above 60 m.",
+      "use": "Position, rotation, roof envelope, plaza grade, parapet, roof deck, open shafts and equipment heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2025/MapServer/export?bbox=-75.16495,39.9537,-75.1638,39.95458&bboxSR=4326&imageSR=2272&size=1100,1100&format=jpg&f=image",
+      "use": "City of Philadelphia 2025 aerial photography served by PASDA, exact capture day not stated. Visual comparison only. Cross-shaped roof, open equipment court with steel framing at the north end, three dark shafts in a row at the south, gravel field, three fan units, southeast antenna frame, corner masts. The surrounding plaza was under reconstruction. A separate transit pavilion stands north of the tower. The model seen straight down matches this layout. A low lattice frame on the south arm is not modeled."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2024/MapServer/export?bbox=-75.1662,39.9527,-75.1632,39.955&bboxSR=4326&imageSR=2272&size=1100,1100&format=jpg&f=image",
+      "use": "City of Philadelphia 2024 aerial photography served by PASDA. Visual comparison only. The same roof layout a year earlier, confirming no change to the tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.phila.gov/media/20241004093606/1401-JFK-Blvd-submission-1.pdf",
+      "use": "City of Philadelphia Art Commission submission, October 2024. Name, address, 1964 date, 16 office storeys, cross plan, granite-faced precast panels, stated floor levels and the count of window bays. Facts only. No drawing was traced or scaled."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architectmagazine.com/project-gallery/philadelphias-municipal-services-building-6449/",
+      "use": "Architect Magazine. More than 1,600 identical stone-framed windows, small glass lobby, floors cantilevered in four directions, gray granite."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/municipal-services-building/12505",
+      "use": "Council on Tall Buildings and Urban Habitat. Height of 80.8 m, compared with the lidar parapet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.phillyvoice.com/thomas-paine-plaza-redesign-center-city-renderings-municipal-services-building/",
+      "use": "PhillyVoice, 2023. The 16-storey tower stays in place while Thomas Paine Plaza is rebuilt around it."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/PA_17County_D24/PA_17Co_5_D24/LAZ/USGS_LPC_PA_17County_D24_18SVK485422.laz",
+      "use": "USGS 2024 lidar sheet, public domain. Currency check only, no dimension taken from it. Roof deck within 0.1 m and roof edges within 0.4 m of the 2015 fit. About 40 isolated returns above the equipment were treated as noise."
+    }
+  ]
+}

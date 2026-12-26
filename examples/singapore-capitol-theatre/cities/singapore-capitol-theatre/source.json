@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-capitol-theatre",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at the Capitol Theatre, 17 Stamford Road. Position from Wikidata, block bearing from two neighbouring footprints. Surroundings are supplied at runtime.",
+  "datasets": {
+    "capitol-theatre-position": {
+      "name": "Wikidata contributors, Capitol Theatre (Q36158363)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q36158363.json?revision=2485064316",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 position from P625 only.",
+      "sha256": {
+        "Q36158363.json": "c1e235a113d1a85f3b149ce5cb4526ecea23771b004f8f1c70bbcc12a983946d"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Bearing of the city block from individually matched neighbours over 0.85 confidence. No outline for the theatre itself."
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "singapore-suntec-singapore-convention-centre/convention-centre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Suntec Singapore Convention & Exhibition Centre, 1 Raffles Boulevard, Singapore 039593. One building only: the office towers, the circular ramp, the square block to the north-east and the footbridges are left to the map. Position, the 30 degree bearing and an overall roof extent of about 147 by 175 m come from one machine-inferred Open Buildings footprint, so the placement is approximate and not surveyed. The 173 by 144 m lattice plan is an estimate: the published 173 by 72 m space frame, 7.2 m deep, was taken as one of two spans, which fits that footprint and the 12 by 10 half-bay roof seen from above. All heights are estimates. They combine the published 7.2 m frame depth with rough height-to-width proportions read from two public street photos: soffit 10.5 m, eave valleys 33.6 m, eave peaks 40.8 m and mast tips about 48.5 m. No published building height was found. Facade bay divisions, fins, glazing, lobby set-back, tents and lighting are original approximations. The corner screen, sign panel and roundels are blank. The replacement mask and plaza extend about 5 to 6 m past the walls to the south-east and north-east, an allowance for the footprint's position error and the roof overhang. The lot check reports service roads because covered drop-off lanes run beneath the overhanging upper floors, as public photos show. The model draws no road.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH57VV4+9VW7, confidence 0.8879",
+      "use": "Centre, 30 degree plan bearing and approximate 147 by 175 m roof extent. Machine inferred, not an exact survey.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Street_Circuit,_May_8,_2018_SkySat.jpg",
+      "use": "Overhead satellite photo, Planet Labs SkySat, 8 May 2018 (CC BY-SA 4.0). Visual comparison only: a white roof of 6 by 5 bays with a diagonal ridge pattern, tent sheets along all four edges, cut corners, and separate square and circular buildings to the north-east. Rough proportions were compared with the footprint to confirm which building it is and that it holds 6 by 5 bays. Nothing was traced and no coordinates were taken from it."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_Suntec-Singapore-01.jpg",
+      "use": "West corner, 2015. Zigzag eave, open tube masts with tensioned sheets, white piers, lattice and glass fronts, pale fins, corner screen and open ground floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Suntec_Singapore_International_Convention_and_Exhibition_Centre_2022_October_23.jpg",
+      "use": "West corner, October 2022. Confirms the building and roof are present in the same form."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Roof_of_Suntec_Singapore_International_Convention_and_Exhibition_Centre_-_20110810.jpg",
+      "use": "Oblique roof view, 2011. Pyramid tiles, exposed ridge tubes, folded eave strip and dark glazing between piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Nicoll_Highway_and_Suntec_Convention_Center.jpg",
+      "use": "North corner, 2016. Lattice cladding, roundel position (modeled blank) and repeated bays along Nicoll Highway."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.dpa.com.sg/?p=755",
+      "use": "Published description read in search results: a tubular pyramidal space frame of 173 by 72 m, 7.2 m deep."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://suntecsingapore.com/visit",
+      "use": "Current name and address, 1 Raffles Boulevard, Suntec City, Singapore 039593."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Q20983933",
+      "use": "Identity check only. Its unreferenced position falls inside the chosen footprint and was not used for placement."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/533-sutter-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "527-533 Sutter Street, parcel 0296013D, a two-storey shop and theatre building with a basement, built in 1921 according to the Assessor. Measured: DataSF outline, orientation and mask. USGS laser returns give street level (33.5 m), roof deck (10.1 m above the street), cornice ledge (10.0 m), parapet (11.1 to 11.2 m), stair house (13.4 and 14.0 m), lean-to roof (10.9 to 12.1 m), rooftop units and curbs, balcony rail (6.7 m), ladder top (12.1 m), the depth of the entrance sign and the rear yard (3.6 m below the street). The rear wall sits at the laser wall line, 1 m beyond the DataSF outline. Awning height, projection and total length follow a 2011 permit. Estimated by eye: window positions and sizes, shopfront divisions, mouldings, colours, small vents and the size of the blank projecting signs. The rear windows are invented because no photo of that wall was found. Room and shop lighting is illustrative. All sign lettering, awning stripes and logos are left out. A blue cover seen on the roof in 2022 is omitted as temporary. Sources count the storeys differently: permits say two, the Assessor says three, which may include the basement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0007459, filtered row 7458 (zero-based, sf16_bldgid order), pack san-francisco/3/1_2/40",
+      "use": "Location, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through octree depth 11, returns within 48 m of -122.4090965, 37.7889097",
+      "use": "Street level, roof, ledge and parapet heights, rear wall line, stair house, lean-to, rooftop units, fire balcony, ladder top and entrance sign depth.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "terms": "reference-only",
+      "use": "Overhead photo. NOAA 0.25 m orthophoto mosaic, captured 5-8 February 2025, CC0. Tan roof, stair house on the west side, lean-to on the east side, row of condensers, pale square units near the rear, low curbs and the brick wall of the taller eastern neighbour."
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "terms": "reference-only",
+      "use": "Terms and record of the NOAA overhead imagery, CC0-1.0."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Sutter_Street_(San_Francisco)_July_2022.jpg",
+      "terms": "reference-only",
+      "use": "Street photo, July 2022. White two-storey front, five upper openings, iron balcony and hooked ladder, cornice with a plain parapet behind, two green awnings, theatre entrance at the west end and projecting signs."
+    },
+    {
+      "kind": "reference",
+      "url": "https://commons.wikimedia.org/wiki/File:Sir_Francis_Drake_Hotel_from_Hotel_Cartwright_(Sutter_Street)_July_2022.JPG",
+      "terms": "reference-only",
+      "use": "Photo from across the street, July 2022. Tan roof, brown sloping lean-to, three condensers, long low curb, dark flashing, vents and the smooth parapet above the cornice."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "terms": "reference-only",
+      "use": "Parcel 0296013D is active at 527 to 533 Sutter Street."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "terms": "reference-only",
+      "use": "Assessor roll 2025. Built in 1921, commercial retail, three storeys, 14,778 square feet."
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "terms": "reference-only",
+      "use": "Permits for block 0296 lot 013D. Two existing storeys, a shop at 527, a theatre and a restaurant at 533, awnings 4 feet high, 2 feet deep and 23 feet long (2011), and tenant work through 2025. No demolition permit found."
+    }
+  ]
+}

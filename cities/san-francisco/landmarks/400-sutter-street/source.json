@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/400-sutter-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "400 Sutter Street, also 415 Stockton Street, parcel 0285-005. City records give a 1907 four-storey masonry commercial building, in use, with permits to March 2026 and no demolition. Measured: DataSF outline about 19.9 by 28.2 m. USGS laser returns, relative to about 27.6 m street grade, give the roof at 15.9 m, a cornice edge at 16.4 m reaching about 0.9 m past the Sutter and Stockton walls, a belt course topping out at 5.5 m, two north penthouses to 18.6 and 20.6 m, a long duct, make-up air unit, condensers, low ducts, a guard rail line, three antenna frames to 18.85 m and a projecting blade on Stockton from 6.9 to 10.9 m. Observed in one undated oblique street photograph and published floor plans: white walls, paired windows alternating with single ones on Stockton, five paired bays on Sutter, shallow pilasters with capitals and bases, plain mouldings. Estimated: window sizes, exact bay spacing, floor levels, the whole ground floor of the Sutter side, doors, north and west walls, colors and night lighting. The storefront may have changed since the photograph. Sign panels are blank.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0006006, filtered row 6005, pack san-francisco/3/1_2/132",
+      "use": "Outline, placement, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 40 m around -122.4072315, 37.7896265",
+      "use": "Street grade, roof, cornice and belt course heights and projections, rooftop unit and antenna positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0285005 contains the point. Current address 415 Stockton."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Active addresses on parcel 0285005: 400 Sutter Street and 415 Stockton."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Parcel 0285005: built 1907, four storeys, commercial retail, 21,669 square feet."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Block 0285 lot 005 permits through March 2026: four storeys, pharmacy shopfront, rooftop antennas and make-up air unit. No demolition."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Tunnel_-_panoramio_(18).jpg",
+      "use": "Street photo looking north to the Stockton tunnel. Northern part of the Stockton front: white walls, deep cornice, belt course, pilasters, paired and single windows, recessed door bay and a blade sign."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.cushmanwakefield.com/en/united-states/properties/for-lease/office/ca/san-francisco/400-406-sutter-street/s47821780s122008613-l",
+      "use": "Third and fourth floor plans viewed for bay counts and window order only. Nothing measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo by USDA NAIP through USGS The National Map, viewed at the site, tile m_3712213_se_10_060_20220518, captured 2022-05-18. Observed: pale roof with a lighter cornice margin on the two streets, penthouses along the north edge, rooftop units in the middle and angled antenna frames to the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo. NOAA NGS 0.25 m orthomosaic, captured 5-8 February 2025. Building standing, in shadow. Same penthouses, central air unit, ducts and flat margin. Taller neighbors to the west and north."
+    }
+  ]
+}

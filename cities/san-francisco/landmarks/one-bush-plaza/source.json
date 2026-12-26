@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "san-francisco/one-bush-plaza",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "One Bush Plaza, the former Crown Zellerbach Building, 1 Bush Street, completed 1959. Original stylized reconstruction. Measured: DataSF outline of the 61.1 x 21.2 m office slab, 16.8 m wide link and 22.1 x 8.9 m service tower, rotated 8.96 degrees. USGS lidar gives, above local ground at 5.2 m NAVD88, a main roof at 87.65 m, parapet at 88.5 m, service roof at 92.5 m and service parapet at 94.0 m, plus 4.16 m floors, sill levels, the fans and raised service roof bays. The published 94 m height agrees. Estimated: soffit height from the lowest lidar facade ledges, 1.67 m mullion module, stone pier size and spacing, lobby and deck extent, louver extent, carriage and vent details, colors and lit rooms. The round pavilion at 532 Market Street, the plaza garden, fountain, street walls and neighbors stay outside this model and its mask. Signs, logos and lobby artwork are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001618, mblr SF0290011. Filtered row 1617, pack san-francisco/3/2_3/41",
+      "use": "Placement, orientation, outlines of the slab, link and service tower, survey heights and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 11, 75 m half-width square around -122.4000151, 37.7909965",
+      "use": "Roof, parapet, service tower and rooftop equipment heights, facade ledge spacing, deck and plaza levels.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey 4-band orthomosaic, 0.25 m, captured 5-8 February 2025. Checked the white rounded roof deck inside a grey perimeter walk, three round fans toward the Battery Street end, small boxes at the Sansome Street end, the window washing carriage above the link, the separate white service tower roof and the detached round pavilion to the south. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Current address record. Parcel 0290011 is 1 Bush Street. The round pavilion on parcel 0290012 is 532 Market Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 assessor roll for parcel 0290011. Office building, built 1959, 19 stories."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.som.com/projects/crown-zellerbach-headquarters/",
+      "use": "Attached service tower, column-free floors, 63 ft truss span, 11 ft end overhangs, 19 stories and 309 ft height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_Bush_Plaza",
+      "use": "Identity, completion year, 94 m height and the Bush Street frontage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tclf.org/landscapes/one-bush-plaza",
+      "use": "Green-tinted glass, aluminum and green granite piers. Travertine deck, bridge and sunken plaza."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://untappedcities.com/2011/12/09/architecture-spotlight-one-bush-plaza-a-place-of-international-style/",
+      "use": "Dark one-inch tile on the windowless service tower and the three-sided glass lobby between the piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_Bush_Plaza.jpg",
+      "use": "Counted 17 glazed floors and 12 full bays on the Sansome Street end. Checked dark top panels, brown louvers, fins, corner bays and pier appearance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:OneBushPlaza.JPG",
+      "use": "Pier rows, pale soffit and the glass lobby placement. Lobby artwork omitted."
+    }
+  ]
+}

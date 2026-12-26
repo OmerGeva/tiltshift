@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-nitro-south/amazon-nitro-south",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of Amazon Nitro South, Tower 2 of Block 21 at 2200 7th Avenue, on Blanchard Street between 7th and 8th Avenues. City permits show the shell occupied and the Mary's Place shelter on levels P1 to 8 completed on 2020-01-02. Some directories give the whole block as 2250 7th Avenue, which the permits assign to Nitro North (Tower 1). Measured from USGS lidar, NAVD88 metres: a trapezoid turned 49.1 degrees, 59.2 m along Blanchard, 38.1 m along 8th, 49.2 m on the courtyard side and 39.4 m on the slanted plaza side; parapet 63.25; terrace deck 62.4 to 62.9; ninth-level roof 67.25; penthouse 71.4; plaza-side ledge 50.0; corner shopfront 37.8; canopies 35.9. Heights use 28.5 as mean grade, giving a 42.9 m top that agrees with the published 42.9 m. The real ground falls about 5.5 m from the plaza at 31.5 to 8th Avenue at 26. The lot is flat, so ground-floor height is averaged. Estimated by eye from photos: six 4.2 m storeys in the glass volume, soffit height, bay widths, fin sizes and their scattered pattern, pier spacing, shopfront recess, the 26 m length of the fritted band, planting beds, louvers, colours and lit rooms. The bridge to Nitro North is left out so that the two buildings stay separate. The band it joins is kept. The art soffit under Nitro North, signs, shop graphics and logos are left out. Nitro North, the plaza and the streets are not modelled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 46 nodes to depth 10 within 130 m of -122.33992, 47.61697. 21,447 returns between 61.5 and 72.5 m NAVD88 on this roof. Noise classes 7 and 18 excluded",
+      "use": "Position, angle, footprint, roof tiers, podium ledge, canopies and heights above local grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "terms": "reference-only",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07 at 0.6 m. Checked the slanted plaza side, planted upper roofs, L-shaped penthouse, dark beds on the south terrace, pale strip along Blanchard and the bridge at the west corner. Much of the roof is in tower shadow. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "url": "https://data.seattle.gov/resource/76t5-zqzr.json?permitnum=6640484-CN",
+      "terms": "reference-only",
+      "use": "City of Seattle building permits, public domain. Address 2200 7th Ave, Tower 2, shelter on P1 to level 8, completed 2020-01-02. Records 6459663-PH, 6691478-BK and 7013110-CN separate Tower 2 from Tower 1"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.skyscrapercenter.com/building/nitro-south-marys-place/46197",
+      "terms": "reference-only",
+      "use": "Name, 42.9 m height and nine floors, as quoted in search results. The page itself refused access"
+    },
+    {
+      "kind": "reference",
+      "url": "https://archinect.com/firms/project/150015079/nitro/150406832",
+      "terms": "reference-only",
+      "use": "Graphite Design Group project page. Photos checked for the fritted band with amber fins, white and blue fin sides, storey count, stone piers, recessed shopfront, corner canopy and penthouse"
+    },
+    {
+      "kind": "reference",
+      "url": "https://senecagroup.com/portfolio/nitro-north-and-south",
+      "terms": "reference-only",
+      "use": "Completed 2020, two linked buildings with a skybridge"
+    },
+    {
+      "kind": "reference",
+      "url": "https://www.constructionspecifier.com/?p=209885",
+      "terms": "reference-only",
+      "use": "Graphite-gray unitized curtain wall, varied blue tones and amber glass fins, as quoted in search results"
+    },
+    {
+      "kind": "reference",
+      "url": "https://graphitedesigngroup.com/projects/page/amazon-b21",
+      "terms": "reference-only",
+      "use": "Architect's account of the patterned curtain wall and aerial link"
+    }
+  ]
+}

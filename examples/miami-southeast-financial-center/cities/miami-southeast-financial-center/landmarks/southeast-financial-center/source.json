@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "miami-southeast-financial-center/southeast-financial-center",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Southeast Financial Center, 200 South Biscayne Boulevard, completed 1984. The office tower only. The separate 15-story parking annex, the footbridge to it and the shared plaza are left to the map. Measured from 2023 USGS returns: center, 1.9 degree turn, 41.32 by 64.37 m envelope, 9 by 14 grid of 4.6 m bays, stepped northeast wall, 34 terraces in six levels from 180.25 to 220.7 m, roof deck at 229.72 m, plant deck at 232.70 m, antenna tops near 236.3 m, the V-shaped west recess and the 1.2 m east terrace. Heights are above the plaza, which is about 1.2 m above Biscayne Boulevard. The published roof height is 764 to 765 ft (233 m). Estimated by eye: 4.045 m floors (half of each measured 8.09 m terrace step), base openings, black canopy, granite and glass colors, joints, skylight panels, terrace copings, antenna frame, dishes, roof masts and lighting. The 9 ft square windows follow a published figure. The plaza space-frame canopy was removed in 2019-2021 and is omitted. No lettering or logos. The overview is about 300 triangles above the 4,000 target to keep every bay, terrace and lit room in place when the detail level changes. The site also lies inside the south edge of the published miami-arena pack, which draws a generic lidar block here.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.1880,25.7717,-80.1873,25.77245&bboxSR=4326&imageSR=3857&size=930,1106&format=jpg&f=image",
+      "use": "Miami-Dade County overhead orthophoto. The service describes itself as 2026 imagery. Visual comparison only. Stepped northeast corner, square glazed terraces climbing from the southeast, raised plant deck with antenna frame and dishes, two louvred wells beside the west recess, open plaza without its former canopy, separate annex to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Southeast_Financial_Center",
+      "use": "Current and former names, address, completion in 1984, 55 floors, 764 to 765 ft height, setbacks from the 43rd floor, 9 ft square windows and removal of the plaza canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Southeast_Financial_Center,_June_2016.jpg",
+      "use": "View from the northeast. Sawtooth plan, terraces, pale granite grid and four-pane windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wachovia_Financial_Center_from_the_south.jpg",
+      "use": "View from the southwest. Blank granite recess on the west face and dark joints between bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Wachovia_tower_closeup_front.jpg",
+      "use": "Window bars, granite surrounds and dark joints."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://arquitectonicageo.com/project/se-financial-center-plaza/",
+      "use": "Current plaza, tall second-level windows, storefronts and sloping black canopies."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://mcnarybergeron.com/portfolio/southeast-financial-center-roof-demolition/",
+      "use": "Removal of the space-frame roof between the tower and annex."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.foley.com/news/2026/07/foley-announces-miami-office-move-to-southeast-financial-center/",
+      "use": "Building in use under its current name in July 2026."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz. EPSG 6438 and NAVD88. 742,868 returns within 130 m of 80.18764 W, 25.7718 N, noise and class 18 excluded. Heights from the median class 2 return between 60 m west and 25 m east, 5 to 85 m north of that point.",
+      "use": "Position, angle, wall planes, bay grid, terrace levels, roof deck and penthouse heights from the federal point cloud. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "san-francisco/491-post-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "491 Post Street at Mason, the former First Congregational Church (1913-1915, Reid and Reid), city Landmark 177, now used by the Academy of Art University. Measured from the DataSF outline and USGS lidar, above the Post Street sidewalk near 28.1 m: plan and stepped front, street alignment, Mason Street arcade recess and column positions, portico back wall, cornice ledge 14.05 m, parapet 16.75 m, roof edge 15.2 m, roof slopes, ridge monitor 21.95 m, two roof vents and the fall of Mason Street to about -1.7 m. Judged by eye from photos: column order, arches, windows, side doors, pediments, moldings, dentils, parapet pedestals, steps and colors. Estimated: heights within the wall, window sizes, portico column spacing (partly supported by lidar), Mason Street lower windows and panels, monitor louvers, roof tone break and night lighting. The south roof slope is about 1 m short of the survey edge to clear the corner taken by the hotel at 430 Mason. Plain party walls are assumed to the east and south. The two freestanding statues, carved garlands and all lettering are left out. The frieze tablet, notice cabinets and banner are blank. A few thin lidar returns above the roof near 19-38 m were not identified and are not modeled. Street trees come from the city map. No photo was traced, measured or used as a texture.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 1905, sf16_bldgid 201006.0001906, mblr SF0307009, pack san-francisco/3/1_2/24",
+      "use": "Location, street alignment, outline, corner notch and replacement mask",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, 42 m half-width around -122.4097109, 37.7878499",
+      "use": "Wall planes, arcade recess, column positions, cornice, parapet, roof slopes, ridge monitor and street grades",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/SanFranciscoCA_RGBN_2025_m10318_EPSG-6339.vrt",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthomosaic, 25 cm, captured 5-8 February 2025. Checked the pale lower hipped roof, darker upper slopes, reddish ridge monitor, white parapet stepping forward on Post Street, low infill to the east and the hotel wall to the south. Compared by eye only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Publisher record for the NOAA overhead photo. Capture dates and access constraints."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:First_Congregational_Church,_San_Francisco_Landmark_177.jpg",
+      "use": "Corner view of the Post Street front. Columns, arches, side doors, cornice, dentils, parapet pedestals, roof vent, banner and stone color. No tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/sf177.asp",
+      "use": "Landmark 177, Reid and Reid, Academy of Art University use seen in 2023. Straight view of the Post Street front, used by eye for bay rhythm and proportions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfplanning.s3.amazonaws.com/sfmea/2008.0586E_Volume%202%20Final%20AAU%20ESTM.pdf",
+      "use": "City Planning memo of May 4, 2016, section 4.2.17. Address, 1913-1915 construction, materials, five deeply recessed Mason Street arches between attached columns, end windows and the south door. Photographs 108 and 109 viewed by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Mason_Street_(San_Francisco)_July_2022.jpg",
+      "use": "Mason Street pedestals, column bases, cornice and street trees in July 2022. No tracing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0307009 is active at 491 Post Street. Address check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits at 491 Post Street through December 23, 2026. The building stands. The latest filing proposes removing the two added statues."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025. Built 1913, two stories."
+    }
+  ]
+}

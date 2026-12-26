@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/tcw-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "TCW Tower, 865 South Figueroa Street, completed 1990. Measured from USGS lidar: position, 37.86 degree rotation, a 64.8 by 35.9 m stepped footprint, one-metre setbacks and their tops (long faces 121.3, 129.1, 137.0, 146.4 m, short faces 125.1, 133.0, 140.9 m), 152.7 m eaves, 157.0 m ridge, and the rooftop block at 157.6 m above local grade. This agrees with the published 157.6 m. Estimated from photos: window widths, 3.94 m floor spacing fitted to the setbacks, colours and occupied rooms. The lobby glazing, entrances, canopy and landing circle are illustrative. The low rooms on the southwest side have a surveyed 4.5 m height and simplified fronts. The adjoining Original Pantry building, garage, small west plaza pavilion and trees are left out. No lettering or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, all octree nodes, EPSG 3857 horizontal. 260 m square centred on -118.263056, 34.04667, withheld returns excluded. Tower roof isolated from class 2 returns above 150 m over grade, tiers from returns above 100 m, median grade 78.2 m.",
+      "use": "Position, 37.86 degree rotation, stepped footprint, every setback height, gabled roof profile, rooftop block and grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-118.26345,34.04625,-118.26235,34.04725&bboxSR=4326&imageSR=3857&size=700,770&format=jpg&f=image",
+      "use": "USGS The National Map imagery, viewed 2026-12-25, capture date not stated. Visual comparison only. Long roof runs northwest to southeast, mauve-brown planes either side of a pale tan central block, low restaurant building close by on the south, garage to the west. Image is soft and the tower leans."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.acmartin.com/portfolio/865-south-figueroa-tower",
+      "use": "AC Martin. Former Manulife Tower name, polished red granite, reflective bronze glazing, 27-foot lobby and separate garage."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://downtownla.com/building/865-south-figueroa-former-tcw-tower",
+      "use": "DowntownLA. Address, 37 stories, completion in 1990 and current listing as the former TCW Tower."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/TCW_Tower",
+      "use": "Published height of 157.58 m, common name, and position beside the Original Pantry Cafe."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:TWCbuilding.jpg",
+      "use": "Facade seen from a distance. Three wide windows and single flanking windows, folded steps, blank top band, gabled end and rounded rooftop block. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:TCW_Tower.jpg",
+      "use": "Oblique street view. Alternating stone and glass on the short returns and granite colour. Viewed only."
+    }
+  ]
+}

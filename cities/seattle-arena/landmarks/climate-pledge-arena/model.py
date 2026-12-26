@@ -4,7 +4,7 @@ Local z = 0 is the plaza at 37.5 m in the USGS 2021 survey. The roof is four
 hyperbolic paraboloids between four level-plan ridges. Every ruling is straight,
 so the seams below follow the same measured surface.
 """
-from art import along, glass, lit, metal, washed, window
+from art import along, glass, lit, metal, window
 
 PLACE = dict(name="Climate Pledge Arena", at=[-122.35397871, 47.62209984],
              angle=-.3, group="attraction", replace=[],
@@ -18,7 +18,7 @@ WALL = 51.0          # glass line under the eave, estimated
 FASCIA = .85
 
 WHITE = "e6e6e0"
-SOFFIT = washed("dcdcd4")
+SOFFIT = "dcdcd4"
 CONCRETE = "e4e2da"
 TILE = metal("aaa9a1")
 SPINE = metal("4f7c7c")

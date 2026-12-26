@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "philadelphia-one-south-broad/one-south-broad",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "One South Broad, the former Lincoln-Liberty and PNB Building, 1 South Broad Street. The 2015 federal survey, taken after the 2014 removal of the roof letters, gives a 30.9 by 60.7 m outline, a street angle of about 9.5 degrees, terraces at about 44, 99, 102, 110, 118 and 121 m, the light court and a belfry roof near 144 m, in line with the published 472 ft. Terrace edges are read from a 0.5 m grid and can differ by about half a metre. Window sizes, floor heights, pilaster depth, belfry openings, the bell and its frame, shopfronts and lighting are original estimates guided by photos. The southeast cooling plant and the empty northeast rack follow 2024 and 2025 overhead views. Their heights, up to about 124 m, are estimates because they postdate the survey. All sign lettering is omitted. The attached Widener Building to the east stays on the live map. The flat plaza is a one metre margin along the public pavement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 EPT, 46 nodes intersecting a 260 m Web Mercator square centred on -75.1637, 39.9511. Highest return per 0.5 m cell inside the wall lines, reprojected to EPSG 6347, above the 14.30 m median of ground returns.",
+      "use": "Center, street angle, wall lines, setbacks, light court and roof heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://services.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2025/MapServer/export?bbox=485995,4422305,486075,4422395&bboxSR=26918&imageSR=26918&size=1200,1350&format=jpg&f=image",
+      "use": "City of Philadelphia 2025 orthophoto, hosted by PASDA. Exact capture date not stated. Visual comparison only. White elongated octagonal belfry roof without letters, chamfered end terraces, a four-fan cooling plant in a steel cradle on the southeast tower, an empty rusty rack on the northeast tower, condensers on the Broad Street terrace, a dark light court and the attached lower Widener Building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/server/rest/services/pasda/PhiladelphiaImagery2024/MapServer/export?bbox=485995,4422305,486075,4422395&bboxSR=26918&imageSR=26918&size=1200,1350&format=jpg&f=image",
+      "use": "City of Philadelphia orthophoto, April to May 2024, hosted by PASDA. Second overhead check of the same roof features under different building lean."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/One_South_Broad",
+      "use": "Names, address, 1932 completion, 28 floors, 472 ft height, seven former store floors, removal of the roof letters in 2014 and the Founder's Bell."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:1_South_Broad_from_west.jpg",
+      "use": "Broad Street window grouping of two, two, three, two and two between pavilions with two bays each, stone colour and stepped buttresses."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_south_broad.jpg",
+      "use": "North face from City Hall. Five paired bays, chamfered terrace, square east tower and stepped masonry."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:1_South_Broad_top.jpg",
+      "use": "Open belfry, diagonal openings, green railing, narrow vents and dark bell frame."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:One_South_Broad_Oct_2025.jpg",
+      "use": "October 2025 view confirming the building stands and the letters are absent from the belfry."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://phillyyimby.com/?p=9445",
+      "use": "Street base, store floors and pilaster rhythm from the architect's rendering, belfry view and the present crown. The later remodelled shopfronts are simplified."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "san-francisco/westbank-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Westbank Building, 800-830 Market Street at Ellis, an eight-storey reinforced concrete office block of 1907-1908 by Charles F. Whittlesey, also listed as the California Savings Building. Measured: party walls, orientation and mask from the DataSF footprint. From 2023 USGS laser returns, above a 12.3 m street datum: both street wall planes, about 1 m inside the footprint, the corner drum (3.05 m radius) and its centre, bay spacing of about 4.9 m, roof 29.4 m, parapet crest 31.75 m, cornice projection, rooftop rooms, shop awnings near 4.4 m, corner canopy 7.2 m high with a 5.4 m radius, and the Market Street blade sign from 8.6 to 23.9 m. Counted from photos: seven Market bays, six Ellis bays, three lights per bay, five windows on the drum, glass boxes on the second floor. Estimated by eye: window sizes, equal 3.15 m office floors, moulding profiles, drum window angles, spandrel ribs, frieze slots, shopfronts, canopy supports, small rooftop units, colours and night rooms. The facade photos date from about 2008 to 2016, so shopfront finishes may since have changed. The party wall is shown plain because no permitted photo shows it clearly. All lettering is omitted. The blade sign is kept as a blank panel and the letters that stood on the canopy are left out.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 4803 (zero-based, sf16_bldgid order), sf16_bldgid 201006.0004804, pack san-francisco/3/1_2/143",
+      "use": "Site, party wall, plan orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, within 45 m of -122.4066086, 37.7854815",
+      "use": "Facade planes, corner drum, cornice, parapet, roof, plant room, canopy and street heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthomosaic, captured 5-8 February 2025, 0.25 m, CC0. Pale triangular roof, round corner, long pale roof room, green unit beside it, equipment along the west side and south point, pinkish blank party wall and the much lower roof next door. Viewed only, not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Capture dates, resolution and CC0 terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/14266/",
+      "use": "Name, architect, 1907-1908 dates, eight storeys, address and alteration history."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://archinect.com/wzarchitecture/project/800-market-street",
+      "use": "Project photos after the base renovation. Six Ellis bays, drum windows, pale base piers, bronze lintels, second-floor glass boxes, glass awnings and round canopy."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Market_and_Stockton_Street,_downtown_San_Francisco,_USA_-_panoramio.jpg",
+      "use": "Market front and drum: window lights, swelling ribbed spandrels, paired shafts, coved cornice and slotted frieze."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:South_of_Market,_San_Francisco,_CA,_USA_-_panoramio_(11).jpg",
+      "use": "Seven Market bays, blade sign position, base piers and shopfronts, January 2016."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:South_of_Market,_San_Francisco,_CA,_USA_-_panoramio_(8).jpg",
+      "use": "Corner glass shop, dark curved lintel and canopy edge, January 2016."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0329001 is active, addressed 800-830 Market Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025: built 1908, eight storeys, commercial."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits through 2022 describe a standing eight-storey office building with shops. No demolition permit found in the 60 most recent."
+    }
+  ]
+}

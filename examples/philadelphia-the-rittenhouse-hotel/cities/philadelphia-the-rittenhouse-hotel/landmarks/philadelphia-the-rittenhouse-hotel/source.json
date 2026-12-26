@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "philadelphia-the-rittenhouse-hotel/philadelphia-the-rittenhouse-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Rittenhouse Hotel, 210 West Rittenhouse Square (City parcel 202-10 W Rittenhouse Sq), a 33-story hotel and residential tower that opened in 1989, with its own joined base. Measured from 2015 USGS lidar: position, rotation, tower outline and its 2.533 m stair steps, floor levels where walls returned laser hits, main roof 103.6 m and penthouse 109.6 m above the forecourt, base roof 15.2 m, porte cochere about 4.8 m, wings and forecourt basin. Estimated from reference photos: spandrel and glass proportions, frames, balconies, columns, entrance bays, base windows, roof equipment sizes, planting and colors. The north and west facades repeat the measured outline, with window patterns estimated. The sloping site is drawn level; 20th Street is about 1 m lower than the forecourt. The low north garden terrace is simplified to paving. Sign lettering and the forecourt sculpture are left out, leaving a blank fascia and basin. The neighbor at 220 West Rittenhouse Square is separate and excluded. The distant version keeps about 5,200 triangles, over the usual 4,000, because 24 of the floor bands follow the 58-point stepped outline and removing steps would change the silhouette. It is still under 5 KB. The mapped service road crossing the lot is the hotel's own drive, which passes below the south wing.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 EPT, 170 m square centered at WGS84 -75.17308, 39.94990. 371,011 returns read from 45 nodes, class 7 noise excluded. Grade 14.5 m NAVD88 at the forecourt",
+      "use": "Position, 9.6 degree street-grid rotation, 2.533 m stair-step facade grid, straight-edged upper floors, slab levels, roof, penthouse, base, canopy and forecourt basin positions and heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia 2025 3-inch overhead imagery. Visual comparison only. Serrated outline, long chamfered penthouse with a sunken yard and two round fans, small roof boxes, two dark skylights and service equipment on the west base, round paved forecourt, and separate tower to the south. No tracing or measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/LI_BUILDING_FOOTPRINTS/FeatureServer/0",
+      "use": "Point queries only. The tower, west block, north wedge and south wing are one structure named The Rittenhouse at 202-10 W Rittenhouse Sq, and 220 W Rittenhouse Sq is separate. No outline downloaded or used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Rittenhouse_Hotel",
+      "use": "Current name, location, architect Donald Reiff and 1989 opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/210-west-rittenhouse-square/12451",
+      "use": "Search listing of 33 floors and 104.2 m, a cross-check on the laser roof height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://allandomb.com/buildings/the-rittenhouse/",
+      "use": "Facade and entrance photos. White horizontal spandrels, corner glazing, straight upper balconies, recessed column floors, granite columns and porte cochere. Lettering and sculpture not reproduced."
+    }
+  ]
+}

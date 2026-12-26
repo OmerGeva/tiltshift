@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "philadelphia-eastern-state-penitentiary/eastern-state-penitentiary",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of the walled prison at 2027 Fairmount Avenue, now the Eastern State Penitentiary Historic Site. It supplies the perimeter wall, front building, guard tower, every range inside the wall and the planted bank. Each stands within one continuous enclosure, so one mask follows the outside of the wall. Measured from federal lidar in the 2015 Delaware Valley dataset, in metres above the pavement at the gate (27.4 m survey datum): the wall is about 197 m on each side and turned 1.3 degrees clockwise, with its top at 11.2 on the avenue and about 13 at the rear. The front tower reaches 24.7, the end towers 18.1, the front corner towers 17.2, the rear turrets 16, the central guard tower roof 21.2 and its finial 22.4. Range outlines, ridges and eaves come from sampled profiles, generally within half a metre. The yard is level at 2.15 above the gate. Estimated by eye: all windows, lancets, merlon counts, portal, skylight counts, wall thickness below the coping, lookout booths, colors, planting and night lights. Small lean-tos, ruined yard walls and pipes are simplified. Outside grade falls about 1.4 m toward the avenue corners and rises about 3.5 m to the rear, while the model stands on level ground, so the rear wall looks taller from outside than it is. Signs, lettering, interiors and artwork are omitted. It compiles to 9,494 triangles up close and about 3,080 at a distance, with the same silhouette and height in both. A straight-down render was compared with the National Map overhead photo at the same orientation: wing order, roof breaks, corner towers, lanterns and yard lawns agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 EPT nodes of depth 6-11 (LAS 1.4 point cloud, 2015 flight), returns within -75.1758..-75.1696, 39.9660..39.9708",
+      "use": "Site origin and bearing, wall lines, tower and wing outlines, ridge and eave heights, yard and street grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.easternstate.org/visit",
+      "use": "Current name, 2027 Fairmount Avenue address and open status, checked 2026-12-25."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Eastern_State_Penitentiary",
+      "use": "Architect, dates, hub and radiating plan, later cellblocks and current museum use. The published coordinate only confirmed the block."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo opened at -75.1758,39.9663,-75.1696,39.9706 (USGS National Map, NAIP imagery, capture date not shown by the export). Checked the count and order of wings, roof colors, skylight rows, yard lawns, round front corner towers and the absence of other structures inside the wall. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Administration_Building_facade_(duplicate_of_HABS_No._PA-1729-19)_-_Eastern_State_Penitentiary,_2125_Fairmount_Avenue,_Philadelphia,_Philadelphia_County,_PA_HABS_PA,51-PHILA,354-174_(CT).tif",
+      "use": "HABS photo of the front. Three lancets each side, gabled piers, gate arch, 1937 forebuilding, notched parapet and octagonal tower. Proportions judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_-_Eastern_State_Penitentiary,_2125_Fairmount_Avenue,_Philadelphia,_Philadelphia_County,_PA_HABS_PA,51-PHILA,354-170_(CT).tif",
+      "use": "HABS view from the central guard tower. Court side window counts, skylight rows and roof character."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/Category:Eastern_State_Penitentiary",
+      "use": "HABS PA-1729 photos 21, 26, 44, 168 and 169, plus views of the front and a corner lookout. Guard tower deck and cab, tower crowns, ridge lanterns, brick lookouts, weathered stone colors."
+    }
+  ]
+}

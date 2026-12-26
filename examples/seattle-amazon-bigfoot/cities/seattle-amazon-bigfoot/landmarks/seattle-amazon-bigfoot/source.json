@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-bigfoot/seattle-amazon-bigfoot",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Amazon Bigfoot, 515 Westlake Avenue North, the northern of the two connected Amazon Phase VI office buildings (ZGF Architects, 2014, projects 3012560 and 3012563). Only the Mercer Street building is modeled. Nessie at 500 Ninth Avenue North, the galleria roof and the enclosed bridge between them are left out. Measured from 2021 USGS lidar: 74.3 by 36.2 m roof outline turned 0.3 degrees clockwise, roof about 24.4 m and parapet about 24.65 m above the Westlake sidewalk (10.1 m NAVD 88), rooftop rooms at 27.5 and 28.0 m, equipment screen at 29.2 m, planters, and the Westlake canopy near 4.8 m. Estimated by eye: floor lines, bay widths, facade joints, podium setback, column spacing, the dark Mercer window box, shop corner, doors, colors, planting and room lights. The west elevation had no reference photograph and mirrors the Westlake composition. Ground rises about 2.4 m to Ninth Avenue in reality and is flat here. Sign panels are blank. On the live map the neighboring generic outline fills the galleria and reaches up to about 2.6 m into the south face, hiding its lower storeys. The survey position was kept.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 39 octree nodes within 130 m of 122.3390 W, 47.6241 N. First and last returns on the Mercer Street roof and class 2 ground on its frontages",
+      "use": "Position, bearing, roof outline, parapet, rooftop volumes, canopy height and local grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3408,47.6229,-122.3370,47.62546&bboxSR=4326&imageSR=26910&size=1200,1200&format=jpg&f=image",
+      "use": "USGS and USDA NAIP orthoimagery, service index lists August 15, 2017. Overhead visual comparison only. White roof, central dark equipment enclosure with a room at each end, long thin planting strips south of it and at the northeast, and a green glass galleria roof separating the south building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.westlakeandmercer.com/",
+      "use": "Owner's page and photographs. Address, two buildings, Westlake and Mercer elevations, bay rhythm, dark joint, tan panels, sunshades, cedar shop corner, round columns. The galleria photograph places the 515 Bigfoot entrance in the northern building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/dpd/AppDocs/GroupMeetings/DRReport3012560AgendaID3631.pdf",
+      "use": "City early design guidance, June 6, 2012. Project numbers, address, two six-story buildings and mid-block crossing."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.zgf.com/project/vulcan-inc-block-44-westlake-and-mercer/",
+      "use": "Architect's project page. Names of both buildings, 2014 completion, pedestrian link, galleria and green roofs."
+    }
+  ]
+}

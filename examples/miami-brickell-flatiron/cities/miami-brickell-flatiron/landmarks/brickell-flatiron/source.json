@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "miami-brickell-flatiron/brickell-flatiron",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Brickell Flatiron, 1001 South Miami Avenue (also published as 1000 Brickell Plaza), a 64-storey residential tower completed in 2019. Measured from February 2024 USGS laser returns: garage outline and 52.5 m pool deck, wavy balcony outline (constant with height to about 0.3 m), slab levels at 3.0 m pitch to 145.9 m and 3.3 m above, the 197.2 m roof pool deck and pool openings, 200.7 to 202.5 m enclosures, 201.4 and 207.05 m penthouse roofs, and the sloping crown from 210.1 to 212.3 m above local grade (median of ground returns). Published figures differ: 736 ft (224 m) in the press and 698 ft (212.9 m) at the Skyscraper Center. The survey supports the lower value, so the model follows it. Estimated by eye: recess of the glass behind the balconies, garage band count and weave, shopfront height, mullions, railings, party walls, crown lattice, canopy supports, rooftop furniture, planting, colors and lit rooms. Sign lettering and logos are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz. EPSG 6438, US survey feet. Returns within 34 by 50 m of the tower center, noise classes 7 and 18 excluded, heights above the median local ground return.",
+      "use": "Position, outlines, floor levels, roof terraces, pool openings, crown and heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery/MapServer/export?bbox=-80.1934,25.7632,-80.1920,25.7645&bboxSR=4326&imageSR=3857&size=1000,1031&format=jpg&f=image",
+      "use": "Miami-Dade County GIS aerial, service labelled 2026 imagery (its description field says 2025), exact capture date not stated. Overhead comparison only. Mechanical crown with four fans at the northwest, L-shaped roof pool, two oval plunge pools, two white-rimmed enclosures to the south, long pool on the east podium deck, canopy to the north. Metromover track passes the southeast corner without touching the building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.archdaily.com/938177/brickell-flatiron-residential-tower-revuelta-architecture-international",
+      "use": "ArchDaily project page and photographs. Completion, architect, dark glass, pale slab edges, woven metal garage bands, two rounded south lobes, crown lattice."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Brickell_Flatiron",
+      "use": "Name, address context, 2019 occupancy, redesign that kept the tower on the larger lot, 736 ft published height."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/wd/959",
+      "use": "Floor count and the 212.9 m published height, checked against the survey."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Q4965974",
+      "use": "Identity check of the site only. The coordinate was not used."
+    }
+  ]
+}

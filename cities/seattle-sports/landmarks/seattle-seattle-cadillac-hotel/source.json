@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "seattle-sports/seattle-seattle-cadillac-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Cadillac Hotel (Wittler Block, 1889), 319 2nd Avenue South at South Jackson Street, home of Klondike Gold Rush National Historical Park. Measured from 2021 USGS lidar: position, bearing within about 0.3 degrees of north, 33.0 by 18.1 m plan, roof rising from about 12.4 m on the alley to 13.2 m on 2nd Avenue, 13.95 m street parapets, lower alley parapet, 16.15 m stair enclosure, two mechanical units, solar array and skylight positions. Heights are above a street level of 8.68 m and the sloping site is modeled flat. Estimated by eye from a National Park Service photo: window sizes, spacing and sill heights, belt courses, piers, storefront divisions, entrance and sign position. The western shopfront and nearby Jackson Street openings are partly hidden in that photo, and the alley openings were not seen, so both are estimates. The storefront recess is simplified. All sign lettering and park emblems are left out and the blade sign is blank. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 28 nodes at depths 0-10 within 95 m of 47.59922, -122.332274. 244,954 returns. Heights relative to 8.68 m, the median street level on Jackson Street and 2nd Avenue South.",
+      "use": "Position, bearing, wall extents, roof slope, parapet heights and rooftop equipment",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/AssetDetail/472dcf7a-2857-40f9-bd80-063ecdc82d49",
+      "use": "National Park Service photo dated September 2019, listed as public domain. Both street fronts: window counts and pairing, arched hoods, stringcourses, brick piers, corner entrance, slate blue frames, coping and blade sign position."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nps.gov/places/cadillac-hotel-22.htm",
+      "use": "Corner entrance close-up. Freestanding brick pier with stone foot and band, angled door and panelled storefront base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS and USDA NAIP overhead imagery, capture date not established. Overhead comparison only. Pale roof, long dark solar strip parallel to Jackson Street, two darker skylight groups behind it, narrow stair enclosure near the north wall, alley to the west and an adjoining building to the north."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/10735",
+      "use": "Name, address, 1889-1890 date, three stories, load-bearing masonry and current use. The 6,500 square foot floor agrees with the surveyed plan."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://historicseattle.org/project/cadillac/",
+      "use": "Restoration after the 2001 earthquake, rebuilt parapet, added skylights and rooftop solar panels."
+    }
+  ]
+}

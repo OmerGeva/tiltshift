@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "los-angeles-sunset-tower-hotel/sunset-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Sunset Tower Hotel, 8358 Sunset Boulevard, West Hollywood. Heights are above the Sunset Boulevard forecourt. Measured from the federal point cloud: position and angle, a 17.6 by 22.7 m shaft with a 35 m parapet, 28 m stepped bays on the north and south, side bays to about 26 m and 7.5 m, a 13.1 by 17.6 m penthouse, a 44.6 m top stage, a cap reaching 47.0 m, the 3.1 m entrance canopy and the level rear terrace. The 2.78 m floor spacing, window widths, chevrons, dark slab stacks, stepped crown corners, facade colors, room lights, canopy hangers, planting, palm spots and lot edges are estimates. Palms standing over the arrival drive are left out. Figurative plaster friezes are replaced by plain original fluting. Sign panels are blank and there is no lettering. The ground falls about 10 m from Sunset to De Longpre Avenue. The flat lot keeps the Sunset grade, so the lower garage front is left out. The separate restaurant and pool wing to the west is not modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23, EPT octree depth 8 and deeper. Withheld returns excluded. All returns in a 140 m square centered on 118.37205 W, 34.09510 N, 261,202 points",
+      "use": "Position, angle, outlines of each setback, roof heights, entrance canopy, rear terrace and local grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-118.3726,34.0946,-118.3715,34.0956&bboxSR=4326&imageSR=3857&size=1000,1098&format=png&f=image",
+      "use": "USGS National Map, NAIP overhead mosaic, opened 2026-12-25. Capture date not given by the export. Visual comparison only. Pale roof with a small dark-capped central stage, open roof decks at both ends, pale rear terrace, tall hedge along De Longpre Avenue, palms on Sunset and a separate pool wing to the west."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/98be838b-5228-4b07-89a4-d67b817c37ad",
+      "use": "National Register nomination 80000812. Name, orientation, sloping site, five street bays with a central fire escape, six-window polygonal corners, side bays, three or four slab stacks per facade, serrated penthouse, stepped top and two-tier cap."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Sunset_Tower",
+      "use": "Current hotel name, address, 15 stories, reinforced concrete and a reported 195-foot height. The survey gives about 57 m from the lower street, close to that figure."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Highsmithargylehotelsunsetstrip.jpg",
+      "use": "Carol M. Highsmith photo of the Sunset front. Colors, chevron spandrels, strip windows and entrance block, judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:GENERAL_VIEW_-_Sunset_Tower_Apartments,_8358_Sunset_Boulevard,_Los_Angeles,_Los_Angeles_County,_CA_HABS_CAL,19-LOSAN,44-1.tif",
+      "use": "HABS CAL-2037 general view. Floor and bay count."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://waterandpower.org/Museum2/Sunset_Tower.html",
+      "use": "2011 and 1979 photos of the top. Black slab stacks, penthouse profile and dark flared cap."
+    }
+  ]
+}

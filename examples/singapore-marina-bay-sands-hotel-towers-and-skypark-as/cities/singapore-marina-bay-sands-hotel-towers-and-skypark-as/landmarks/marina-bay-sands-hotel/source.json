@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "id": "singapore-marina-bay-sands-hotel-towers-and-skypark-as/marina-bay-sands-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Three Marina Bay Sands hotel towers, their link halls and the SkyPark, Bayfront Avenue, Singapore. The mall, theatres, casino, museum and future fourth tower are left out. Published: SkyPark 340 by 38 m, 66.5 m north overhang, 146 m pool, 206.9 m top. Position: one Open Buildings footprint, machine inferred, was matched by eye to the middle tower on Sentinel-2 imagery. Its centroid is moved 20 m west to give the center. A roof 194 m up looks 17 m too far east in that imagery, from its published 5 degree viewing angle, and 3 m is a remaining offset judged by eye. The 67.6 degree line of the avenue edge of two matched mall footprints sets the bearing of the row, 244.7 degrees at the middle tower. The arc and overhang then agree by eye with the same overhead image. Expect an error of roughly 10 to 20 m. Estimated by eye: 600 m arc radius, 62 m tower length, 40 m gaps, 26 m depth at the top, leg reach of 32, 24 and 15 m from south to north, 180 m tower eaves, 194 m deck, hull section, 21 m link halls, roof pavilions, planting and the plaza edge. The lot ends at the building line because the published sources do not give the property line. No sharp permitted overhead photo was found. OneMap refused its satellite tiles, Wikimedia search was unavailable and the public Airbus preview is too small, so roof details rest on oblique photos. All signs are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH57VM6+9832, confidence 0.9281",
+      "use": "Starting point for the center of the middle hotel tower, corrected 20 m west for roof lean. The machine-inferred plan covers only part of the roof, so its size is not used.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH57VM5+JVX2 (confidence 0.9403) and 6PH57VP6+424Q (confidence 0.9539)",
+      "use": "Line of the neighboring mall's Bayfront Avenue edge, used for the bearing of the hotel row. The mall is not modeled.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.arup.com/projects/marina-bay-sands-integrated-resort/",
+      "use": "Arup, the engineer. SkyPark 38 m wide and 340 m long, about 200 m up, on three 55-storey hotel towers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.safdiearchitects.com/projects/marina-bay-sands-hotel-and-skypark",
+      "use": "Safdie Architects. 66.5 m north cantilever, atrium that narrows from south to north, glazed west facade, glazed links between towers, rooftop pavilions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.skyscrapercenter.com/building/id/2730",
+      "use": "CTBUH listing for Hotel Tower 1, 206.9 m. Read in a search result excerpt, as the page refused a direct request."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Marina_Bay_Sands",
+      "use": "Curved eastern legs leaning on the western ones, 146 m vanishing-edge pool, three-tower hotel standing in 2026. The separate fourth tower is under construction and left out."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cac.mcgill.ca/moshesafdie/large/cac_marina_bay_sands_integrated_resort.pdf",
+      "use": "Moshe Safdie Archive, McGill University. Viewed for the order of parts, pale end walls, split legs, link halls and two rooftop boxes. Nothing traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_(I).jpg",
+      "use": "West elevation viewed for tower and gap proportions, dark louver dashes, hull taper and planting. Judged by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_(215599375).jpeg",
+      "use": "Oblique roof view of the north end. Timber lookout, ringed mast, oval canopy, red umbrellas, lift house and gridded east facade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/N/UG/2026/3/S2C_48NUG_20260325_0_L2A/TCI.tif",
+      "use": "Contains modified Copernicus Sentinel data 2026. Overhead image, 25 March 2026, 10 m pixels. Shows one shallow arc that bulges toward the gardens, three separate tower shadows and a north overhang. Used for identity and a visual check of the footprint match only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/N/UG/2026/3/S2C_48NUG_20260325_0_L2A/granule_metadata.xml",
+      "use": "Sensor zenith 5.2 and azimuth 272 degrees over the site. Gives the 17 m eastward lean of a roof 194 m up. Five other passes gave 17 to 18 m."
+    }
+  ]
+}

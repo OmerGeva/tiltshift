@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "san-francisco/111-powell-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "111-133 Powell Street, a two-storey 1910 retail building with a basement and mezzanine on block 0326 lot 004, formerly the Uniqlo flagship. Measured: DataSF outline, and 2023 USGS returns for the 26.4 m roof, 27.6 m street parapet, 26.7 m cornice and its 1.25 m projection, 21.3 m belt course, shopfront rail and head near 17.8 and 19.3 m, 28.75 m shared north wall, 29.0 m northwest roof room, paired skylights and main equipment. Survey elevations are converted using the map's 14.9 m ground at the lot centre. Estimated: seven equal bays, window and pane sizes, entrance recess, shopfront limits, bracket count, equipment shapes, materials, colors and night lighting. The scroll relief is original and simplified. The rear wall is left plain because no permitted view shows it. The latest facade photos date from 2012, so later shopfront changes may be missing. Former tenant signs are omitted, with no signs or lettering in either detail level. A permitted overhead photo was inspected and is listed below.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 3452. sf16_bldgid 201006.0003453, area_id 3453, mblr SF0326004. Pack san-francisco/3/1_2/85",
+      "use": "Site, outline, orientation and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, 45 m half-width square centred on -122.4081949, 37.7858076",
+      "use": "Roof, parapets, cornice, belt course, shopfront rail and head, skylights, rooftop equipment and sidewalk elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, sampled from the shipped terrain grid at the lot",
+      "use": "Ground reference of 14.9 m for converting surveyed elevations to model heights.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "use": "Overhead photo, USDA NAIP served by USGS, 0.6 m, captured 2022-05-18. Observed a grey roof with two parallel north-south skylights left of centre, a pale street parapet, small units to the east and west, a narrow gap behind, the taller corner block to the south and a paler roof to the north. Not traced or measured.",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.4087949,37.7853336,-122.4075949,37.7862816&bboxSR=4326&imageSR=3857&size=1100,1100&format=png&f=image",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Assessor facts: 1910, two stories, commercial stores, 93.5 ft frontage.",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0326004",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Current address range 111-133 Powell Street and active parcel status.",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?blklot=0326004",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Permit facts: two existing stories, brick walls, 2012 facade, skylight and mezzanine work, vacant in 2022-2023, string-light permit filed December 2026. No demolition permit seen.",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0326&lot=004",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Two 2012 exterior photos viewed for seven upper window groups, white bracketed cornice, enriched belt course, smooth white panels, and full-height shop glass with a recessed entrance. Not traced or measured.",
+      "url": "https://wonder-wall.com/project/287",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Text checked: the building still stands in 2026 as the former Uniqlo at 111 Powell Street, with a new clothing tenant planned.",
+      "url": "https://sfstandard.com/2026/10/02/dov-charney-la-apparel-union-square/",
+      "terms": "reference-only"
+    }
+  ]
+}

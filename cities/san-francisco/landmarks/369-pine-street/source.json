@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "san-francisco/369-pine-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "369 Pine Street, the Exchange Block Building, 1918, eight storeys. Outline and mask come from the DataSF footprint. Measured from USGS laser returns, rounded, above Pine Street ground at 6.75 m NAVD88: wall planes, light courts, main roof 30.9 m, parapet 32.0 m, cornice 31.25 m, ledges at 6.95 and 10.3 m, sill heights, five front and three side bay centres, awning positions, penthouse roof 35.0 m, tallest plant 36.4 m and roof planting. Original stylized geometry. Estimated: window widths and frames, mouldings, west side, south wall, light court and penthouse openings, court skylights, ground floor side openings, equipment shapes, colours and night lighting. The projections on the south and west walls are interpreted as fire escapes. The pale rear wing colour is judged from a partial view in one photo. Awnings are charcoal as in the brochure, while other undated listing photos show green. Carved shields are plain ovals and blade signs are blank. No lettering or logos. The overhead image has coarse 0.6 m pixels and shadow over the west wing, so that part relies on laser returns.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0004488, mblr SF0268012. Filtered row 4487. Pack san-francisco/3/2_3/114",
+      "use": "Placement, orientation, I-shaped outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, 68 intersecting nodes at all depths, 48 Web Mercator unit half-width square centred -122.4019966, 37.7917505",
+      "use": "Ground, wall planes, roof, cornice, ledge and sill heights, bay positions, awnings, penthouse and roof equipment.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USGS National Map NAIP service, capture date not returned by the export. Checked pale roof, central penthouse, planted terrace at the northeast front, narrow neck with side courts, wider rear wing and gaps to 250 Montgomery Street and 333 Pine Street. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://s3.us-east-2.amazonaws.com/media.myelisting.com/listings/9/257850/propstmt676-wyA-LD7.pdf",
+      "use": "Leasing brochure. Checked name, 1918 date, architect Frederick Whitton, eight storeys, brick and pale stone, arched ground floor, paired windows, corner shields, awnings and courtyard. Floor plan and photos not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.commercialcafe.com/commercial-property/us/ca/san-francisco/369-pine-street/",
+      "use": "Listing photos. Checked five front bays, middle entrance, pilasters, frieze, cornice, rooftop planting and neighbours by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, block 0268 lot 012. Checked address, 1918 construction, eight storeys and office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits through January 2026, block 0268 lot 012. Checked continued eight-storey office use and no demolition among the records returned."
+    }
+  ]
+}

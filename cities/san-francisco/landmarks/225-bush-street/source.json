@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/225-bush-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "225 Bush Street, the former Standard Oil Building (George W. Kelham, 1922, enlarged about 1950). One model covers the whole U-shaped block of two joined phases. Measured from DataSF and USGS laser returns, rounded: outline, wall planes, 3.10 m Bush Street and 3.16 m Sansome Street window pitch, 4.05 m typical floors and their sills, gallery at 80.7 m, eave at 93.6 m, tile roof crest at 98.1 m, west ridge at 99.7 m, highest plant room at 101.6 m, flagpole at 108.3 m, sunken roof terrace, light court and its low roofs. Heights are above local ground at about 8 m NAVD88. Counted or judged by eye from a photo: arcaded base, paired third-floor windows, belts, brackets, loggia columns. Estimated: window and arch sizes, moulding profiles, entrance position, west, wing-end and court window layouts, loggia openings, court roof levels in shadow, small roof equipment, colours and night lighting. Ornament is reduced to plain panels. Lettering, tenant signs and any flag are omitted.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000770, block/lot 0289001. Filtered row 769, pack san-francisco/3/2_3/38",
+      "use": "Site, orientation, U-shaped outline, ground level and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, depths 6 and finer, 75 m square radius around -122.4013042, 37.7908687",
+      "use": "Wall planes, window bay pitch, floor sills, gallery, eave, hipped roof, terrace, penthouse, flagpole and court heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:225_Bush_Street.jpg",
+      "use": "Street corner photo, 2021. Checked pale ashlar, round-arched base, two windows over each arch, panelled fourth floor, 14 plain storeys, bracketed gallery and columned loggia below a tile eave. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/225_Bush_Street",
+      "use": "Checked name, former name, address, architect, 1922 completion, 22 floors, 328 ft height and two building phases."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.sgh.com/?p=2602",
+      "use": "Checked 1922 construction, 1950 addition, terra cotta and brick walls and hipped clay tile roof."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey orthomosaic, 0.25 m, captured 5-8 February 2025, CC0 (https://www.fisheries.noaa.gov/inport/item/75476). Checked the red hipped tile roof, projecting pale gallery, sunken terrace beside the Sansome wing, roof plant, deep south court and the separate low glazed building to the south. The tower leans and the court is in shadow, so nothing was measured from it."
+    }
+  ]
+}

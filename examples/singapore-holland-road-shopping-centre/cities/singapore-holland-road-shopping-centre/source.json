@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-holland-road-shopping-centre",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at Holland Road Shopping Centre, 211 Holland Avenue. Position from Wikidata, bearing estimated from neighbouring machine-inferred footprints. Surroundings are supplied at runtime.",
+  "datasets": {
+    "holland-road-position": {
+      "name": "Wikidata contributors, Holland Road Shopping Centre (Q127867561)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q127867561.json?revision=2522391897",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 position from P625 only. The statement carries no reference, so it was checked against official address points nearby.",
+      "sha256": {
+        "Q127867561.json": "1476a9fb8eda30474e57a28f374fad093ec9168192688d066d952ce388f1d544"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Four verified neighbours (6PH58Q6W+5326, 6PH58Q6W+6FJF, 6PH58Q5V+WR5V, 6PH58Q6W+766G, confidence 0.861 to 0.888) inform only the estimated bearing and the lane clearances. The centre itself has no footprint at 0.85 or above in the extract."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/111-pine-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "111 Pine Street, also 101 Pine and 31-37 Front, the 1960s office tower at the southwest corner of Pine and Front. Measured: DataSF outline and replacement mask, and USGS laser returns for the wall planes, seven Pine and four Front Street bays, dark column width, 3.655 m storey pitch, sill and head levels, 5.9 m base, attic from 70.0 m, roof deck 76.25 m, parapet 77.35 m, plant roofs up to 80.6 m, cooling units, ducts, roof opening, pads and entrance awning. Heights are above a 4.07 m ground elevation. Estimated: frame, blade and recess depths, base opening sizes, arches, awning supports, colors, fan positions and lit rooms. The west front repeats the measured bays above the roof of 195 Pine and down its southern light well. The south party wall is plain because One Front Street hides it. Four windows per bay, 17 window floors, the bladed attic and base opening order come from photographs. Assessor records give 19 storeys and 1963, while leasing sources give 18 and 1965. The awning and sign panels are blank, without lettering or logos. The distant version keeps every window, the dark columns, awning, parapet and roof plant, and flattens the recesses.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002437, area_id 2437, block and lot 0266001. Filtered row 2436. Pack san-francisco/3/2_3/26",
+      "use": "Location, orientation, outline and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through depth 12, 45 m half-width box around -122.3989113, 37.7921526",
+      "use": "Wall planes, bay and column spacing, storey pitch, sill and head levels, attic, parapet, roof deck, penthouse, plant units and entrance canopy.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey, 5-8 February 2025, 0.25 m, CC0-1.0. Checked that the tower stands, the flat gray roof with pale parapet edge, dark framed opening near Pine Street, two pale square pads near Front Street, and the contact with One Front Street. That tower leans over the south part of the roof and hides most plant. No tracing, pixel measurements or texture use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Capture dates, resolution and CC0 terms of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:111_Pine_Street,_San_Francisco,_CA.jpg",
+      "use": "Photo of 6 July 2022, viewed only. Seven Pine Street bays of four windows, dark columns, precast frames with sloped sills, bladed attic, purple stone base, order of arched and square openings, green awning."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://paragoncontrols.com/markets/commercial/111-pine-street/",
+      "use": "Building identity, 1965 and 18 storeys. Photo viewed for the Front Street corner, four Front Street bays and storefront arrangement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll, parcel 0266001 at 111 Pine Street. Office, 1963, 19 storeys. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "City address list. 101 and 111 Pine and 31-37 Front Street belong to parcel 0266001. Facts only."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-westin-north-tower/westin-seattle-north-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Westin Seattle, North Tower, 1900 Fifth Avenue. The 47-storey 1982 cylinder only. The podium and the 1969 south tower are left to the surrounding map. Measured in the 2021 federal point cloud: center, 15.5 m shaft radius, 17.15 m crown radius, 13 bays and their phase, 37 balcony levels, the double-height louvre storey, crown rim 135.6 m and roof drum 141.5 m above Fifth Avenue. Estimated: the top balcony level hidden by the crown, crown underside curve, antenna height, window and railing sizes, mullions, colors, lobby glazing, roof well sizes and which rooms are lit. No lettering is modeled. The survey and overhead photograph show the west arc of the shaft open to Fifth Avenue, although the live map carries its podium outline around it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, EPSG 3857. All returns of classes 1 and 2 within 150 m of 122.3382 W, 47.6136 N, noise and class 18 excluded. Circle fit to outermost roof returns above 150 m. 37 balcony levels from returns 15.3 to 15.75 m from the axis.",
+      "use": "Position, bay rhythm and phase, shaft and crown radii, balcony levels, louvre storey, roof drum and height above Fifth Avenue.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3402,47.61225,-122.3362,47.61495&bboxSR=4326&imageSR=3857&size=1000,1000&format=png&f=image",
+      "use": "USGS National Map, NAIP Plus overhead photograph, USDA image m_4712230_nw_10_1_20170815, captured August 15, 2017. Visual comparison only. Pale bowl-shaped rim, tan deck, central round drum with dark wells on its west side, and a podium that meets the tower on the north and east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Westin_Seattle",
+      "use": "Current name, address, June 1982 opening, 47 floors, 137 m height, and which of the two towers is the north one."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/3222",
+      "use": "Street address, John Graham design, round plan about 96 feet across for the first tower, and shared rectangular base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Westin_Seattle_from_Olive_8.jpg",
+      "use": "Bay and pier rhythm, louvre storey position, flared crown, pale roof drum and antenna."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Westin_from_Westlake_food_court.jpg",
+      "use": "North tower beside its podium on Fifth Avenue. Full-height windows with railings and a crown without a sign."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle,_Washington_-_November_2022_-_099.jpg",
+      "use": "Close view of the matching south tower. Fluted pier recesses, dark rounded blocks at each floor, thin balcony edges and tall base panels."
+    }
+  ]
+}

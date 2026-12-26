@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/shell-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Shell Building, 100 Bush Street, George W. Kelham's 1929 office tower at Battery Street. Measured from 2023 USGS lidar above a 5.0 m NAVD88 street datum: the 26.8 m square tower and its two ten-storey wings (roof 42.3 m, merlons 44.2 m), corner terraces (79.7 m), second terrace (88.5 m, merlons 89.7 m), bowls (108.5 m), crown parapet (116.7 m), main roof (114.8 m), central drum (120.4 m), pole tip (131.0 m), rooftop boxes, rear lot roofs, the 3.81 m floor pitch, window sills, bay lines, belt course (11.65 m), entrance arch and shop openings. The whole plan is shifted about 0.9 m north of the lidar to agree with the city outline. Counted from photos and confirmed in lidar: six window ribbons and two corner windows per tower front, three crown bays, and three and five bays on the wings. Estimated: window heights, pier relief, crown muntins and louvres, rear court windows, wing roof planters (seen in an older photo), shopfront subdivision, colours, the soft crown lighting and the occupied rooms at night. The rear ground floors and the hidden west wall are kept plain. The scalloped emblems in the crown niches and entrance grille, the carved building name and shop signs are left out, leaving blank panels. The lidar shows a bare pole, so no flag is modeled.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001679, parcel mblr SF0267004. Filtered row 1678, pack san-francisco/3/2_3/2",
+      "use": "Location, orientation, rear lot extents and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT returns within 45 m of the site through octree depth 12, noise classes removed",
+      "use": "Setback plan, tier, parapet, roof and pole heights, floor levels, bay lines, bowls, belt course and street openings.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey 4-band orthomosaic, 0.25 m, captured 5-8 February 2025. Checked the pale, nearly square crown roof with cut corners, central drum and pole shadow, small rooftop boxes, scalloped terrace edges, corner terraces, the lower Battery wing roof and the connections to 130 Bush and 65 Battery. Building lean covers part of the rear court. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Publisher, resolution, capture dates and use constraints of the overhead photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "City address record: 100 Bush Street is on parcel 0267004. Identity check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0267004 is active and is recorded as 35 Battery Street. Identity check only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Shell_Building_(San_Francisco)",
+      "use": "Name, 100 Bush Street address, 1929 completion, George W. Kelham, 28 or 29 floors and 115.2 m roof height as a check on the lidar."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Shell_Building_corner_2021.jpg",
+      "use": "Corner view from the southeast in 2021: six window ribbons and single corner windows per front, setbacks, dark spandrels, grouped mezzanine windows, shopfronts and colours. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.hellermanus.com/shell-building",
+      "use": "Renovation, exterior lighting of the upper tower and entrance vault, north and west faces, Bush Street arch and grille. Not traced or measured."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/poi_shell_building.asp",
+      "use": "Crown photos: paired tall windows, colonnettes, projecting bowls, louvred niches, pier steps and rooftop pole. Not traced or measured."
+    }
+  ]
+}

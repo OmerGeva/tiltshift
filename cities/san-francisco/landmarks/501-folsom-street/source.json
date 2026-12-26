@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/501-folsom-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "501 Folsom Street, also addressed 320 First Street, a four-story brick loft of 1916 now in office use. The assessor roll says five stories, permits and photos show four above the street. Measured from USGS laser returns, above the Folsom sidewalk: roof 18.25 m, street parapets 19.7 m, raised Folsom parapet 20.17 m, south parapet 19.48 m, stair head 21.6 m, rooftop units 19.9 m, fire escape balconies about 6.3, 10.6 and 14.2 m. Walls measure 22.97 by 30.67 m. The DataSF outline stops about 2 m short at the south end, so the laser wall line is used there. Pier spacing, four single bays on Folsom, eight on First and the storefront openings follow recesses in the laser wall returns. Window sizes, sill heights, brick courses, storefront framing on First behind the trees, the mast and two dishes, colors, small vents and lighting are estimates. The west wall is blank in a public photo. The south wall was not seen and is shown blank. High scattered laser returns above the Folsom parapet were not identified and are omitted. The address numerals and tenant signs are left out.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20240520",
+      "use": "Top-down photo. USDA NAIP, captured 2024-05-20, 0.6 m. Rectangular pale roof reaching the Folsom corner, stair head and sloping run by the west parapet, four tan rooftop units, narrow open strip on the west and a lower building beyond the south wall. Compared by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/ca_m_3712213_se_10_060_20220518",
+      "use": "Second USDA NAIP top-down photo, captured 2022-05-18. Confirms the stair, the four units and trees along First Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://storage1.openstreetcam.org/files/photo/2016/6/19/proc/7889_75541_5766dcc80e177.jpg",
+      "use": "KartaView street photo, 2016-06-17. Red brick, paired pavilion windows, piers with stepped capitals, dark brick courses, raised parapet, storefronts, fire escape, ladder, mast and dish."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://storage11.openstreetcam.org/files/photo/2019/6/9/proc/1517118_60592_1402.jpg",
+      "use": "KartaView street photo, 2019-06-08. Four single bays start beyond the corner pavilion, brick infill in the first Folsom opening, First Street piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://storage1.openstreetcam.org/files/photo/2016/7/2/proc/8647_ea8e7_577c64dcd26bb.jpg",
+      "use": "KartaView street photo, 2016-06-29. All four Folsom bays and both pavilions, blank west wall, raised parapet ends and two dishes."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits, block 3749 lot 001. Four stories, office conversion, 2017 reroofing and a 2025 sign permit for the standing building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll, parcel 3749001. Built 1916, 501 Folsom."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/ramy-di5m",
+      "use": "Address points for 501 Folsom Street and 320 First Street on parcel 3749001."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "Filtered row 4787, sf16_bldgid 201006.0004788, parcel 3749001. Pack san-francisco/3/3_2/85",
+      "use": "Identity, orientation, placement and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 90 m square around -122.3944568, 37.7869884",
+      "use": "Wall lines, pier and storefront rhythm from wall returns, street, roof, parapet, stair, unit and fire escape heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

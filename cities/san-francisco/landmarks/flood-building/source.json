@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/flood-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Flood Building, 870-898 Market Street, 12 storeys, 1904, designed by Albert Pissis. Measured: DataSF outline, light court and mask. USGS laser returns, relative to a 12.0 m street datum, for the main roof at 52.6 m, cornice at 53.2 m, parapets at 55.5-56.1 m, penthouse at 55.4-59.8 m, the 69.0 m flagpole tip, the northwest mast, court floor, cornice, balcony and sill levels, awning positions, iron fire escape landings and pier spacing. The laser pier spacing gives 14 middle bays on Powell and 7 on Ellis, and matches the 8 Market bays counted in a photo. Counted from photos: storeys, window pairs, giant columns, arched top floor and the three bays of the round prow. No clear Ellis Street photo was found, so that front repeats the Market design between its measured levels. Estimated: window sizes, moulding profiles, shopfronts, court and party wall windows, rooftop equipment shapes, the head on the northwest mast, fire escape stairs, colours and lighting. Carved ornament is simplified. The flagpole is shown without a flag, as in the photos. Signs, lettering and logos are omitted. The close view exceeds the usual 17,000 compressed bytes because three long ornate fronts, the prow and the open light court are all visible. The model stays below 20,000 triangles up close and 4,000 at a distance.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000866, parcel SF0329005, filtered row 865",
+      "use": "Location, outline, light court and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d10, within 70 m of -122.4074301, 37.7851178",
+      "use": "Roof, parapet, cornice and ledge heights, light court floor, penthouse, masts, awnings and pier spacing.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photo. NOAA National Geodetic Survey ortho-rectified mosaic, captured February 5-8, 2025, 0.25 m. Checked the wedge plan, tapered light court, round prow with flagpole, east penthouse and plant, barred light shaft, parapet, red Powell awnings and lower eastern neighbours. Viewed only. No tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photo metadata: publisher, capture dates and terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Flood_Building",
+      "use": "Name, address, 1904 date, 12 storeys, grey Colusa sandstone, wedge plan around a light well, rounded prow."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Flood_Building_2017.jpg",
+      "use": "Storey layout, prow bays, columns, arches, cornices, fire escape on Powell, bare flagpole and colour, 2017."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://noehill.com/sf/landmarks/sf154.asp",
+      "use": "Landmark 154 identity, architect, and Market Street bay count and pavilions in an older photo."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Address check: parcel 0329005 is active at 870-898 Market Street."
+    }
+  ]
+}

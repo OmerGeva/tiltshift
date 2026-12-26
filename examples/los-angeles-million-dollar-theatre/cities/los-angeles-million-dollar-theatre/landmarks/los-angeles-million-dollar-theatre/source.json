@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-million-dollar-theatre/los-angeles-million-dollar-theatre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original geometry for the standing 1918 building at 307 South Broadway, on the southwest corner of Third Street. USGS lidar supplied the position, bearing (local +X lies 52.4 degrees counterclockwise from east), roof extents and heights. Zero is the Broadway sidewalk near 86.4 m in the survey datum. Measured heights above it: main roof 46.7 m, parapet 47.65 m, penthouse dome 53.7 m, fourth-floor balcony 14.8 m, auditorium ridge 21.75 m, stage roof 26.95 m, stage gable about 31.1 m, marquee top 4.6 m. The 36.5 m frontage and 59.3 m depth agree with the 120.22 by 193.98 ft lot in the National Register form. Estimated by eye: storey spacing, window sizes, arch dimensions, ornament, colors, lighting, painted court walls, the south wall below the neighboring roof and the smaller roof equipment. Third Street rises about 1.9 m along the building. The lot is flat, so the lower part of the rear arches is taller than on site. Figures, shells and scallops are anonymous simplified masses. All lettering, logos and posters are omitted; the marquee and the painted rear sign field stay blank. Both detail levels keep the same roofline and maximum height, with 18,094 triangles near and just under 4,000 far. An overhead comparison matched the corner penthouse, office roof, red auditorium roof and open court to the south.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT nodes within 95 Web Mercator metres of -118.24845, 34.0507. Classes 1 and 2.",
+      "use": "Site position, bearing, outline, roof and parapet heights, penthouse dome, marquee extent, street grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://npgallery.nps.gov/GetAsset/9270b620-1f5a-4878-af5d-601217698a22",
+      "use": "National Register form 78000687: address, corner site, twelve-storey office block and theater, lot dimensions as a cross-check of the lidar outline"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planning.lacity.gov/StaffRpt/InitialRpts/CHC-2019-244-HCM.pdf",
+      "use": "City monument report and July 2018 photos: standing status, 3-3-6-3-3 and 3-3-2 window rhythm, materials, arches, penthouse dome, gallery and stage gable"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://losangelestheatres.blogspot.com/2018/02/million-dollar-recent-exterior-views.html",
+      "use": "Exterior photos from 2007 to 2025: marquee, red spandrels, rear windows, blank areas, red auditorium roof with branching ducts, 2017 facade lighting"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+      "use": "Overhead photo, USGS The National Map imagery, public domain, capture date not stated, viewed 2026-12-25 for the box around -118.2484, 34.0507. Confirms the pale office roof at the corner, square penthouse on Third Street, red auditorium roof behind it, garage at the west end and open court to the south. Coarse at this scale, so equipment was checked with lidar instead."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/",
+      "use": "Address check for 307 S Broadway, 90013, on the correct side of the street"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "miami-brickell-on-the-river-north/miami-brickell-on-the-river-north",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Brickell on the River North Tower, 31 SE 5th Street, Miami, a completed 42-floor condominium tower on the south bank of the Miami River. This record covers the North Tower only. The South Tower at 41 SE 5th Street and the garage and pool deck shared by both towers are separate and are not modelled or replaced. MEASURED from the 2019 USGS point cloud, above local grade at 2.0 m NAVD88: position and axis, end blocks 23.3 m wide and 50.8 m long, waist 21.8 m wide, slab levels from 34 to 116 m (2.75 m apart, then about 3 m), east balcony and bow projections, west corner balconies, roof deck 123.2 m, parapets 127.4 to 129.4 m, fins 128.1 to 130.9 m, arched screen 135.2 m at the crest, side shelves, two equipment wells, cap 138 m and mast tip 143.7 m. ESTIMATED: slab levels below 34 m follow the measured west-side pitch, giving 40 slabs over a tall ground floor. Window and door sizes, fin curves below the roof line, the floors with long bowed balconies, equipment layout, colors, occupied rooms and the glazed ground floor are judged by eye. The west face was scanned only to about 45 m, so its upper balconies repeat the lower ones and its bow repeats the east bow. The south face repeats the north face. Published heights for the two towers conflict (129 m and 147 m), so the survey sets the height. No lettering, logo or artwork is drawn. On the live map the tower replaces one building. The separate shared garage stays and meets the east wall, overlapping about 9% of the plan where balconies and garage join. A straight-down live-map view was compared with the overhead photo: the wells, cap, fins, pool deck side and guideway side agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT nodes within 75 m of -80.1918, 25.7699. 956,114 returns, projected to EPSG 32617. Tower returns selected from 122 m NAVD88 upward for the axis and from 3 m upward for the walls.",
+      "use": "Position, angle, tower outline, balcony projections, floor levels, parapets, roof fins, screen, cap and mast heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.1932,25.7682,-80.1902,25.7705&bboxSR=4326&imageSR=32617&size=1200,1020&format=png&f=image",
+      "use": "USGS National Map, NAIP Plus overhead photo. Opened and inspected. No capture date was returned. Checked the pale green screen with two open equipment wells and a small central cap, crossing white roof fins, the pool deck to the east and south, the separate South Tower and the elevated guideway to the west. The tower leans in the photo. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Brickell_on_the_River",
+      "use": "Name, address, separate North and South towers, 42 floors, completion and residential use. Its two published heights are not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Brickell_on_the_River.jpg",
+      "use": "East and north faces. White walls, teal glass guards, balcony and window order, long bowed balconies on selected floors, joined corner windows and flared roof fins."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Brickellontheriver.jpg",
+      "use": "East face from farther away. Bay order, arched roof screen, stepped parapet and mast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:BuildinginMiami.jpg",
+      "use": "North face, March 2006. Central bow with long balconies at the same floors as the east face, joined corner windows, small windows beside the bow, roof cap and mast."
+    }
+  ]
+}

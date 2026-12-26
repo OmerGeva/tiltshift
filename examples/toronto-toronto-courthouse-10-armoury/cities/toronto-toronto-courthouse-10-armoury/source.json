@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "toronto-toronto-courthouse-10-armoury",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot for the Ontario Court of Justice Toronto at 10 Armoury Street. City massing of the neighbours bounds the lot and Wikidata supplies the anchor point.",
+  "datasets": {
+    "toronto-massing-2026": {
+      "name": "City of Toronto 3D Massing 2026",
+      "terms": "OGL-Toronto",
+      "termsUrl": "https://open.toronto.ca/open-data-licence/",
+      "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/387b2e3b-2a76-4199-8b3b-0b7d22e2ec10/resource/41b2075d-1aad-4b17-9f61-7bf2de404cd8/download/3dmassingshapefile_2026_wgs84.zip",
+      "credit": "Contains information licensed under the Open Government Licence – Toronto. City of Toronto, 3D Massing 2026. Adapted for illustrative placement and dimensions.",
+      "sha256": {
+        "3dmassingshapefile_2026_wgs84.zip": "051d6131b9714df59742e440cee628cbc81f4f71140a14bed156b7c910d3467b"
+      },
+      "use": "Neighbouring City Planning shapes 2474, 2477, 2473 and 2700 fix the block angle, both side-street frontage lines and the north boundary of the courthouse lot. The courthouse itself is absent from this snapshot."
+    },
+    "courthouse-position": {
+      "name": "Wikidata contributors, 10 Armoury Street (Q124322743)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q124322743.json?revision=2143399508",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 anchor point from P625 only, stated to 0.0001 degree and checked against the City of Toronto overhead.",
+      "sha256": {
+        "Q124322743.json": "68f65ec6e4307ba254499e4d6bc78dc71cf206565f555b37471206df86b3f5d4"
+      }
+    }
+  }
+}

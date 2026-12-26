@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "philadelphia-mutter-museum-college-of-physicians/philadelphia-mutter-museum-college-of-physicians",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of the College of Physicians of Philadelphia and its Mutter Museum, 19 South 22nd Street (Cope & Stewardson, completed 1909, with 1955 stacks and a 1978 stair tower), standing and in use. MEASURED from USGS lidar flown in 2015, on a ground datum of 8.15 m NAVD88: bearing, front block about 33.6 by 16 m with cornice overhang removed, middle wing 30.8 m wide, rear stacks 50.5 by 11 m, parapets 15.9 m, middle roof steps 15.0 to 16.1 m, skylight ridge 17.05 m, stair tower 17 m, stair wings 14.05 and 13.7 m, rooftop penthouse 19.05 m (the highest point), four copper roof ventilators and the fence lines. Edges are good to about 0.4 m and right angles are regularised. ESTIMATED by eye from photos: storey lines, window and pilaster sizes and spacing, cornice depths, portico, balusters, terrace, fence and gate heights, flagpoles, planting and colours. North side window details behind the fence are simplified. The entry on Van Pelt Street stands about 1 m above the front yard; the model is flat. All inscriptions, banners, logos, carving, the garden figure and flag stars are left out, and sign panels are blank. The new doors and cooling tower proposed in 2026 are not built into the model. Overhead comparison: City of Philadelphia 2025 orthophoto, looked at only, nothing traced or measured. The 2025 roof matches the 2015 survey.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017, all EPT returns within 45 m of longitude -75.1764, latitude 39.9532. Local frame turned -99.5 degrees, x south and y east. Ground datum 8.15 m NAVD88.",
+      "use": "Position, bearing, wall and roof outline, parapet, roof, skylight, penthouse and stair tower heights, fence lines and ground level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "Overhead photo, City of Philadelphia, 3 inch imagery, 2025 (exact day not stated). White flat roofs, pitched grey skylight on the front block, raised centre strip, two pairs of green round ventilators and one pale one, small penthouse, stair tower with rooftop units, chiller on the lane, garden beds and paved court to the south. The church to the south and parish house stand apart from the stacks."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.phila.gov/media/20260817162522/2129-Chestnut-St-and-15-19-S-22nd-St-app.pdf",
+      "use": "Philadelphia Historical Commission application, August 2026. Current owner, address and use, building phases of 1909, 1955 and 1978, storey counts, and photos of the west, south, north and east sides for bay counts, materials and roof rail."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/College_of_Physicians_of_Philadelphia",
+      "use": "Address, architect, 1909 completion, landmark status, red brick with limestone bands at basement, first floor and balustrade."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:College_of_Physicians_1.JPG",
+      "use": "Street view of the entrance front: portico, paired pilasters, window divisions, gateposts and iron fence."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/177-post-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "177 Post Street, also 60 Maiden Lane, a 1908 through-block office building with a nine-storey Post Street block and a taller ten-storey rear block. Heights are above the local ground at about 16.4 m. Measured from DataSF: outline, orientation, mask. Measured from USGS laser returns: front roof 37.0 m, front parapet 38.05 m, rear roof 42.25 m, rear parapet 43.2 m, cooling tower to about 45.3 m, the step between the roofs, the low light-court roofs, floor levels from the Maiden Lane fire escape landings, four-bay rhythm on both streets, window heights and rooftop equipment positions. Seen in photographs: cream Post Street front with unbroken piers, eighth-floor arches, ninth-floor colonnade, dark friezes, bracketed cornice, dark west entrance; Maiden Lane brown brick, pale frames, stone courses, downpipe and pale fire escape. Estimated: ornament depths, upper Maiden Lane brick and parapet finish (only its lower floors were seen), side and court window sizes, the painted party walls, ground-floor openings after later shopfront work, small roof units, colors and night lighting. Signs, banners and lettering are omitted. Overhead check: USDA NAIP orthoimage from The National Map, by eye only; the tan roof runs are interpreted from it.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0005789, mblr SF0310019, filtered row 5788. Pack san-francisco/3/1_2/178",
+      "use": "Outline, orientation, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT nodes intersecting a 68 m square centered on -122.4047669, 37.7885037, all available depths",
+      "use": "Roof, parapet, equipment and light-court heights, fire escape landing levels, wall relief and bay rhythm.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-13626076,4549551,-13625996,4549631&bboxSR=3857&imageSR=3857&size=600,600&format=jpg&f=image",
+      "use": "USGS The National Map, USDA NAIP imagery served by the USGSNAIPPlus layer. The item query did not return, so the capture date was not confirmed for this request; the neighboring 233 Post record lists the same layer as 2022-05-18. Overhead check of the two gray roofs, east light court, west-side equipment, tan service runs and adjoining roofs. No pixel measurements."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0310019&closed_roll_year=2025",
+      "use": "Assessor facts: 177 Post, block 0310 lot 019, built 1908, 10 storeys, office."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0310&lot=019",
+      "use": "Permit facts: standing 9 to 10 storey building, 2016 cooling tower replacement, 2004 Maiden Lane brick work, 2025 facade repainting in a cream color."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?mapblklot=0310019",
+      "use": "Parcel check that the supplied point lies in lot 0310019, 60 Maiden Lane and 177 Post Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.grosvenor.com/property/canada/185-post-street",
+      "use": "Photograph of the neighboring 185 Post Street showing the Post Street front of 177 Post: bays, arches, colonnade, friezes, cornice, colors and shopfront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architecturalrecord.com/articles/12448-san-franciscos-185-post-street-gets-a-luminous-lift",
+      "use": "Dusk photograph: cornice, plain west party wall, lower friezes and the bright shopfront."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://socketsite.com/archives/2007/03/the_modern_makeover_and_facade_of_185_post.html",
+      "use": "Daylight photograph: arch and colonnade order, plain west wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Rainy_Day_(11395179386).jpg",
+      "use": "Maiden Lane beside number 80: brown brick, pale window frames, stone course, downpipe, raised door and pale fire escape."
+    }
+  ]
+}

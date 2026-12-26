@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "city": "seattle-seattle-stimson-green-mansion",
+  "checked": "2026-12-25",
+  "scope": "A single historic house at 1204 Minor Avenue, First Hill. The lidar digest identifies the index of the federal point cloud, not every remote point. Surroundings are supplied at runtime.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS 3DEP lidar WA_KingCo_1_2021",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Position, angle, roof planes, dormers, chimneys, eave extents, flat porch roofs and all measured heights.",
+      "sha256": {"ept.json": "bdd9ad1f7fe2e55c7ac55849e05d7ca4b9c3008004f988d0cec7153775457697"}
+    },
+    "house-position": {
+      "name": "Wikidata contributors, Stimson-Green House (Q140443430)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q140443430.json?revision=2556091512",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 reference point from P625 only, citing the National Register of Historic Places.",
+      "sha256": {"Q140443430.json": "20195d3a6612bdba9f579d5a64186031d4d82d629f3fb34a9437891e7f2593ae"}
+    }
+  }
+}

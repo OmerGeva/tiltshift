@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "mumbai-royal-bombay-yacht-club",
+  "checked": "2026-12-25",
+  "scope": "Single standalone lot, the 1896 clubhouse and residential chambers of the Royal Bombay Yacht Club.",
+  "datasets": {
+    "club-position": {
+      "name": "Wikidata contributors, Royal Bombay Yacht Club (Q7373829)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q7373829.json?revision=2360438757",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 center from P625 only.",
+      "sha256": {
+        "Q7373829.json": "59c58ceab1f46c48f574fae610c4ff2070678326ce0235a90796d1d627ec1653"
+      }
+    },
+    "open-buildings-3bf": {
+      "name": "Google Research, Open Buildings v3, 3bf",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/3bf_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 3bf (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "3bf_buildings.csv.gz": "1b453ac5e7369247dd30122890264d5a99baebd52e71249307b2d806ab5b37b6"
+      },
+      "use": "Street-grid angle from two individual neighboring footprints, and the empty plot between neighbors that confirms the position. The club itself has no accepted record."
+    }
+  }
+}

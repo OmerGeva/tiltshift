@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "san-francisco/hilton-san-francisco-financial-district",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Hilton San Francisco Financial District, 750 Kearny Street, a 1971 concrete hotel tower. Measured from USGS laser returns and the DataSF footprint: position, 8.4 degree rotation, tower depth, sloping base, 7.65 m rib spacing, flared crown, end slabs, 95.3 m roof, 97.7 m crown and 104.8 m shaft tops (NAVD88, above 9.4 m ground at the origin), raised roof court. Estimated: 2.9 m storey pitch and 20 visible room rows, window widths, slab joints, hood depth, stair windows, small roof equipment, planters, steps, side street openings, colours and night lighting. The Kearny Street footbridge and front terraces were demolished in August 2026 and are omitted, so the footprint, which still includes the bridge, is used without it. The entrance was boarded up in the latest photo and a restoration permit is pending. The model shows glass in those openings as an estimate. All sign lettering and logos are omitted. The canopy fascia is blank. Photos were used for facts only, without tracing or pixel measurement.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0000664, lot 0208024. Filtered row 663. Pack san-francisco/3/1_4/36",
+      "use": "Placement, orientation, building extent without the bridge arm, and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT through d11, box -122.4049,37.7947 to -122.4035,37.7956",
+      "use": "Tower walls, sloping base, ribs, crown, shafts, roof court, planter and ground elevations.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.40490,37.79465,-122.40330,37.79570&bboxSR=4326&imageSR=26910&size=1000,830&format=jpg&f=image",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, current mosaic opened 2026-12-25, capture date not returned and earlier than the August 2026 demolition. Observed a terracotta roof court with a pale centre and blue screens toward Kearny Street, grey roof with scattered plant to the east, twin shaft tops, sloping glazed bays with cross beams on the south side, two green planters on Kearny Street and the former bridge. Compared with a straight-down preview: all match except the bridge and terraces, removed since."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Demolition_of_Portsmouth_Square_Park_and_pedestrian_bridge,_San_Francisco_(August_2026).jpg",
+      "use": "August 2026 view. Span over Kearny Street and hotel terraces gone, boarded openings between the shaft and splayed slabs, canopy fascia, planters."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hilton_San_Francisco_Financial_District_02.jpg",
+      "use": "Washington Street side: six bays, sloping glazed base, street openings, twin hoods."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hilton_San_Francisco_Financial_District_05.jpg",
+      "use": "South side: flared crown with open gallery, ribs, spandrels and room rows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sfyimby.com/2023/01/updated-facade-revealed-for-750-kearny-street-porte-cochere-after-bridge-removal.html",
+      "use": "History, 27 storeys, west elevation with one stair window per floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Hilton_San_Francisco_Financial_District",
+      "use": "Identity, 1971 opening and 111 m listed height. The laser survey is used instead."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?street_number=750&street_name=Kearny",
+      "use": "Permit 202603318621 for bridge removal, issued. Permit 202611100606 for front facade restoration, filed 2026-11-10. The hotel still stands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/acdm-wktn.json?mapblklot=0208024",
+      "use": "Parcel 0208024 carries the address 750 Kearny St."
+    }
+  ]
+}

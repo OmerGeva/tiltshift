@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "los-angeles-hollywood-roosevelt-hotel/hollywood-roosevelt-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "The Hollywood Roosevelt, 7000 Hollywood Boulevard. Measured from the 2023 federal laser survey: the 49.2 by 54.5 m podium, the T-shaped tower, podium roof 9 m, eaves 41.8 m, flat roofs 42.5 m, front pyramid 47.8 m, main penthouse 50 m, and sign frames to 51.4 and 58.9 m, all above the boulevard sidewalk near the entrance. Bay chamfers, fire escapes, roof blocks, cooling plant, the low garden range, the sloped rear entrance and the angled billboard were also placed from the survey. Window positions and sizes, floor spacing of 3.2 m, shopfront bays, arches, ornament, colors, lighting, small equipment and the hidden west podium front are estimates informed by photographs. The site falls about 2.5 m along the east side. The model uses one flat ground level. Both roof signs and the billboard are blank, with no lettering, stars or logos. Flags are plain cloth. The separate pool building, the freestanding canopy over the rear drive and the parking court are left to the map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_B23, CA_LosAngeles_1_B23, USGS_LPC_CA_LosAngeles_B23_11SLT037600377400.laz. NAD83(2011) UTM 11N, NAVD88 metres. Returns within 75 m of the hotel, noise classes 7 and 18 excluded.",
+      "use": "Position, T-shaped footprint, podium, eaves, penthouses, corner bays, rooftop equipment, fire escape positions and sign frame positions. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/CA_LosAngeles_B23/CA_LosAngeles_1_B23/LAZ/USGS_LPC_CA_LosAngeles_B23_11SLT037600377400.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-118.3429,34.0998,-118.3403,34.1020&bboxSR=4326&imageSR=3857&size=1200,1226&format=png&f=image",
+      "use": "USGS and USDA NAIP overhead, capture date not returned by the service. Visual comparison only. T-shaped tower over a podium, red tile roof edges, front pyramid, pale flat roofs, central penthouse and diagonal billboard at the northeast corner. A separate low pool building stands southwest and a parking court south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0/query?geometry=-118.34175,34.10110&geometryType=esriGeometryPoint&inSR=4326&outFields=SitusAddress,YearBuilt1,UseDescription&returnGeometry=false&f=json",
+      "use": "Los Angeles County Assessor. Address 7000 Hollywood Boulevard, built 1927, hotel use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Hollywood_Roosevelt_Hotel",
+      "use": "Current name, address, 12 floors, 1927 opening and continuing hotel use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://ladailymirror.com/2014/04/07/mary-mallory-hollywood-heights-the-roosevelt-hotel-hollywood-party-central/",
+      "use": "Art-stone lower facade, textured stucco above, tile roof and three-storey annex."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles,_California_(September_10,_2022)_-_176.jpg",
+      "use": "2022 street view from the northeast. Podium bays and arches, east window columns, corner bay, fire escape, billboard and flags."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hollywood_Hotel_Roosevelt_P4050186.jpg",
+      "use": "West side. Window rows, paired red arches, west fire escape, glazed penthouse and nearly blank west end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hollywood_Roosevelt_Hotel_2015.jpg",
+      "use": "Garden side. Ten bedroom rows, central fire escape, penthouse windows, open sign frame and tall flue."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Roosevelt_Hotel_in_Hollywood_-_panoramio.jpg",
+      "use": "East side window rhythm, open boulevard sign frame and stone podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hollywood_Roosevelt_Hotel_1927.jpg",
+      "use": "Boulevard front. Three-arched loggia, pyramid roof, corner balustrades and central paired windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Hollywood_Boulevard_from_Kodak_Theatre_(2996359037).jpg",
+      "use": "Night appearance. Floodlit stucco, sparse room lights and red-orange sign tubing."
+    }
+  ]
+}

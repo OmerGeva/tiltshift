@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "san-francisco/555-market-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "555 Market Street, a 21-storey office tower completed in 1964, now part of Market Center. Original stylized reconstruction. Measured from USGS laser returns and the DataSF footprint: 45 degree orientation, tower planes (41.8 by 25.4 m), Stevenson Street wing (55.6 by 18.6 m), raised ledge 1.75 m, terrace 25.35 m and its 27.0 m parapet, tower parapet 94.0 m, roof deck 92.5 m, six-sided penthouse 97.2 m, storey spacing 3.97 m, bay spacing 2.77 m, terrace pavilion near 30 m and antenna tops to 100.1 m. Heights are above local ground at 6.87 m in the laser survey. Sparse returns above 100.1 m, beside the west and south facades, looked like temporary rigging and are left out. Estimated: window frame and panel sizes, pier, lintel and glass-line dimensions of the base, Stevenson Street openings, small windows on the plaza wall, planting and terrace furniture, Market Street bed, plant grilles, the simplified window-washing carriage, colours and night occupancy. The south base behind the wing is not modelled. The plaza between the towers and 575 Market Street stay with the map and their own model. Signs, lettering, murals and flags are omitted. A straight-down preview was compared by eye with the February 2025 overhead photograph: penthouse shape and orientation, antenna edge, plant side, terrace and pavilion agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001157, area_id 1157, block-lot 3708057. Generated-pack filtered row 1156 (pack san-francisco/3/2_3/30)",
+      "use": "Site, orientation, outline cross-check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, within 80 projected m of -122.3998293, 37.7899396",
+      "use": "Facade planes, ledge, terrace, parapet and penthouse heights, storey and bay spacing, rooftop masses and antenna positions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photograph inspected. NOAA National Geodetic Survey, captured 5-8 February 2025. Shows the tower standing, pale six-sided penthouse roof, antennas along its Market Street edge, plant and dark wells toward First Street, and the shaded garden terrace with a rectangular pavilion on the lower wing. Observation only, no tracing or pixel measurement."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "Overhead photograph provider, capture dates and access terms."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "City address record places 555 Market Street on block-lot 3708057, the same lot as the footprint. 575 Market Street is on 3708058."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3708174 is addressed 555 Market Street. The earlier lot 3708057 is retired."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll for 2025 lists commercial office use, 21 storeys and 1964."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permits through December 2025 describe the 21-storey building as standing, with rooftop antenna work."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commissions.sfplanning.org/cpcpackets/2018-004711DNXCUA.pdf",
+      "use": "Planning packet for case 2018-004711. Sponsor photographs and drawings viewed for facts: five wide openings with paired piers on Market Street, raised ledge over planting, pale window panels, Stevenson Street opening types and blank plaza wall with small windows. No drawing traced or measured, and street imagery pages not used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:555_Market_Street_2021.jpg",
+      "use": "Visual check of 15 bays, 19 rows of framed windows, blank attic, rooftop antennas and blank wing end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:555-575_Market_Street.jpg",
+      "use": "Visual check of proportions, stone colour and scattered interior lights beside 575 Market Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Market_Center_(San_Francisco)",
+      "use": "Completion in 1964, Hertzka & Knowles, terra cotta panels over a granite base, and the published height near 95 m."
+    }
+  ]
+}

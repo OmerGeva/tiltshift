@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "seattle-amazon-rufus/seattle-amazon-rufus",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Amazon Rufus (SEA26), 550 Terry Avenue North, Seattle, at Terry and Republican. City permits identify 550 Terry as the south office and retail building of the block and name it Rufus. Its corner restaurant uses 500 Terry. Obidos, 551 Boren, is the separate north building and is not modeled. Measured from 2021 lidar, in metres above a 12.2 m NAVD88 base: position, 0.17 degree clockwise turn, 35.1 by 64.1 m block, 1.4 m west and south setbacks of the top floor, concrete top 17.7, roof 21.4, parapet 21.95, glazed north bay plan and 17.9 top, screen plan and 25.1 top, main rooftop units, sunshade tops and projection, and window sill heights. Estimated by eye from photos: window widths, bay spacing, heads, shopfront layout, piers, joints, mullions, colors, the bay's 4.5 m underside and its columns. The east alley face was not seen in photos, so its even windows and service doors are assumed. The north wall beside the bay is seen only at its west end. Fan positions and lit rooms are illustrative. Ground falls from about 13.1 at the southeast to 11.2 at the northwest and is modeled flat. The restaurant sign and the branch artwork in the bay's glass are left out. Courtyard and street trees are left out. The alley beside the east wall is only about 3.5 m wide in the lidar, so any lot edge there falls inside the live check's 2.5 m road margin. The surveyed wall position is kept.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 35 nodes to octree depth 11 around 47.62387, -122.33649. 385,012 returns within 95 m. Noise classes 7 and 18 excluded. Heights relative to 12.2 m NAVD88.",
+      "use": "Position, angle, wall extents, setbacks, roof, parapet, screen, equipment, sunshade and window sill heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.seattle.gov/resource/76t5-zqzr.json?permitnum=6770429-CN",
+      "use": "Seattle building permit, 2020. Names SEA26 - RUFUS at 550 Terry Ave N. No coordinates used."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.seattle.gov/resource/76t5-zqzr.json?permitnum=6170114-CN",
+      "use": "Seattle building permit issued 2009. Construction of the south retail and office building at 550 Terry Ave N, completed."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.seattle.gov/resource/76t5-zqzr.json?permitnum=6142486-CN",
+      "use": "Seattle building permit issued 2009. The separate north building at 551 Boren Ave N."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://vulcanrealestate.com/projects/amazon-phases-1-5/",
+      "use": "Campus of eleven buildings completed 2010 to 2012."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Amazon_Rufus_building_01.jpg",
+      "use": "South and west faces, October 2017. Floor and bay counts, sunshades, setback metal floor, concrete and shopfront colors. The caption names Thomas Street, but the street sign and permits place the corner at Republican."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_SLU_-_Ba_Bar.jpg",
+      "use": "South face, October 2017. Narrow and wide window rhythm, ribbed piers, corner windows and tiled shopfront piers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Amazon_Rufus_%26_Obidos_buildings_from_the_Terry_Ave_side.jpg",
+      "use": "Glazed north bay on columns and glass wall beside it. The permits show that the caption swaps the two names."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3377,47.6230,-122.3352,47.6247&bboxSR=4326&imageSR=3857&size=1000,1009&format=png&f=image",
+      "use": "USGS NAIP Plus, 1 m aerial photo flown August 15, 2017 (public domain). Overhead comparison only. Long white roof with a rectangular equipment screen, wider at its south end, a low glass bay at the north end, an open courtyard, and Obidos and the southeast lot as separate structures."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "san-francisco/adam-grant-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Adam Grant Building, 114 Sansome Street, also 100-130 Sansome and 134 Bush. Measured from the DataSF footprint and USGS laser returns, rounded: 41.3 by 41.75 m overall, belt cornice 10.85 m, regular 3.83 m pitch on floors 3 to 11, corner terraces 44.7 m, urn tops 48.4 m, main roof 58 m, parapet 59.5 m, north penthouse 63.45 m, hipped penthouse ridge 68.65 m and mast about 77.5 m above the Sansome Street sidewalk. The seven openings on each street front, their widths, the light court and the 25.4 m rear wing also come from the laser survey. The laser plan sits about 0.6 m from the city footprint, and the footprint position is used so neighbours align. Estimates: three windows in each wide bay and two in the corner bays, window heads, mouldings, brackets, shopfront framing, colours, room lighting, urn profile, small roof units, all rear and court windows, and the choice of the middle Sansome bay for the arched entrance. No current full street elevation was available from a permitted source. Coffers and garland are reduced to plain ribs and a simple swag. The adjoining lower rear block on the same parcel, sf16_bldgid 201006.0012974, remains the generated survey building. No lettering, logo or imagery is included.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS National Map NAIP overhead photo, capture date not returned. Visual check: tan hipped roof over the Sansome wing, open light court to its east, flat tan Bush Street wing, pale corner terraces, equipment on the north block, lower wing beyond the court. Not measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.untappedcities.com/architecture-spotlight-the-adam-grant-building/",
+      "use": "Article and one entrance photograph. Checked 1908 and 1926 phases, eleven floors below three recessed ones, set-back corner terraces, four nine-foot urns, the 2000 restoration, orange-buff brick, terra-cotta belt with brackets and the arched coffered entrance with garland."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.flickr.com/photos/85853333@N00/7013098317",
+      "use": "Street photograph. Checked brick piers on a pale stone base, tall dark-metal shopfronts and the recessed glazed entrance. Visual facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/6182",
+      "use": "Checked name, address, 14 storeys, 1908 construction by Howard and Galloway and the 1926 addition."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0267010",
+      "use": "Assessor roll 2025. Checked 114 Sansome, 14 storeys, 1908 and office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0267&lot=010",
+      "use": "Building permits through October 2026. Checked continued use as a 14-storey building, with no demolition among the records returned."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0002228, mblr SF0267010. Filtered row 2227, pack san-francisco/3/2_3/1",
+      "use": "Building location, orientation, plan and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, 66 intersecting nodes at all depths, 48 m half-width square (Web Mercator units) centred -122.4004912, 37.7914774",
+      "use": "Wall planes, window bays, sill lines, belt and cornice levels, corner terraces, urn, roof and mast heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

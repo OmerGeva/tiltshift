@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "miami-fortune-house-hotel/miami-fortune-house-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Fortune House Hotel, 185 SE 14th Terrace, Miami (Brickell). Completed in 1998, still standing in county 2026 imagery. Measured from 2024 federal lidar, relative to median local ground at 0.70 m NAVD88: podium and tower outlines, 23 residential levels at 2.897 m, garden deck 16.55 m, east parking roof 13.62 m, main roof 83.2 m, parapet 84.5 m, bowed crown 92.8 m, south and west balcony stacks, the two frames that end at 43.7 m, the widening upper balconies, shade beams and main rooftop units. Estimated: window sizes and spacing, north and east windows, arcade depth and piers, louvers, balcony rails, planting, colors and lights. The podium wall is left plain because its mural is protected artwork. The freestanding letters by the entrance are also omitted. The lot includes the podium and front drop-off only. The live map shows a service road crossing the front of the lot. It is the hotel's private drop-off, visible in the county aerial between the podium and the public sidewalk, so the lot line is kept there. The live map holds the podium and tower as two shapes and the model replaces both. A straight-down render was compared with the aerial: crown, cooling towers, penthouse, shade beams, pool terrace and angled east roof agree. Sidewalk, street and the separate towers to the north and east stay on the live map.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "FL_MiamiDade_D23, FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_319051_0901.laz. EPSG 6438 and NAVD88 US survey feet. Withheld returns excluded, 504,251 returns within 75 m of -80.1909, 25.7595",
+      "use": "Position, angle, podium and tower outlines, floor pitch, balcony stacks, roof levels and crown. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_319051_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer/export?bbox=-80.19137,25.75895,-80.19035,25.75985&bboxSR=4326&imageSR=3857&size=1200,1176&format=png&f=image",
+      "use": "Miami-Dade County, 2026 aerial (service text also says 2024, exact flight date not stated). Visual comparison only. Two octagonal cooling towers and a white penthouse inside the open crown, bowed south edge, shade beams over the north parking bays, angled east parking roof, pool terrace with two square shelters, green-coated low roof, and clear gaps to both neighboring towers."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://miamicondoinvestments.com/fortune-house",
+      "use": "Name, address, 29 stories, 1998 completion, architect. Exterior photos checked by eye for the gray center bay, white wings, balcony stacks, gray frames and dark crown screens."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.condoblackbook.com/brickell/fortune-house",
+      "use": "Address and 296 units. Lists 30 stories in one field and 29 in the text. Exterior photos checked by eye for the arcade, louvers, gable, west windows and pool terrace."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=185+SE+14th+Terrace+Miami+FL+33131&benchmark=Public_AR_Current&format=json",
+      "use": "Confirms that 185 SE 14th Terrace is on this block. Not used for placement."
+    }
+  ]
+}

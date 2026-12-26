@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "san-francisco/231-233-grant-avenue",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original stylized model of the 1907 six-level loft and shop building at 231-233 Grant Avenue, corner of Campton Place. Measured: DataSF outline, orientation and location, and USGS laser returns for the roof deck (about 23.0 m), alley parapet (23.8 m), front crown (24.1 m), rear stair and lift head (26.3 m, plant to 27.4 m), front plant enclosure (26.6 m), central plant row and fire escape landings near 5.7, 10.0, 14.0 and 18.2 m, all above an 18.5 m Grant Avenue sidewalk datum. Laser returns sit about 0.4 m south of the footprint, so roof parts were shifted to fit the outline. The small chamfer at the south-east corner is squared. Estimated: facade opening sizes, belt and cornice profiles, bracket spacing, storefront dimensions, boarding pitch and colors, judged by eye from one front photo. The alley wall window count, sizes, service openings, brick color and exact fire escape width are illustrative, since no clear view of that wall was found. The rear wall and night lighting are also illustrative. Sign panels and hanging cloths are blank, and the pier ornaments are plain plaques. No lettering or logos are included. Close view 3,245 triangles and 3.8 kB, distant view 2.1 kB.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0026742, block and lot 0294005. Filtered row 26741. Pack san-francisco/3/1_2/126",
+      "use": "Outline, orientation, location and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT to d10, 32 m half-width square centred on -122.4055955, 37.7891693",
+      "use": "Roof and parapet levels, roof boxes and plant, fire escape landing heights and sidewalk level.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "use": "Overhead photo, NOAA NGS 2025 4-band imagery of San Francisco, 0.25 m, collection date listed as 2025-02-05, CC0. Checked the rear roof box with its tan rimmed top, front plant enclosure beside the slightly taller north neighbor, long central plant row and the narrow alley. Most of the roof lies in the shadow of the tower to the south, and roofs lean east. Not traced or measured.",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4182000n.tif",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "2023 leasing flyer. Grant Avenue front with three-part windows, visible diagonal frame, gray boarding, round columns at the top floor, bracketed cornice, belt, granite base, round window, entry hood, corner poles and alley fire escape. Interior view of brick side wall with paired sash windows. Six floors.",
+      "url": "https://bridgeviewcre.com/wp-content/uploads/2023/05/BRIDGEVIEW_233-GRANT-FLYER.pdf",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Assessor roll 2025. Address 231-233 Grant Avenue, year built 1907, office use, concrete or masonry class C, five stories listed.",
+      "url": "https://data.sf.gov/resource/wv5m-vpq2.json?parcel_number=0294005",
+      "terms": "reference-only"
+    },
+    {
+      "kind": "reference",
+      "use": "Building permits through 2022. Five or six existing stories, 2000 to 2002 seismic work, later interior fit-outs and no demolition of the building.",
+      "url": "https://data.sf.gov/resource/i98e-djp9.json?block=0294&lot=005",
+      "terms": "reference-only"
+    }
+  ]
+}

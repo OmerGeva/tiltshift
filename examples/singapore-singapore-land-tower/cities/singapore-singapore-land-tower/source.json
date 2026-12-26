@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-singapore-land-tower",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at Singapore Land Tower, 50 Raffles Place. Center point from Wikidata, block bearing from Open Buildings. All dimensions are estimates or published figures.",
+  "datasets": {
+    "tower-position": {
+      "name": "Wikidata contributors, Singapore Land Tower (Q7523040)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q7523040.json?revision=2543118982",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 center from P625 only, 0.0001 degree precision.",
+      "sha256": {
+        "Q7523040.json": "db98df9b460ea9b04e852865fe18ed4e9c30f11cdeafbb6a7b5c607b43d91bd3"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Record 6PH57VM2+PVWF only, for the bearing of the street block next to the tower. Its outline is not used."
+    }
+  }
+}

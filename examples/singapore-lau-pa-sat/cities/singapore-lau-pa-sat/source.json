@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "city": "singapore-lau-pa-sat",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at Lau Pa Sat, 18 Raffles Quay. Center from Wikidata, rotation and western annex from Open Buildings.",
+  "datasets": {
+    "lau-pa-sat-position": {
+      "name": "Wikidata contributors, Lau Pa Sat (Q7697795)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q7697795.json?revision=2492447796",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 center from the preferred P625 statement only.",
+      "sha256": {
+        "Q7697795.json": "f3bc454f53dad0687a604b8e9d1774120b5c31466640f9310b055d36e4fc1438"
+      }
+    },
+    "open-buildings-31d": {
+      "name": "Google Research, Open Buildings v3, 31d",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/",
+      "sha256": {
+        "31d_buildings.csv.gz": "4bd5f70ef9e1b00ee26a8462c48e21e10b55da68250f4ad7385ddf60aa1d2a7f"
+      },
+      "use": "Rotation of the market from the outlines of its western annex and two neighboring buildings, and the approximate position and plan of that annex."
+    }
+  }
+}

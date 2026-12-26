@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "city": "philadelphia-the-laurel-rittenhouse",
+  "checked": "2026-12-25",
+  "scope": "Single plaza lot at 1911 Walnut Street. Placement and lot edges come from federal survey data.",
+  "datasets": {
+    "usgs-lidar": {
+      "name": "USGS 3DEP lidar USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Lot edges from the walls of neighboring buildings, street-side building lines and ground level. Flown in 2015 before construction. The digest covers the EPT index.",
+      "sha256": {
+        "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json": "337ac530dafee090ca40eae745df8cf3f0db7fd5628d4d720a8cba715432840e"
+      }
+    },
+    "tiger": {
+      "name": "US Census TIGER/Line all roads 42101",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2025/TGRSHP2025_TechDoc.pdf",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "use": "Street bearing and road centerlines beside the lot.",
+      "sha256": {
+        "tl_2025_42101_roads.zip": "b0f60f79487bc67f8330ae30f0e46f666e6a42466d359336d5d120c8917d9070"
+      }
+    }
+  }
+}

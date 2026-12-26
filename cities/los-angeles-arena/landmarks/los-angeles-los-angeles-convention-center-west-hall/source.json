@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "los-angeles-arena/los-angeles-los-angeles-convention-center-west-hall",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Los Angeles Convention Center West Hall, 1201 South Figueroa Street, built 1969 to 1971 by Charles Luckman and Associates. The model covers the hall and its raised parking podium as surveyed in 2023, before the expansion that broke ground in October 2025. Work over Pico Boulevard may since have changed the south side. Measured from lidar: position, 28.5 degree turn, 186.9 by 171.4 m lower hall, 115.6 by 180 m upper volume, 4.6 m podium deck, 16.85 m wing parapet, 25.4 m upper roof edge, 26.6 m truss ends (the highest point), roof valleys and ridge, 8.86 and 8.54 m column spacing, ledges, both long canopies, the northeast canopy, freight hood, cooling well and units, 19 roof vents, southwest plant wells, light wells, podium outline, stairs and ramps. Heights are above the west street at 70.7 m NAVD88. The live map is flat, so the north stairs, which meet a street about 2 m higher, run down to the same grade. Estimated from photos: panel divisions, twin pilaster widths, fascia depth, recess and columns of the open parking level, stair and planter widths, door positions, escalators, light pole positions and height, colors and night lighting. The hall has no windows, so only the glazed link, the northeast doors, canopy lamps and podium lights are lit. Sign lettering is left out. The 1993 glass lobby tower, the concourse and the two bridges to it are neighboring structures and are not modeled. The short glazed link stops at the lobby wall. The lot check reports a service road inside the lot. The surveyed podium stands over the parking level and its access lanes, so the outline is kept. Overhead check: USGS NAIP Plus imagery inspected, capture date not returned by the service. A straight-down render agrees on the cooling well, vent line, lower wings, southwest plant, light wells and lobby link.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, 131 nodes to octree depth 12 around 34.043, -118.2697. 3,121,492 returns in the block. Noise classes 7 and 18 excluded. Heights relative to the west street at 70.7 m.",
+      "use": "Position, 28.5 degree turn, podium outline and deck, wall extents, column spacing, ledges, roof planes, truss ends, canopies, equipment wells, vents, stairs and ramps. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photo. USGS The National Map, NAIP Plus, export of longitude -118.2745 to -118.2665, latitude 34.0385 to 34.0445. Capture date unknown. White upper roof with a cooling well near its west edge and a line of vents to the east, lower wings on both long sides, plant in the southwest corner, two landscaped light wells, link to the lobby tower and two bridges to the concourse. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://libraryarchives.metro.net/DPGTL/losangelescity/convention-event-center-DEIR/Farmers-Field-DEIR-Volume-14-Appendix-S-Historical-Resource-Assessment-1201-S-Figueroa-Street.pdf",
+      "use": "Historic resource assessment by Chattel, 2011. Address, architect and date, three stepped levels, open parking level, corrugated and smooth enamel panels, blue color since 1993, exterior columns, truss ends, canopies, freight door, podium stairs and light wells. Photographs checked for bay rhythm, materials and colors."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://exhibitcitynews.com/lacc-expansion-750575-contiguous-exhibit-space-2029/",
+      "use": "The expansion keeps and retrofits the West Hall and joins it to a new hall over Pico Boulevard."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Convention_Center_~_West_Wing_(7535547820).jpg",
+      "use": "The separate glass lobby tower beside the hall in 2012, checked to set the limit of this model."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.wikidata.org/wiki/Q564589",
+      "use": "Identity and approximate location of the convention center. Its imported coordinate is not used."
+    }
+  ]
+}

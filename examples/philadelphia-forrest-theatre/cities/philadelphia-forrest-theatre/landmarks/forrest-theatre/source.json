@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "philadelphia-forrest-theatre/forrest-theatre",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Forrest Theatre, 1114 Walnut Street, south side between 11th and 12th. Measured from USGS lidar: about 30 by 43.5 m footprint, street angle, 17 m cornice, 19.3 and 20.6 m attic parapets, hipped auditorium roof with a 24 m ridge, 25.2 m stage house rim, 27.6 m roof monitor, 35.3 m water tank peak, condenser position, side gallery roofs at 14 to 15.5 m and marquee extent. Estimated by eye from public photos: facade bay spacing and heights, arch and pilaster sizes, storefronts, ornament, marquee face height and upright sign size. Side exit doors, the lower west deck, rear openings, tank underside and lit rooms are illustrative estimates, since no clear rear photo was found. All signs and display cases are blank, and the carved cartouches are plain discs. The dressing room building across the rear passage is separate and left out. The lot stops at the side and rear walls. The live map check still reports a service road because the lidar shows a rear passage only about 2.5 m wide, so its centerline is within the 2.5 m test distance of the real wall.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "EPT index 337ac530, last returns within 40 m of -75.1595, 39.9485, EPSG 3857 reprojected to EPSG 26918. Heights use a 11.15 m local ground datum from class 2 returns.",
+      "use": "Position, angle, footprint, roof planes, parapets, rooftop equipment, side galleries, marquee and heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://tiles.arcgis.com/tiles/fLeGjb7u4uXqeF9q/arcgis/rest/services/CityImagery_2025_3in/MapServer",
+      "use": "City of Philadelphia 2025 aerial imagery, opened as a straight-down view for visual comparison only. Pale hipped auditorium roof with a small front gable, darker stage deck, hipped metal monitor, round tank at the southeast corner, diagonal condensers, marquee at the west end, and narrow gaps to both neighbors. The 2022 edition shows the same layout."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Forrest_Theatre_from_west.jpg",
+      "use": "Pale terracotta front, three tall arches between pilasters, blank end panels, bronze doors, black marquee and upright sign near the west end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.retroroadmap.com/listing/the-historic-theaters-of-walnut-street-philadelphia-pa/",
+      "use": "Raised center attic, terracotta side return, red brick side wall and black covered exit gallery."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Forrest_Theatre",
+      "use": "Current name, 1114 Walnut Street address and 1928 opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1114+Walnut+St+Philadelphia+PA&benchmark=Public_AR_Current&format=json",
+      "use": "Independent check that the address falls on this block of Walnut Street."
+    }
+  ]
+}

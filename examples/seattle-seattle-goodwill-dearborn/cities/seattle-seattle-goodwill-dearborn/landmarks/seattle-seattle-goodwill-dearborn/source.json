@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "seattle-seattle-goodwill-dearborn/seattle-seattle-goodwill-dearborn",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original procedural model of the open store at 1400 S Lane Street. Measured from USGS 2021 lidar to about 0.3 m: seven joined roof volumes, front roofs 4.1 to 7.2 m, rear hall 9.6 m, rooftop parking 8.9 m, penthouse 13 m, chimney 15.4 m and highest mast 18.4 m above a local datum of 31.0 m, monitor slope, porch, ventilators and main rooftop plant. Mast heights rest on a few returns. Estimated: openings, wall materials east and west of the public entrance, the ribbed screen's full extent, loading doors placed from lidar trailers, 12 m flagpole, stall lines, colors and lights. The painted block pattern is original and does not copy the wall. The lot is flat. The real rear stands in a hillside about 4 to 7 m above the lane, so the model shows retaining walls there that are mostly buried on site. Vehicles, trailers and lettering are omitted; the sign panel is blank. Live-map note: public service lanes run within 2 m of the west wall and meet the rooftop parking entrance at the northeast corner, so the lot check reports a service road although the plaza extends only about 1 m past the walls. A straight-down render was compared by eye with the overhead photo: hall layout, ventilators, equipment roof, dark patch behind the porch, deck and porch agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, all nodes intersecting WGS84 -122.3166 to -122.3126, 47.5955 to 47.5977. Class 7 noise excluded.",
+      "use": "Placement, wall lines, roof elevations, monitor slope, parking deck, penthouse, equipment, poles and front grade",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-122.3178,47.5945,-122.3118,47.5985&bboxSR=4326&imageSR=32610&size=1500,1480&format=png&f=image",
+      "use": "Overhead photo. USDA NAIP through USGS The National Map, capture date not confirmed for the rendered mosaic. Checked the joined white roofs, seven ventilators, gray equipment roof, rooftop parking, pale porch roof and separate neighbors. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://evergreengoodwill.org/locations/30-seattle",
+      "use": "Current name, address and operation. Its storefront picture, whose file name shows AI processing, was used only for the tall timber porch, painted block wall, office windows, flagpole, low glazed entrance and chimney by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://evergreengoodwill.org/about-us/100-year/",
+      "use": "Store history and status as the flagship at 1400 S Lane Street."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.axios.com/local/seattle/2026/09/04/worlds-largest-goodwill-seattle-thrifting-10000-items-daily",
+      "use": "Search summary only, page not opened: store operating in September 2026 at about 70,000 square feet."
+    }
+  ]
+}

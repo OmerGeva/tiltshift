@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "los-angeles-bullocks-wilshire/bullocks-wilshire",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Bullocks Wilshire, 3050 Wilshire Boulevard, now part of Southwestern Law School. Measured from 2023 federal laser returns: 88.6 by 46 m main envelope, 0.55 degree rotation, roof terraces at 13.4, 16.7, 18.5, 23.2, 28 and 33.2 m, the 9 m porte cochere, the tower profile, main rooftop equipment and a 74.4 m tip including the rod. The published height is 241 ft (73.5 m). Bay divisions follow the 13 by 7 count in HABS. Window heights, pier widths, spandrels, the crossed tower screen, turret steps, lantern slots, flagstaff, fire stairs, lighting and colors are original estimates. The entrance relief, inscription, ceiling mural and all lettering are omitted. The lot check reports a service road because the motor court drive really runs up to the service portal and under the open porte cochere. The plaza edge stays within about 2 m of the measured walls. The live map draws the motor court to the south as a low building, while the 2023 returns show paving at grade. It is a neighbor and is left alone.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_LosAngeles_1_B23 EPT, all nodes intersecting a 260 m square centered on -118.28845, 34.06160 (EPSG 3857 octree). Local grade 80.4 m from class 2 returns.",
+      "use": "Position, angle, wall lines, roof terraces, tower profile, rooftop equipment and heights above local grade.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_LosAngeles_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.2898,34.0603,-118.2872,34.0628&bboxSR=4326&imageSR=3857&size=1000,1160&format=jpg&f=image",
+      "use": "USGS NAIP Plus public-domain overhead, viewed 2026-12-25, flight date not returned by the service. North-up view shows the green tower crown at the north edge, red-surfaced terraces stepping down on the east side, pale flat roofs, a mechanical block south of the tower, the west light court between the two roof masses, and a pale porte cochere roof projecting into the south parking court. Visual reference only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.loc.gov/item/ca0213/",
+      "use": "HABS CA-1941 written data. Address, 13 by 7 bays, five stories plus a sixth mechanical floor, 241 ft tower in the fourth bay from the east, paired window strips, copper spandrels with sawtooth crests, black marble base, metal canopies, 1953 brick infill at the southwest and open south porte cochere."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Bullocks_Wilshire",
+      "use": "Current name, 3050 Wilshire Boulevard address, Southwestern Law School ownership and use, 241 ft height, green copper tower top."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/Category:Bullocks_Wilshire",
+      "use": "Public photographs from the street and motor court. Pier steps, window counts, spandrel rhythm, corner turrets, fire stairs, chimney and porte cochere openings. Judged by eye only."
+    }
+  ]
+}

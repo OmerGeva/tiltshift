@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "miami-miami-tower/miami-tower",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Miami Tower, 100 SE 2nd Street, Miami. Built 1987 as CenTrust Tower, later Bank of America Tower, Miami Tower since 2010. Standing and in use. The model supplies the 47-story tower and the garage base it is built on as one building on one block. MEASURED from two USGS lidar surveys, heights above the 2.23 m NAVD88 grade: block 74.8 m square turned 1.89 degrees, sliced northwest corner, curved faces of 49.2, 44.7, 40.1 and 35.6 m radius about one centre with 12 degree facets, folded corner recesses, terrace 36.45 m, sky lobby roof 42.2 m, setbacks 72.0, 114.0 and 171.0 m, main roof 178.75 m, helicopter platform 183.4 m, mast top about 189.5 m, roof wells, pool outline, tree and hedge heights. ESTIMATED: 3.8 m office floors and 2.8 m garage bands (fitted between measured levels, not resolved by the lidar), glass to spandrel ratio, mullion spacing, parapet heights, rail portal openings (track height measured, opening size by eye), form of the 2024 mast crossarms, drum under the platform, furniture, colors, lit rooms. The curved face carries the building's exterior floodlighting, shown in one restrained blue. All sign lettering and logos are omitted. The elevated rail line, streets and neighbors are not modeled. The plaza is limited to 40 cm around the block, and keeps the open paving at the sliced corner.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.19185,25.77175,-80.19085,25.77262&bboxSR=4326&imageSR=4326&size=1000,966&format=jpg&f=image",
+      "use": "USGS National Map NAIP Plus overhead photo, opened and inspected. The service gave no capture date. Checked the three curved ledges, sliced corner, round roof platform, three roof wells, sky lobby wedge, teal pool, grove, shade sails, east hedge and the rail line entering the southwest corner. No pixels measured or traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_America_Tower_(Miami)_full_view.jpg",
+      "use": "South west view. White spandrels and ribbon glass, folded corner recess, glazed sky lobby end, louvered garage bands."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_America_Miami_20100206.jpg",
+      "use": "South west view, 2010. Garage band count by eye, rail opening on the south side, roof planting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Miami_Tower_at_night_from_the_southwest,_lit_up_in_blue.jpg",
+      "use": "Night view. Blue washed spandrels, few lit rooms, darker garage, red roof lamp."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Centrust_Tower_-_Downtown_Miami_(5043225102).jpg",
+      "use": "Night view of the faceted curved face with tiers lit separately, and lit slots in the base."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Knight_Center_Metromover_station.jpg",
+      "use": "Rail opening through the base, louver panels between dark strips."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sah-archipedia.org/buildings/FL-01-086-0060",
+      "use": "SAH Archipedia. Address, name history, 47 floors, stepped curved southeast face, straight remaining faces, helicopter platform, LED lighting."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Miami_Tower",
+      "use": "Name history, 47 stories, 625 ft published height, garage below the tower, sky lobby and terrace on the 11th floor."
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz, returns within 60 m east-west and 55 m north-south of -80.1913, 25.7722, noise classes excluded",
+      "use": "Grade 2.23 m NAVD88, position, 1.89 degree angle, terrace, sky lobby roof, pool outline, planting extent, roof wells, helicopter platform, mast and all heights above grade.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2019",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019, 370,270 returns in the box -80.1920, 25.7717 to -80.1906, 25.7727",
+      "use": "Straight wall lines, corner folds, and circle fits with 12 degree facets for the curved face at each tier. Setback and roof levels compared with the 2024 sheet.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

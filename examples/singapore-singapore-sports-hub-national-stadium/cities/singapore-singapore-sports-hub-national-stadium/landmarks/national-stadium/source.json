@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "singapore-singapore-sports-hub-national-stadium/national-stadium",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "National Stadium, 1 Stadium Drive, in the precinct renamed The Kallang in November 2025. Published: 310 m dome span, 80 to 83 m height, 20,000 m2 moving roof. The center starts from an unreferenced, one arc second Wikidata point and is shifted about 14 m to sit evenly between three machine-inferred Open Buildings neighbors. Expect roughly 10 to 15 m of position error. The 42 degree axis comes from a machine-inferred roof fragment. Estimated: spherical curve, 11 m springing level, 88 by 220 m opening, moving panel outlines, 22 rib bays, louvre and truss spacing, seating rake, podium and all colors. The moving roof is drawn open. Sign lettering is left out and the entrance panel is blank. Footbridge, mall and aquatic and arena halls stay with the live map. The close mesh is a little over 17 KB because the crossing ribs, louvres, roof trusses and seating all sit on curved surfaces. One service drive on the live map ends at the northwest rim, about 157 m from the center and within the position error, so the lot keeps the published dome span.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "stadium-position",
+      "record": "Q4201688 revision 2560280870, P625 statement c6cf478e-481c-b17d-ba15-e84cba69b9f2",
+      "use": "Site identity and initial WGS84 position, shifted 12 m east and 7 m north in the model.",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q4201688.json?revision=2560280870",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "kind": "data",
+      "dataset": "open-buildings-31d",
+      "record": "6PH58V4F+53QM (0.9371), 6PH58V4G+39XG (0.8992), 6PH58V3G+MFR2 (0.9197), 6PH58V3F+XG3R (0.9355)",
+      "use": "Inner faces of three ring buildings center the dome. The straight edge of the roof fragment gives the 42 degree axis.",
+      "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/31d_buildings.csv.gz",
+      "terms": "CC-BY-4.0",
+      "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Google Research, Open Buildings v3, tile 31d (CC BY 4.0). Footprint data adapted for approximate placement and dimensions. https://sites.research.google/gr/open-buildings/"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/N/UG/2026/3/S2C_48NUG_20260325_0_L2A/TCI.tif",
+      "use": "Overhead check. Copernicus Sentinel-2C, captured 2026-03-25, 10 m pixels. Round roof with a bright louvred rim, dark opening running southwest to northeast, one pale moving half on each flank, halls close on the northwest and east, footbridge at the north. Confirms placement and axis by eye."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/National_Stadium,_Singapore",
+      "use": "Address, 2014 opening, 83 m height, demolished predecessor and November 2025 precinct renaming."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.arup.com/news-and-events/news/worlds-largest-dome-roof-under-construction",
+      "use": "Arup. 310 m free span and 20,000 m2 moving roof with ETFE cushions."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://eresources.nlb.gov.sg/infopedia/articles/SIP_2015-10-26_160204.html",
+      "use": "National Library Board. 312 m diameter and 80 m height, close to the other published figures."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_National_Stadium_from_Kallang_Footbridge.jpg",
+      "use": "Crossing ribs, grey cladding, open white louvres over a dark podium."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Day_Parade_2026_view_from_Kallang_Riverside_-_20270809_-_RSKY_11.jpg",
+      "use": "High side view of moving roof, scalloped louvre bays and open river end."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_National_Stadium_--_2019_--_4721.jpg",
+      "use": "Skyline view with the roof parked open and arches across the gap."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:NDP_2026_-_Singapore_National_Stadium.jpg",
+      "use": "Interior. Red and white seats, dark underside, roof arches and rows of white lights."
+    }
+  ]
+}

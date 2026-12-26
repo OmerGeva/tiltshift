@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "seattle-arena/monorail-station",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Original model of the Seattle Center Monorail station, 370 Thomas Street, open since 1962 and still in service. A renovation began in September 2026 and is due to finish in late 2027. It keeps the steel frames and slabs, and this model shows the station before the planned roof extension, new gates and Thomas Street ramp. Measured from USGS lidar flown in 2021 (NAVD88 metres, model zero 39.2 m): roof 51 m long, 25 m wide at the west end and 18 m at the east; roof planes folding between 46.65 m ridges and a 46.24 m valley, with outer edges at 45.9 to 46.0 m; two barrel skylights about 38 m long with crowns at 47.58 m, on axes turned 1.6 and 6.1 degrees north of east; platforms at 42.9 m and their uncovered east ends; beam tops at 42.2 m; both parked trains, 36 m long with roofs at 45.09 m; southwest terrace at 42.6 m. Estimated by eye from photos: steel section sizes, 4.84 m bay spacing, skylight rib count, fences, gates, booth, train profile and window rhythm, lower walls and openings, curved entrance canopy, sign frame size, lamp posts, colors and night lighting. Which train stands on which track is a guess. The real ground falls about 4 m from Thomas Street to the north plaza. The map lot is flat, so the southwest terrace ends in steps that are longer than the real approach, and planting covers the exposed south wall. The entrance sign is kept as blank panels, and trains carry no lettering, logos or advertising. The covered link to the Armory, the pavilion to the north, street trees and the guideway beyond the platforms are outside this model. The site is also inside the seattle-arena pack frame, which has no model of this station. USDA NAIP 2023 was opened as the overhead reference and compared with a north-up, straight-down preview. The tapered roof, converging skylights, three uncovered platform ends and neighboring buildings agree.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 48 nodes, all returns within 90 m of WGS84 -122.3499, 47.6213",
+      "use": "Site, roof outline and planes, skylight axes, platform extents, parked trains, guideway and ground heights",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "USDA NAIP overhead photo, captured 2023-10-07. Checked the pale tapered roof, two long skylights that converge eastward, uncovered platform ends, covered link to the Armory and the separate white-roofed pavilion to the north. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://seattlemonorail.com/faq",
+      "use": "Station name and address, 370 Thomas Street"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattlemonorail.com/monorail-construction/",
+      "use": "Renovation dates and scope, station open during work"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattlecenter.com/connect/news/seattle-center-and-seattle-monorail-services-preparing-major-renovation-of-historic-monorail-station",
+      "use": "Existing steel frames and concrete slabs are kept, skylights and roof to be extended"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/departments/neighborhoods/historicpreservation/landmarks/relateddocuments/desrptseattlemonorail.pdf",
+      "use": "System history, landmark status and north station identity"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Seattle_Center_Monorail",
+      "use": "Three platforms, maintenance level below, beams about 5 ft deep and 3 ft wide"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Center_-_monorail_01.jpg",
+      "use": "Barrel skylight ribs, curved steel posts, mesh fences, cab shape and beam"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_Monorail_station.jpg",
+      "use": "Central T posts, corrugated soffit, light fixtures and fare gates in 2022"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_center_monorail_platforms.jpg",
+      "use": "Station condition in October 2026"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://subwaynut.com/pnw/seattle_monorail/seattle_center/index.php",
+      "use": "Platform ends, turnstiles, booth, yellow boarding edge and maintenance level"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://komonews.com/newsletter-daily/seattle-center-monorail-station-renovation-begins-this-month-service-during-remodel-seattle-transit-state-federal-grant-projects-alweg-monorail-1962-century-21-worlds-fair-space-needle-seattle-center",
+      "use": "Entrance at dusk, curved lit canopy and rooftop sign frame"
+    }
+  ]
+}

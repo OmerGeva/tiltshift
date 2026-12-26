@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "seattle-alaska-building/alaska-building",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Alaska Building, 618 Second Avenue at Cherry Street, now a Courtyard by Marriott hotel. Measured from 2021 federal lidar: 36.7 by 33.0 m street walls, 58.4 degree clockwise turn, main roof 54.2 m, cornice top 53.8 m with about 0.9 m projection, corner crests about 55.4 m, penthouse 60.3 m, rear addition 58.4 m, court roof about 5.35 m and the main rooftop equipment envelopes, all above mid-frontage grade on Second Avenue. Estimated by eye: 3.39 m office floors, base and attic heights, window, pier and ornament sizes, rear window spacing, court equipment, addition cladding and colors. The bay counts, nine on Second Avenue and eight on Cherry Street, come from photographs. Cherry Street climbs roughly 4.5 m to the alley. The lot is flat at Second Avenue grade, so the lower Cherry Street openings are shown at full height where the real sidewalk rises across them. The rear podium is likewise shown to its full height although the alley stands about 4.7 m above Second Avenue. The painted party wall and entrance panel are blank. Ornament is an original simplification, without lettering or figures.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 40 octree nodes to full depth intersecting a 130 m half-width square around -122.3330, 47.6029. Withheld returns excluded. Returns above 54 m over Second Avenue isolate the building.",
+      "use": "Position, angle, street wall planes, L-shaped roof, rear addition, cornice edge, penthouse and equipment envelopes, relative heights and Second Avenue grade. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/BaseMaps/KingCo_Aerial_2023/MapServer/export?bbox=-122.33305,47.60265,-122.33235,47.60315&bboxSR=4326&imageSR=2926&size=1200,1230&format=jpg&f=image",
+      "use": "King County and EagleView, 2023 overhead. Visual comparison only, not traced or measured. L-shaped roof with a central square penthouse, three ridged canopies, a bent duct, small vents along the front, a separate rear addition with two round fans, and a lower attached building to the southeast."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://web.seattle.gov/dpd/historicalsite/QueryResult.aspx?ID=248910891",
+      "use": "Seattle Historical Sites record for 618 2nd Ave, parcel 0939000080. Status, fourteen stories, L plan above the base, two-story terra cotta base, eleven buff brick stories, terra cotta top with round openings, dentils and projecting cornice, single end bays. Its photographs show the blank-backed red brick party wall and framed entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Alaska_Building",
+      "use": "Current name and hotel use, 1904 completion, corner of Second and Cherry, listed 62 m height and porthole windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/5111",
+      "use": "Address, assessor parcel, 12,960 square foot site agreeing with the surveyed walls, and 2010 hotel opening."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.djc.com/news/re/11189945.html",
+      "use": "Hotel addition planned in the crook of the L facing the alley."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle_-_Alaska_Building_01.jpg",
+      "use": "Modern corner view. Nine Second Avenue bays, paired red-brown sashes, corner sills, portholes and shell crests."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Alaska_Building,_Seattle,_Washington,_circa_1905-1915.jpg",
+      "use": "Early corner view. Eight Cherry Street bays, base arrangement and the central Second Avenue entrance."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Seattle,_looking_east_on_Cherry_St_from_1st_Ave_showing_the_Alaska_Building,_Pioneer_Square_District,_Seattle,_ca_1909_(WARNER_630).jpeg",
+      "use": "Penthouse cornice and small round windows."
+    }
+  ]
+}

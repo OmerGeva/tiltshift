@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "philadelphia-philadelphia-navy-yard-building-101/building-101",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Building 101 at the Philadelphia Navy Yard, 4747 South Broad Street, a 1911 Marine barracks now used as offices. Measured from 2015 lidar: position, 5.6 degree turn, eave outline (93.6 m long, 24.2 m wide at the ends, 33.1 m across the east wing), 14.42 m gutter, 18.58 m roof deck, 18.2 m cross ridges, 19.05 m chimney, skylights, three west stairs, 1.85 m terrace, entrance ramp, glazed corner porch and condensers. Walls are set an estimated 0.73 m inside the eaves. The spacing of the measured stairs agrees with thirteen bays of 5.5 m. Estimated by eye from one street photo: window sizes, arch shape, stone bands, cornice profile, colors and loggia depth. No usable photo was found of the north and east sides, so their window layout is an estimate that repeats the south end. The small roof vents, planting and paving are simplified. Banners and all lettering are left out. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017 EPT, 33 nodes to octree depth 11 around 39.8931, -75.1745. 183,282 returns in the block. Noise class 7 present and unused. Heights relative to the median class 2 ground return near the building, 3.11 m.",
+      "use": "Position, angle, roof outline, roof planes, chimney, skylights, stairs, entrance ramp, equipment yard and all measured heights. Data available from U.S. Geological Survey, National Geospatial Program.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_DE_DelawareValley_HD_2015_LAS_2017/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/PhiladelphiaImagery2025/MapServer",
+      "use": "City of Philadelphia 2025 aerial imagery, 3 inch, hosted by PASDA, exact flight date not checked. Overhead comparison only. Hipped cross roofs at both ends, a dark flat deck along the main ridge, four white skylights in two pairs, an east wing with a wide chimney, a glazed corner porch, three west stairs, and a yard of condensers south of the wing. Building 100 is a separate structure to the south."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Broad_Street_Navy_Yard_Marine_parade_grounds.jpg",
+      "use": "West front and south end seen across the parade ground. Thirteen loggia bays, brick piers, white spandrels, arched windows with keystones, triple arched windows above, white cornice, red-brown roof, end pavilion windows, basement windows and stone bands. The view was matched to this building by its bearing from the street corner."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://web.archive.org/web/20200520020019/http://cbei.psu.edu/building-101-at-the-navy-yard-in-philadelphia/",
+      "use": "Penn State CBEI. Name, address 4747 South Broad Street, 1911 construction and office use."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://web.archive.org/web/2020/http://cbei.psu.edu/variation-in-energy-audits/",
+      "use": "Penn State CBEI. Former Marine barracks, 61,700 square feet on a basement and three floors, T shape with three wings, basement plant."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://navyyard.org/contact-us/",
+      "use": "Current name and address, 4747 South Broad Street, Building 101."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/LI_BUILDING_FOOTPRINTS/FeatureServer/0",
+      "use": "City building list, BIN 1418939 and neighbor BIN 1418940 (Building 100). Used only to tell the two buildings apart and compare floor area. It lists this building under a tenant name and 4700 South 13th Street. No outline or height was taken from it."
+    }
+  ]
+}

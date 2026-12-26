@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "san-francisco/333-pine-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "333 Pine Street, the Old Chamber of Commerce Building, a five-storey office building of 1917. The 12.0 by 33.7 m outline, angle and mask are the DataSF footprint. Measured from USGS laser returns above the Pine Street pavement at about 6.3 m NAVD88: belt ledge 6.3 m, main roof 21.7 m, cornice 21.85 m, parapet 23.4 m, stair head 25.2 m, flagpole tip 34.2 m, plus cornice and belt projections, the 0.2 m side recess and rooftop equipment positions. Laser positions were shifted about 1.1 m north to agree with the footprint. Front and east elevations were drawn by eye after street photographs. Window sizes and sills, moulding profiles, bracket spacing, equipment shapes, colours and night lighting are estimates. No photo of the west or south side was found. The west side repeats the east, supported only by its matching cornice and recess in the laser returns, and the south windows are invented. The projecting clock and sign cabinet are blank, with no lettering or logos. Street trees and the low structure in the west lane are left to the map.",
+  "sources": [
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "Overhead photograph, USGS / USDA NAIP. Image m_3712213_se_10_060_20220518, captured 2022-05-18. Observed a pale single-level rectangular roof with no setbacks, bright parapet, stair head by Pine Street, two dark equipment ranks behind it, small units toward the south, open lanes on both long sides and a gap to the taller southern neighbors. Viewed only, not traced, measured or used as texture."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://artandarchitecture-sf.com/one-leidesdorff.html",
+      "use": "Photographs from 2013 and 2015 of the front, east side and plaque. Name, 1917 date, architect Benjamin G. McDougall. Four-light window groups on four upper floors, six side bays, recessed two-column entrance, belt course, bracketed cornice, parapet end panels, flagpole, projecting clock and sign, painted grey-cream walls. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Francisco-Union_Square-Financial_District_-_panoramio_(39).jpg",
+      "use": "2013 street photograph checked for the east elevation, cornice, parapet and flagpole. Viewed only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://pcad.lib.washington.edu/building/24953",
+      "use": "Identity, 1916-1917 construction and five storeys. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "Assessor roll 2025, parcel 0268016: 333 Pine, office, built 1917, five storeys. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Building permits through May 2026: existing five-storey office, tenant work and re-facing of the existing blade sign, no demolition. Facts only."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Parcel 0268016 is active at 333 Pine Street. Address check only."
+    },
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0009119, Filtered row 9118, lot SF0268016. Pack san-francisco/3/2_3/118",
+      "use": "Placement, orientation, outline, replacement mask and height cross-check.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, all depths, 34 m half-width square about -122.4017085, 37.7917759",
+      "use": "Roof, parapet, cornice, belt, side recess, rooftop equipment, blade sign and flagpole dimensions.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    }
+  ]
+}

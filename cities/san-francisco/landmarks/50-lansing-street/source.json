@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "san-francisco/50-lansing-street",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "50 Lansing Street, The Lansing, an eight-storey, 82-unit condominium building completed in 2006 between Lansing Street and Guy Place. Measured: DataSF outline, and USGS lidar for the wall lines, curved Guy Place edge, street terraces at 16.8 and 19.9 m, main roof at 26.9 m with parapet at 28.3 m, north block roof at 23.1 m, low curved wing at 13.8 m, roof houses to 33.2 m and the court, rounded to about 0.1 m. Heights are above the local origin, which is NAVD88 25.8 m. The pack ground there is 24.2 m. The extra 1.6 m puts the measured Lansing Street grade on the map's coarser ground. From one street photograph, by eye: entrance bay, piers, tan base, pale upper walls, coral caps, balconies, trellis and red steel frames. Estimated: 3.1 m storeys fitted to the surveyed terraces, bay spacing away from the entrance, all openings on Guy Place, the court and the sides, garage door position, deck furniture, planting, colours and night lighting. No permitted photograph of those faces was found. The city outline of 15 Guy Place, drawn in 2010, covers the open court of this lot, so a building cut clears only that court. Original stylized reconstruction with no signs or logos.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "sf-footprints",
+      "record": "sf16_bldgid 201006.0001673 (area_id 1673, SF3749187), filtered row 1672. Pack san-francisco/3/3_2/10",
+      "use": "Site, orientation, outline check and replacement mask.",
+      "url": "https://data.sf.gov/d/ynuv-fyni",
+      "terms": "PDDL-1.0",
+      "termsUrl": "https://data.sf.gov/api/views/ynuv-fyni"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "CA_SanFrancisco_1_B23 EPT, 61 nodes through d9, 50 m half-width square centred on -122.3942964, 37.7861471",
+      "use": "Wall lines, curved north edge, terraces, roofs, parapets, plant houses, court and street levels in NAVD88.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/CA_SanFrancisco_1_B23/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-dem",
+      "record": "n38w123, terrain grid around the site in the published city pack",
+      "use": "Map ground at the site, compared with lidar street levels to set the vertical datum.",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://coastalimagery.blob.core.windows.net/digitalcoast/SanFranciscoCA_RGBN_2025_10318/552000e4185000n.tif",
+      "use": "Overhead photograph. NOAA NGS 2025 orthomosaic, 0.25 m, captured 2025-02-05 to 2025-02-08. Coral parapets on the main block and wing, pale parapet on the north block, curved low terrace, furnished pale deck beside a narrow grey roof strip, planted middle terrace on Lansing Street, small roof houses at both ends and an open court. The white roof to the southwest is 66-76 Lansing Street. Not traced."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.fisheries.noaa.gov/inport/item/75476",
+      "use": "NOAA record for the 2025 orthomosaic: dates, resolution and CC0 dedication."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://compass.com/building/50-lansing-st-san-francisco-ca-94105/776982774960791621",
+      "use": "Listing photograph of the Lansing Street entrance, viewed for facts only: window rows, entrance bay, piers with coral caps, tan base, balconies, red steel frames, trellis and canopy. 82 units, 2006."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.globest.com/amp/2003/11/20/condo-project-gains-city-approval/",
+      "use": "2003 approval report: eight-storey concrete building, 82 units, SB Architects, private terraces."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/acdm-wktn",
+      "use": "Active parcel 3749187 is 50 Lansing Street. Lot limits show that the open court belongs to this site."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/3mea-di5p",
+      "use": "Address points separate 50 Lansing Street from 66-76 Lansing Street and 15 Guy Place."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/i98e-djp9",
+      "use": "Permit 200312162438 for an eight-storey, 82-unit building, complete. Permits issued in 2026 describe an occupied building."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://data.sf.gov/d/wv5m-vpq2",
+      "use": "2025 roll: year built 2006, condominium units."
+    }
+  ]
+}

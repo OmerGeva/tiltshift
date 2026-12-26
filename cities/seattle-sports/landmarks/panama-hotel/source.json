@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "seattle-sports/panama-hotel",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Panama Hotel, 605 S Main Street, Seattle, built 1910 to a design by Sabro Ozasa and still standing. Measured from USGS lidar flown in 2021: a 36.55 by 18.3 m outline square to true north, parapet 46.4 m and roof about 45.0 to 45.5 m NAVD 88, two light wells and their curbs, low roof boxes, and a flue at 49.8 m. The outline agrees with the 60 by 120 ft plan in the landmark nomination. Grade falls from 31.55 m at the northeast corner to 26.0 m at the southwest. The map is flat here, so model zero is the mean corner grade, 28.8 m. That gives a 17.6 m parapet and a 21.0 m flue top. Because of this, the ground floor is adapted: eastern storefront bulkheads are taller than in reality and the lower part of the Sixth Avenue base is shortened, with its doors and basement openings raised to the flat grade. Bay and floor counts and the ten foot storey rhythm come from the nomination. Estimated by eye from its photos: window sizes and spacing, trim, storefront divisions, canopy, blank blade sign, fire escapes and colours. The thin wall closing the light wells at the south stands for the party wall of the neighboring hotel. Which rooms are lit is invented. Sign lettering, window graphics and the temporary painted storefront panels are left out. The Wikidata position (Q7129929) was not used because it is imported from Wikipedia. The building fills its lot. On the east, lidar shows only about 4.3 m between it and the building across Nihonmachi Alley, so the alley centerline lies within 2.5 m of the lot and the live check reports a service road there.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "WA_KingCo_1_2021 EPT, 24 nodes to depth 10, 213,127 returns within 70 m of -122.3261, 47.5999",
+      "use": "Position, orientation, outline, roof, parapet, light well and chimney heights, and grade on all four sides",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/WA_KingCo_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/wa_m_4712230_nw_10_060_20231007_20240209",
+      "use": "Overhead photo by USDA NAIP, captured 2023-10-07 at 0.6 m. Checked the pale flat roof, two narrow light wells open toward the south, the wider southern part of the east well, the larger well of the attached hotel to the south, the alley on the east and the street on the west. No pixels were measured"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/departments/neighborhoods/historicpreservation/landmarks/currentnominations/lpbcurrentnom_panama_text.pdf",
+      "use": "City of Seattle landmark nomination, 2021. Address, date, architect, 60 by 120 ft plan, floor heights, four and five storeys above the slope, facade materials, storefront order, entrances, light wells, skylights and fire escapes"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.seattle.gov/documents/departments/neighborhoods/historicpreservation/landmarks/currentnominations/lpbcurrentnom_panama_graphics.pdf",
+      "use": "Nomination photographs, figures 20 to 38, and north elevation, figure 68. Window counts, trim, colours, canopy, sign shape, storefront order and fire escape layout. Not traced or measured"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.nps.gov/places/panama-hotel.htm",
+      "use": "National Park Service. Identity and National Historic Landmark status"
+    }
+  ]
+}

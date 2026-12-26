@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "miami-park-central-hotel-miami-beach/miami-park-central-hotel-miami-beach",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Park Central Hotel, 640 Ocean Drive, Miami Beach, designed by Henry Hohauser, 1937. A renovation used the name The Celino, and the hotel reopened as The Gabriel South Beach in 2021. Measured from 2024 lidar and checked against a 2019 survey: position, 78.9 degree turn, 15.2 by 37.3 m walls, 21.45 m front roof, 18.58 m rear roof, 23.0 m center parapet, 22.7 and 19.95 m side parapets, 24.8 m penthouse, 26.1 m stair tower with a 27.05 m peak, rear plant screen, condensers, the projecting second floor, entrance canopy, rounded garden canopy and shade frame. Heights are above the Ocean Drive sidewalk. Estimated by eye: window sizes, spacing and count, floor lines within the measured height, ornament widths, piers, terrace, steps, rails, garden doors, canopy posts and all colors. The south base and alley windows are the least certain because recent photographs do not show them clearly. The model supplies the 1937 tower only. The neighboring Imperial and Heathcote buildings, the pool and the planting stay with the live map. The site is modeled flat, although the garden sits about 0.9 m above the sidewalk. All sign lettering and logos are left out, and the sign rail over the entrance is blank. Lit windows are illustrative.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar",
+      "record": "USGS_LPC_FL_MiamiDade_D23_LID2024_318455_0901.laz, EPSG 6438 with NAVD88 feet. 56,127 returns within -80.13225 to -80.13145, 25.77605 to 25.77665. Noise classes 7 and 18 excluded. Heights relative to the median class 2 return on Ocean Drive, 1.63 m.",
+      "use": "Position, angle, wall extents, roof levels, parapets, penthouse, rooftop equipment and courtyard canopies.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318455_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2019",
+      "record": "FL_TopobathyFLKeysNOAA_Hydroflattened_2019 EPT, 28 nodes to octree depth 12, 151,209 returns in the same extent. Noise classes 7 and 18 excluded. Heights relative to a 1.67 m median street return.",
+      "use": "Cross-check of walls and roofs, and heights of the second-floor projection and entrance canopy.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery_WebMercator/MapServer",
+      "use": "Miami-Dade County aerial imagery, service labeled 2026, exact flight date not given. Overhead comparison only, export extent -80.13225,25.77605,-80.13145,25.77665. Two roof levels, penthouse and stair tower on the north side, rows of condensers on the south half, screened plant on the alley side, four shade bays and a rounded canopy in the garden."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "use": "USGS NAIP Plus overhead, capture date not checked. Overhead comparison only. Same two roof levels and garden."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://maxim.com/travel/this-art-deco-gem-was-reborn-as-south-beachs-latest-boutique-luxury-hotel",
+      "use": "Photographs after the 2021 reopening. Current white, lavender, dark blue and green colors, parapet discs, five upper window rows, louvered stair tower and south side bays."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:1)_Park_Central_(1937)_2.jpg",
+      "use": "Street front in 2012. Bay arrangement, corner windows, chevrons, octagons, stepped canopy, entrance steps, lanterns and rails."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:Park_Central_Hotel_(Miami_Beach).jpg",
+      "use": "South and east sides in 2014. Projecting second floor, blue piers, garden doors and tall lower windows."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://commons.wikimedia.org/wiki/File:1)_Park_Central_(1937)_2)_Imperial_(1939)_3)_Majestic_(1940).jpg",
+      "use": "North side in 2012. Matching blue pier, side windows, blue discs and the gap to the Imperial."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://therealdeal.com/miami/2025/07/22/cgi-racks-up-new-foreclosure-tied-to-miami-beach-hotel/",
+      "use": "Address and The Gabriel South Beach name in 2025."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Henry_Hohauser",
+      "use": "Architect, 1937 date and 640 Ocean Drive address."
+    }
+  ]
+}

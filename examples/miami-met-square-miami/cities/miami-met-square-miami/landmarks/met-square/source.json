@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "id": "miami-met-square-miami/met-square",
+  "license": "MIT",
+  "origin": "survey",
+  "checked": "2026-12-25",
+  "description": "Met Square, leased as Muze at Met, 340 SE 3rd Street, Miami. Measured from USGS lidar relative to local grade near 1.8 m NAVD88: a 60 by 20 m tower turned 1.8 degrees, 36.0 m podium deck, balcony levels 2.95 m apart, 144.2 m main roof, 152.4 m core parapet and 154.3 m top of rooftop equipment. Published listings give 164 m, which the survey does not support. Balcony stack widths and depths follow lidar returns. Estimated from photos: window sizes, the staggered steel cage pattern, facade colors, podium glass and wall divisions, terrace furniture, planting layout and the small avenue canopy. Temporary sidewalk sheds in the 2018 survey are left out. Signs are blank and murals are omitted. The passage roof east of the entrance canopy, Met 1 and other phases are not included. The deck planting keeps the same silhouette at both scales. On the live map a drop-off loop from SE 3rd Avenue curves up to the west wall, so the lot check reports a service road there although the plaza ends about 1 m from the building. The entrance canopy extends past the lot plaza over the drop-off.",
+  "sources": [
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2024",
+      "record": "FL_MiamiDade_1_D23, USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz, EPSG 6438 and 6360. Withheld points and noise classes excluded, returns within 65 m of 80.18854 W, 25.77137 N, rotated 1.8 degrees.",
+      "use": "Placement, angle, roof outline and parapet, 35 balcony levels, core, rooftop equipment, highest point and entrance canopy.",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/FL_MiamiDade_D23/FL_MiamiDade_1_D23/LAZ/USGS_LPC_FL_MiamiDade_D23_LID2024_318751_0901.laz",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "data",
+      "dataset": "usgs-lidar-2018",
+      "record": "Entwine point tiles, 45 nodes meeting a 150 m square around 80.18854 W, 25.77137 N, flown 30 November 2018. Noise classes 7 and 18 excluded.",
+      "use": "Podium outline and deck level, plant court, stair and service blocks, pavilion, pool position and palm heights.",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/FL_TopobathyFLKeysNOAA_Hydroflattened_2019/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://gisweb.miamidade.gov/arcgis/rest/services/MapCache/MDCImagery/MapServer/export?bbox=-80.1892,25.7706,-80.1878,25.7721&bboxSR=4326&imageSR=3857&size=1200,1428&format=jpg&f=image",
+      "use": "Miami-Dade County overhead imagery, service labeled 2025 and 2026, exact capture date not stated. Visual comparison only. White tower on the north half, pool terrace to the south, chiller court at the southwest corner, stair core forward of the north face, screened roof equipment and a separate roof to the east."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://imageserverintra.miamidade.gov/arcgis/rest/services/WGS1984_WebMercator/2024_Woolpert_WGS1984_WebMercator/ImageServer",
+      "use": "Miami-Dade County 2024 orthophotography. Visual comparison of the same roof, terrace and the open passage beside Met 1."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.condoblackbook.com/downtown-miami/muze-at-met",
+      "use": "Listing photos. White end walls, two balcony stacks facing east, staggered dark steel cages, pale railings, pool with a dark portal, palms and grey podium walls."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.aptamigo.com/FL/Miami/Apartment/muze-at-met",
+      "use": "Listing photo from the southwest. Five south balcony stacks, blank west wall, window strip at the corner, louvres in the grey plant court and blue podium glass."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://cinematreasures.org/theaters/58359/photos",
+      "use": "Photos of the cinema entrance at SE 3rd Avenue. Full height glass corner, white fin and blank side wall."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://www.architectmagazine.com/project-gallery/muze-at-met/",
+      "use": "Address, current name, 43 stories and pool on the eighth floor."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://skyrisecities.com/news/2019/02/muze-met-square-adds-nearly-400-rental-units-downtown-miami",
+      "use": "Completion and first residents by February 2019, former name and architect."
+    },
+    {
+      "kind": "reference",
+      "terms": "reference-only",
+      "url": "https://en.wikipedia.org/wiki/Metropolitan_Miami_(development)",
+      "use": "Relationship to the separate Met 1, Met 2 and Met 3 buildings."
+    }
+  ]
+}
