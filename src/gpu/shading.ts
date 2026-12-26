@@ -1310,6 +1310,10 @@ fn fragment_main(){
   var delta:vec3f=depth * ray - centre;
   var x:f32=max(0.,1. - dot(delta,delta) / (lamp.w * lamp.w));
   var falloff:f32=x * x * x * .235;
+  var normal:vec3f=cross(dpdx(delta),(-dpdy(delta)));
+  var facing:f32=abs(dot(normal,camera[2])) / max(length(normal),.000001);
+  var nearBase:f32=1. - smoothstep(.5,1.5,dot(delta,camera[2]));
+  falloff*=mix(1.,.05,smoothstep(.65,.92,facing) * nearBase);
   if(lamp.w > 0. && depth > centre.z - lamp.w * .07){
     var offset:vec2f=(ray.xy * centre.z - centre.xy) / lamp.w;
     var r:f32=dot(offset,offset);
