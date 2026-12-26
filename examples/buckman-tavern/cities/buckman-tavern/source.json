@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "city": "buckman-tavern",
+  "checked": "2026-12-25",
+  "scope": "One museum house and its lawn beside Bedford Street. Aerial digests cover the display tiles that were measured. The lidar digest identifies the index of the federal point cloud, not every remote point. Surroundings are supplied at runtime.",
+  "datasets": {
+    "position": {
+      "name": "Wikidata contributors, Buckman Tavern (Q4983405)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q4983405.json?revision=2541543868",
+      "terms": "CC0-1.0",
+      "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "use": "WGS84 center from P625 only.",
+      "sha256": {
+        "Q4983405.json": "c52edbcffce5366907801573778daf4630612daea88833fde65f0b1801763b6a"
+      }
+    },
+    "usgs-lidar": {
+      "name": "USGS 3DEP point clouds / MA_CentralEastern_1_2021",
+      "url": "https://usgs-lidar-public.s3.amazonaws.com/MA_CentralEastern_1_2021/ept.json",
+      "terms": "US-Public-Domain",
+      "termsUrl": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+      "use": "Eaves, roof slopes, chimneys, wings, tree tops and ground levels.",
+      "sha256": {
+        "ept/MA_CentralEastern_1_2021/ept.json": "68adfe80e074a89784592e424a49a12eb5a681cc5a8bcb26c46d3e8a08503828"
+      }
+    },
+    "massgis-structures": {
+      "name": "MassGIS Building Structures (2-D)",
+      "url": "https://www.mass.gov/info-details/massgis-data-building-structures-2-d",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data",
+      "use": "Plan of the wings and the angle of the ell.",
+      "sha256": {
+        "buckman-tavern-structures.json": "eac539002ef18b74810c599684b095fe7b749fb7b58c6b8e28e9397f1fc16e5a"
+      }
+    },
+    "mass-aerial-2025": {
+      "name": "MassGIS 2025 Aerial Imagery",
+      "url": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery",
+      "terms": "MassGIS-Open",
+      "termsUrl": "https://www.mass.gov/info-details/learn-about-massgis-data",
+      "use": "Dormers, front walks, garden and the line of the sidewalk, at 15 cm resolution, read from the MassGIS tile service. Credit to MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS.",
+      "sha256": {
+        "tile/20/387479/316814": "98fdf4961a3507bfe3256171b6feef484799a502cbf0c1581956fbff15fe4fd1",
+        "tile/20/387479/316815": "97d64cebbd4cdc7d3cb2164c3d4efd68ee20d6080b31b424e608f29ddb94f158",
+        "tile/20/387479/316816": "62fd7ce39cd397f93ccab6049ada7844198a7044bd23772c4368e9a35899134c",
+        "tile/20/387479/316817": "8d084699cdfbd82ea57f6899463eda12e666c41ce3cf85c63db7629e576160dc",
+        "tile/20/387479/316818": "d3dabb512e69b1e806c9719d1547da6ca4f25c2d3e4a7dc90c59619e6efdbbba",
+        "tile/20/387480/316814": "5afd1f9e2764fd9406386befe1a9b04e6937c14afb3b82fc7aba96e73bd3aa07",
+        "tile/20/387480/316815": "7ab6668bf449ca04f1422d16a7d7d60743c45a4a7ad506c5a062e4a8885eb4b3",
+        "tile/20/387480/316816": "c415272888583f373eb5dd467812bbe1f9ccbfb8fc982066a6aae2f8c8bdb371",
+        "tile/20/387480/316817": "ab3c557c50cd4fcddb6ff9dfad531e067f05bc0810aa6b5d14736cb3cb21de62",
+        "tile/20/387480/316818": "90f044d48fb6f979815522e7c0a2d6799fc64ccddb6b3b22e07a84aab7306f4f",
+        "tile/20/387481/316814": "7b16e9dc35760e885ccc5f56d9468c4737af73bf9a7b7feab9b55f7b0a718c7c",
+        "tile/20/387481/316815": "6b82129ee1ee56245c5383d6b31f5dd2a8ad01eba6054b6c3208dfa677e4602f",
+        "tile/20/387481/316816": "9c4b80ecc64e7485f1293cf0df0a33945f4516b06cbc6ea28bda2d5d578b02e8",
+        "tile/20/387481/316817": "833b4d418d87b458c09fdda8666e2a023fa4203a43ca8dacc9d54f85f9ab7c0d",
+        "tile/20/387481/316818": "3e4c63a3be1fabae866726c72f2793f458739ab2adaa7eb3b847e697b681d503",
+        "tile/20/387482/316814": "0b37999c968952c272f9ceb38d8896bf8b32a3b1aeecdb9b0d642f9654a3bf92",
+        "tile/20/387482/316815": "61f0c618b34fe2c284ee2c1b5a772c1f582e6b3c739f98837c69ee57fea48b3b",
+        "tile/20/387482/316816": "2116c069588462d6fd42f7d7d4adf08556590ea0f702ebb7832b788dfb50d815",
+        "tile/20/387482/316817": "d28bae65b609d3b2b5b1cb578dac0652a7291a8c3d3a300f019cea22060943fe",
+        "tile/20/387482/316818": "b2555b1870b54fa4eb90a200702096d3bbc3c2116b69ea792caf417e699fd8b6",
+        "tile/20/387483/316814": "f5a724411a3a32bb740eed2ba6f699735f0d94c9506d7a953db5a8fe0d38635e",
+        "tile/20/387483/316815": "38e03c2c45bdd3ec8103941bfeb2e993de9a56e6a072abc40ef89eb175178e9d",
+        "tile/20/387483/316816": "3b63645513ab6e5433d857546072f1612f2c1ae10870b7f3319403a68a390d0b",
+        "tile/20/387483/316817": "8b402b6f70cb1eb23c05c721082a5d84c8556ce2f5a8bd20090c973c19978f15",
+        "tile/20/387483/316818": "f1ec621ec5ba1a335a8560dd0114a4c1f0f83c7b7a7d95f736f35002eb55e714",
+        "tile/20/387484/316814": "7b476b1dd22547523a861d68332ca7afc3e04451a90c5f98a9be4683f768b308",
+        "tile/20/387484/316815": "de9864640765844508d51a7cde30195a90259f0f22f066012b4afa19d501d52d",
+        "tile/20/387484/316816": "3cdf69f4f80e7540f5eaebee2eda17ef228d56dcd05eab76bdb8c6500ba8108d",
+        "tile/20/387484/316817": "561ceb24a5fc6595a901cd3b581b13b02a2bba3bde0b8c198b415a3b2572eb8e",
+        "tile/20/387484/316818": "f038644421b7f6cc739419f4b20ebeb126fc3762c8f875b543732804f91977a9"
+      }
+    }
+  }
+}
