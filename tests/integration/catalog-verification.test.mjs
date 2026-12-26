@@ -13,7 +13,11 @@ const catalog={tiles:'new-tiles',lots:['new-lot'],models,places:models,
 async function fixture(t,stale){
   const out=await mkdtemp(join(tmpdir(),'staged-catalog-check-'))
   t.after(()=>rm(out,{recursive:true,force:true}))
-  const pages=new Map([['/map','new-tiles new-lot'],['/instant/chunk.js','new source']])
+  const pages=new Map([
+    ['/map','new-tiles'],
+    ['/instant/chunk.js','new source'],
+    ['/ui/lots.json',JSON.stringify([{tiles:'new-lot'}])]
+  ])
   for(const id of names){
     pages.set('/home/license/records/town/'+id+'.json','record '+id)
     for(const theme of ['day','night']){
@@ -53,5 +57,11 @@ test('persistent alternating catalog and card mismatches never combine into a pa
   const f=await fixture(t,(attempt,key)=>attempt%2?key==='/instant/chunk.js':key==='/map?city=town&place=hall&light')
   await assert.rejects(f.verify,/failed after 5 attempts: Staged content differs at \/instant\/chunk\.js/)
   assert.deepEqual(f.waits,[1000,2000,4000,8000])
+  f.checked()
+})
+
+test('a stale standalone directory blocks verification even when the map matches',async t=>{
+  const f=await fixture(t,(_attempt,key)=>key==='/ui/lots.json')
+  await assert.rejects(f.verify,/Staged content differs at \/ui\/lots\.json/)
   f.checked()
 })
